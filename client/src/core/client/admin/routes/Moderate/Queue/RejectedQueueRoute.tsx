@@ -133,6 +133,9 @@ const enhanced = withPaginationContainer<
           edges {
             node {
               id
+              author {
+                id
+              }
               ...ModerateCardContainer_comment
             }
           }

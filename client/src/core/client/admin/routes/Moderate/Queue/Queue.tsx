@@ -9,7 +9,7 @@ import React, {
 } from "react";
 
 import AutoLoadMore from "coral-admin/components/AutoLoadMore";
-import ConversationModal from "coral-admin/components/ConversationModal";
+import ConversationModalQuery from "coral-admin/components/ConversationModal/ConversationModalQuery";
 import ModerateCardContainer from "coral-admin/components/ModerateCard";
 import UserHistoryDrawer from "coral-admin/components/UserHistoryDrawer";
 import { HOTKEYS } from "coral-admin/constants";
@@ -29,6 +29,7 @@ interface Props {
       id: string;
       site: { id: string };
       author: {
+        id: string;
         allCommentsRejected: boolean | null;
         commentsRejectedOnSites: ReadonlyArray<string> | null;
       } | null;
@@ -60,13 +61,12 @@ const Queue: FunctionComponent<Props> = ({
   onViewNew,
 }) => {
   const { window } = useCoralContext();
-  const [userDrawerVisible, setUserDrawerVisible] = useState(false);
   const [userDrawerId, setUserDrawerID] = useState("");
   const [selectedComment, setSelectedComment] = useState<number | null>(-1);
   const [singleView, setSingleView] = useState(false);
-  const [conversationModalVisible, setConversationModalVisible] =
-    useState(false);
   const [conversationCommentID, setConversationCommentID] = useState("");
+  const panelFirstRef = useRef<any>(null);
+  const panelLastRef = useRef<any>(null);
   const [hasModerated, setHasModerated] = useState(false);
   const [comments, setComments] = useState<typeof unfilteredComments>([]);
   const memoize = useMemoizer();
@@ -136,97 +136,109 @@ const Queue: FunctionComponent<Props> = ({
 
   const selectPrev = useCallback(() => varyComment(-1), [varyComment]);
 
+  // narraltiv: the active card drives both side columns.
+  const activeComment =
+    comments[
+      selectedComment !== null && selectedComment >= 0 ? selectedComment : 0
+    ];
+  const activeCommentID = activeComment ? activeComment.id : "";
+  const activeAuthorID =
+    activeComment && activeComment.author ? activeComment.author.id : "";
+  useEffect(() => {
+    setConversationCommentID(activeCommentID);
+    setUserDrawerID(activeAuthorID);
+  }, [activeCommentID, activeAuthorID]);
+
   const onSetUserDrawerUserID = useCallback((userID: string) => {
     setUserDrawerID(userID);
   }, []);
 
-  const onShowUserDrawer = useCallback((userID: string) => {
-    setUserDrawerID(userID);
-    setUserDrawerVisible(true);
-  }, []);
-
-  const onHideUserDrawer = useCallback(() => {
-    setUserDrawerVisible(false);
-    setUserDrawerID("");
-  }, []);
-
-  const onShowConversationModal = useCallback((commentID: string) => {
+  const onShowConversation = useCallback((commentID: string) => {
     setConversationCommentID(commentID);
-    setConversationModalVisible(true);
   }, []);
 
-  const onHideConversationModal = useCallback(() => {
-    setConversationModalVisible(false);
-    setConversationCommentID("");
-  }, []);
+  const onClosePanel = useCallback(() => {
+    setConversationCommentID(activeCommentID);
+  }, [activeCommentID]);
 
-  const onUsernameClickedFromModal = useCallback((userID: string) => {
-    setUserDrawerID(userID);
-    setUserDrawerVisible(true);
-    setConversationModalVisible(false);
-    setConversationCommentID("");
-  }, []);
+  const onCloseUser = useCallback(() => {
+    setUserDrawerID(activeAuthorID);
+  }, [activeAuthorID]);
 
   return (
-    <HorizontalGutter className={styles.root} size="double">
-      {Boolean(viewNewCount && viewNewCount > 0) && (
-        <Flex justifyContent="center" className={styles.viewNewButtonContainer}>
-          <Localized
-            id="moderate-queue-viewNew"
-            vars={{ count: viewNewCount! }}
+    <div className={styles.layout}>
+      <aside className={styles.userColumn}>
+        <UserHistoryDrawer
+          inline
+          open
+          onClose={onCloseUser}
+          userID={userDrawerId}
+          setUserID={onSetUserDrawerUserID}
+        />
+      </aside>
+      <HorizontalGutter className={styles.root} size="double">
+        {Boolean(viewNewCount && viewNewCount > 0) && (
+          <Flex
+            justifyContent="center"
+            className={styles.viewNewButtonContainer}
           >
-            <Button onClick={onViewNew} className={styles.viewNewButton}>
-              View {viewNewCount} new comments
-            </Button>
-          </Localized>
-        </Flex>
-      )}
+            <Localized
+              id="moderate-queue-viewNew"
+              vars={{ count: viewNewCount! }}
+            >
+              <Button onClick={onViewNew} className={styles.viewNewButton}>
+                View {viewNewCount} new comments
+              </Button>
+            </Localized>
+          </Flex>
+        )}
 
-      <QueueWrapper
-        comments={comments}
-        singleView={singleView}
-        selected={selectedComment}
-        card={(comment, i) => (
-          <ModerateCardContainer
-            key={comment.id}
-            settings={settings}
-            viewer={viewer}
-            comment={comment}
-            danglingLogic={danglingLogic}
-            showStoryInfo={showStoryInfo}
-            onUsernameClicked={onShowUserDrawer}
-            onConversationClicked={onShowConversationModal}
-            onSetSelected={memoize(i, () => setSelectedComment(i))}
-            selected={selectedComment === i}
-            selectPrev={selectPrev}
-            selectNext={selectNext}
-            onModerated={() => setHasModerated(true)}
+        <QueueWrapper
+          comments={comments}
+          singleView={singleView}
+          selected={selectedComment}
+          card={(comment, i) => (
+            <ModerateCardContainer
+              key={comment.id}
+              settings={settings}
+              viewer={viewer}
+              comment={comment}
+              danglingLogic={danglingLogic}
+              showStoryInfo={showStoryInfo}
+              onUsernameClicked={onSetUserDrawerUserID}
+              onConversationClicked={onShowConversation}
+              onSetSelected={memoize(i, () => setSelectedComment(i))}
+              selected={selectedComment === i}
+              selectPrev={selectPrev}
+              selectNext={selectNext}
+              onModerated={() => setHasModerated(true)}
+            />
+          )}
+        />
+
+        {hasMore && (
+          <Flex justifyContent="center">
+            <AutoLoadMore
+              disableLoadMore={disableLoadMore}
+              onLoadMore={onLoadMore}
+            />
+          </Flex>
+        )}
+        {comments.length === 0 && emptyElement}
+      </HorizontalGutter>
+      <aside className={styles.contextColumn}>
+        {conversationCommentID && (
+          <ConversationModalQuery
+            inline
+            commentID={conversationCommentID}
+            onClose={onClosePanel}
+            firstFocusableRef={panelFirstRef}
+            lastFocusableRef={panelLastRef}
+            onUsernameClicked={onSetUserDrawerUserID}
           />
         )}
-      />
-
-      {hasMore && (
-        <Flex justifyContent="center">
-          <AutoLoadMore
-            disableLoadMore={disableLoadMore}
-            onLoadMore={onLoadMore}
-          />
-        </Flex>
-      )}
-      {comments.length === 0 && emptyElement}
-      <UserHistoryDrawer
-        open={userDrawerVisible}
-        onClose={onHideUserDrawer}
-        userID={userDrawerId}
-        setUserID={onSetUserDrawerUserID}
-      />
-      <ConversationModal
-        onUsernameClicked={onUsernameClickedFromModal}
-        open={conversationModalVisible}
-        onClose={onHideConversationModal}
-        commentID={conversationCommentID}
-      />
-    </HorizontalGutter>
+      </aside>
+    </div>
   );
 };
 

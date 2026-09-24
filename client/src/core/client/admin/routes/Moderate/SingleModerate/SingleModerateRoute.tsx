@@ -63,6 +63,7 @@ const enhanced = withRouteConfig<Props, SingleModerateRouteQueryResponse>({
           id
         }
         author {
+          id
           commentsRejectedOnSites
           allCommentsRejected
         }

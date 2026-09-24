@@ -6,3 +6,7 @@
 .body {
   padding: var(--spacing-4);
 }
+
+.inline {
+  width: 100%;
+}

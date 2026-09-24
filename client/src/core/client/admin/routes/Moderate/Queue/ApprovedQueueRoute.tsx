@@ -134,6 +134,7 @@ const enhanced = withPaginationContainer<
                 id
               }
               author {
+                id
                 commentsRejectedOnSites
                 allCommentsRejected
               }

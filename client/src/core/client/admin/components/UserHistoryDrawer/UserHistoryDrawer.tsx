@@ -1,4 +1,4 @@
-import React, { FunctionComponent } from "react";
+import React, { FunctionComponent, useRef } from "react";
 
 import { Card, Modal } from "coral-ui/components/v2";
 
@@ -11,6 +11,8 @@ interface UserHistoryDrawerProps {
   onClose: () => void;
   userID?: string;
   setUserID?: (id: string) => void;
+  /** narraltiv: render as a permanent column instead of a modal. */
+  inline?: boolean;
 }
 
 const UserHistoryDrawer: FunctionComponent<UserHistoryDrawerProps> = ({
@@ -18,7 +20,25 @@ const UserHistoryDrawer: FunctionComponent<UserHistoryDrawerProps> = ({
   onClose,
   userID,
   setUserID,
+  inline = false,
 }) => {
+  const firstRef = useRef<any>(null);
+  const lastRef = useRef<any>(null);
+  if (inline) {
+    return (
+      <Card className={styles.inline} data-testid="userHistoryDrawer-inline">
+        {userID && (
+          <UserHistoryDrawerQuery
+            userID={userID}
+            onClose={onClose}
+            firstFocusableRef={firstRef}
+            lastFocusableRef={lastRef}
+            setUserID={setUserID}
+          />
+        )}
+      </Card>
+    );
+  }
   return (
     <Modal open={open} onClose={onClose} data-testid="userHistoryDrawer-modal">
       {({ firstFocusableRef, lastFocusableRef }) => (

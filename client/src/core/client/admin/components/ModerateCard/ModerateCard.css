@@ -112,8 +112,8 @@ $moderateCardLinkTextColor: $colors-teal-700;
 }
 
 .moderationReasonCard {
- padding: 0;
- margin: 0;
+  padding: 0;
+  margin: 0;
 }
 
 .storyLabel {

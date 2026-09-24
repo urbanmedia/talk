@@ -1,6 +1,44 @@
+/* narraltiv: user | queue | context */
+.layout {
+  width: 100%;
+  padding: 0 var(--spacing-4);
+  box-sizing: border-box;
+
+  display: grid;
+  grid-template-columns: minmax(300px, 380px) minmax(0, 600px) minmax(
+      420px,
+      1fr
+    );
+  gap: var(--spacing-4);
+  align-items: start;
+}
+
+.userColumn,
+.contextColumn {
+  position: sticky;
+  top: var(--spacing-4);
+  height: calc(100vh - 2 * var(--spacing-4));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.contextColumn {
+  overflow-y: auto;
+}
+
 .root {
-  width: calc(94 * var(--mini-unit));
+  min-width: 0;
   position: relative;
+}
+
+@media (max-width: 1280px) {
+  .layout {
+    grid-template-columns: minmax(0, 600px) minmax(360px, 1fr);
+  }
+  .userColumn {
+    display: none;
+  }
 }
 
 .viewNewButtonContainer {

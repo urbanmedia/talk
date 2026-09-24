@@ -286,6 +286,7 @@ const createQueueRoute = (
                     id
                   }
                   author {
+                    id
                     commentsRejectedOnSites
                     allCommentsRejected
                   }
@@ -299,6 +300,7 @@ const createQueueRoute = (
                     id
                   }
                   author {
+                    id
                     commentsRejectedOnSites
                     allCommentsRejected
                   }

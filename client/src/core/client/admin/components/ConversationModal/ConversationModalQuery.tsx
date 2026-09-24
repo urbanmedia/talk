@@ -1,4 +1,5 @@
 import { Localized } from "@fluent/react/compat";
+import cn from "classnames";
 import React, { FunctionComponent } from "react";
 import { graphql } from "react-relay";
 
@@ -20,6 +21,8 @@ interface Props {
   firstFocusableRef: React.RefObject<any>;
   onUsernameClicked: (userID: string) => void;
   lastFocusableRef: React.RefObject<any>;
+  /** narraltiv: fill the side panel instead of a fixed-width modal. */
+  inline?: boolean;
 }
 
 const ConversationModalQuery: FunctionComponent<Props> = ({
@@ -27,6 +30,7 @@ const ConversationModalQuery: FunctionComponent<Props> = ({
   onClose,
   lastFocusableRef,
   onUsernameClicked,
+  inline = false,
 }) => {
   return (
     <QueryRenderer<QueryTypes>
@@ -67,7 +71,10 @@ const ConversationModalQuery: FunctionComponent<Props> = ({
         }
 
         return (
-          <Card className={styles.root} data-testid="conversation-modal">
+          <Card
+            className={cn(styles.root, { [styles.inline]: inline })}
+            data-testid="conversation-modal"
+          >
             <ConversationModalHeaderContainer
               onClose={onClose}
               comment={props.comment}
