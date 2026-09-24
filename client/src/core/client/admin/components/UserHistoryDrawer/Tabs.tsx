@@ -35,7 +35,7 @@ const UserHistoryTabs: FunctionComponent<Props> = ({
   notesCount,
   setUserID,
 }) => {
-  const [currentTab, setCurrentTab] = useState<UserTabs>("ALL_COMMENTS");
+  const [currentTab, setCurrentTab] = useState<UserTabs>("NOTES");
 
   const onTabChanged = useCallback(
     (tab: UserTabs) => {
