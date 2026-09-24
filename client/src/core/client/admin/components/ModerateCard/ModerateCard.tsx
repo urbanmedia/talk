@@ -55,6 +55,7 @@ interface Props {
     id: string;
     username: string | null;
   } | null;
+  parentBody?: string | null;
   comment: PropTypesOf<typeof MarkersContainer>["comment"] &
     PropTypesOf<typeof CommentAuthorContainer>["comment"] &
     PropTypesOf<typeof MediaContainer>["comment"];
@@ -112,6 +113,7 @@ const ModerateCard: FunctionComponent<Props> = ({
   body,
   highlight = false,
   inReplyTo,
+  parentBody,
   comment,
   settings,
   rating,
@@ -264,6 +266,11 @@ const ModerateCard: FunctionComponent<Props> = ({
             </div>
           )}
           <div className={styles.contentArea}>
+            {inReplyTo && parentBody && !mini && (
+              <CommentContent className={styles.parentQuote}>
+                {parentBody}
+              </CommentContent>
+            )}
             <div className={styles.content}>
               <CommentContent
                 highlight={highlight}

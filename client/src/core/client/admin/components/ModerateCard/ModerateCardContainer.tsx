@@ -362,6 +362,7 @@ const ModerateCardContainer: FunctionComponent<Props> = ({
           rating={isRatingsAndReviews ? comment.rating : null}
           highlight={highlight}
           inReplyTo={comment.parent && comment.parent.author}
+          parentBody={comment.parent && comment.parent.body}
           comment={comment}
           settings={settings}
           dangling={danglingLogic(comment.status)}
@@ -499,6 +500,7 @@ const enhanced = withFragmentContainer<Props>({
         edited
       }
       parent {
+        body
         author {
           id
           username
