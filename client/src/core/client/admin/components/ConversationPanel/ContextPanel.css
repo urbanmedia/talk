@@ -1,0 +1,18 @@
+.root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.tabBar {
+  flex: none;
+  padding: 0 var(--spacing-3);
+  border-bottom: 1px solid var(--palette-grey-300);
+}
+
+.body {
+  flex: auto;
+  min-height: 0;
+  overflow: hidden;
+}

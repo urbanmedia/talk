@@ -9,7 +9,7 @@ import React, {
 } from "react";
 
 import AutoLoadMore from "coral-admin/components/AutoLoadMore";
-import ConversationPanel from "coral-admin/components/ConversationPanel/ConversationPanel";
+import ContextPanel from "coral-admin/components/ConversationPanel/ContextPanel";
 import ModerateCardContainer from "coral-admin/components/ModerateCard";
 import UserHistoryDrawer from "coral-admin/components/UserHistoryDrawer";
 import { HOTKEYS } from "coral-admin/constants";
@@ -222,7 +222,7 @@ const Queue: FunctionComponent<Props> = ({
       </HorizontalGutter>
       <aside className={styles.contextColumn}>
         {conversationCommentID && (
-          <ConversationPanel
+          <ContextPanel
             commentID={conversationCommentID}
             onUsernameClicked={onSetUserDrawerUserID}
           />

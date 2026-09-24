@@ -119,7 +119,10 @@ const Moderate: FunctionComponent<Props> = ({
         <QueueSort />
       </SubBar>
       <div className={styles.background} />
-      <MainLayout data-testid="moderate-main-container">
+      <MainLayout
+        data-testid="moderate-main-container"
+        className={styles.fullWidth}
+      >
         <main className={styles.main}>
           {isArchived ? (
             <CallOut

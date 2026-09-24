@@ -2062,3 +2062,15 @@ controlPanel-redis-flush = Flush
 ## narraltiv
 narraltiv-conversation-approveButton = Approve
 narraltiv-conversation-approved = Approved
+narraltiv-context-tab-context = Context
+narraltiv-context-tab-article = Article
+narraltiv-article-section = Section
+narraltiv-article-author = Author
+narraltiv-article-published = Published
+narraltiv-article-comments = Published comments
+narraltiv-article-unmoderated = Unmoderated
+narraltiv-article-pending = Pending
+narraltiv-article-reported = Reported
+narraltiv-article-rejected = Rejected
+narraltiv-article-open = Open article
+narraltiv-article-moderate = Moderate this article

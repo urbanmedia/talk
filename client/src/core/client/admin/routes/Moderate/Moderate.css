@@ -10,6 +10,11 @@ $moderate-background: var(--palette-grey-100);
   background-color: $moderate-background;
 }
 
+/* narraltiv: use the whole screen for the three columns. */
+.fullWidth.fullWidth {
+  max-width: none;
+}
+
 .main {
   margin: var(--spacing-5) 0 var(--spacing-7) 0;
   display: flex;
