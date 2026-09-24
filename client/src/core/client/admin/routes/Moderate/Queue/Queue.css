@@ -24,7 +24,8 @@
 }
 
 .contextColumn {
-  overflow-y: auto;
+  background-color: var(--palette-background-body);
+  border-radius: var(--round-corners);
 }
 
 .root {

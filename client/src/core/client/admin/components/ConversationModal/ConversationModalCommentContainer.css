@@ -49,3 +49,14 @@ $conversationModalCommentText: var(--palette-text-500);
     opacity: 1 !important;
   }
 }
+
+.panelItem {
+  padding-left: var(--spacing-2);
+  border-left: 2px solid var(--palette-grey-300);
+}
+
+.approveButton {
+  height: fit-content;
+  margin-top: var(--spacing-1);
+  margin-bottom: var(--spacing-1);
+}

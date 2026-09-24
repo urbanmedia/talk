@@ -1,0 +1,10 @@
+.scroll {
+  height: 100%;
+  overflow-y: auto;
+  padding: var(--spacing-3);
+  box-sizing: border-box;
+}
+
+.item + .item {
+  margin-top: var(--spacing-3);
+}

@@ -10,14 +10,17 @@ import React, {
 import { graphql } from "react-relay";
 
 import { MediaContainer } from "coral-admin/components/MediaContainer";
-import { RejectCommentMutation } from "coral-admin/mutations";
+import {
+  ApproveCommentMutation,
+  RejectCommentMutation,
+} from "coral-admin/mutations";
 import { parseModerationOptions } from "coral-framework/helpers";
 import {
   useLocal,
   useMutation,
   withFragmentContainer,
 } from "coral-framework/lib/relay";
-import { RemoveIcon, SvgIcon } from "coral-ui/components/icons";
+import { CheckIcon, RemoveIcon, SvgIcon } from "coral-ui/components/icons";
 import {
   Button,
   ClickOutside,
@@ -45,6 +48,8 @@ interface Props {
   onUsernameClick: (id?: string) => void;
   isParent?: boolean;
   isReply?: boolean;
+  /** narraltiv: thread depth in the side panel; enables indent and approve. */
+  indent?: number;
 }
 
 const ConversationModalCommentContainer: FunctionComponent<Props> = ({
@@ -53,8 +58,11 @@ const ConversationModalCommentContainer: FunctionComponent<Props> = ({
   isParent,
   isReply,
   onUsernameClick,
+  indent,
 }) => {
+  const inPanel = indent !== undefined;
   const rejectComment = useMutation(RejectCommentMutation);
+  const approveComment = useMutation(ApproveCommentMutation);
   const { match } = useRouter();
   const { storyID, siteID, section } = parseModerationOptions(match);
   const [{ moderationQueueSort, dsaFeaturesEnabled }] =
@@ -104,6 +112,27 @@ const ConversationModalCommentContainer: FunctionComponent<Props> = ({
       section,
     ]
   );
+  const onApproveComment = useCallback(async () => {
+    if (!comment.revision) {
+      return;
+    }
+    await approveComment({
+      commentID: comment.id,
+      commentRevisionID: comment.revision.id,
+      storyID,
+      siteID,
+      section,
+      orderBy: moderationQueueSort,
+    });
+  }, [
+    approveComment,
+    comment.id,
+    comment.revision,
+    moderationQueueSort,
+    section,
+    siteID,
+    storyID,
+  ]);
   const rejectButtonOptions = useMemo((): {
     localization: string;
     variant: "regular" | "outlined";
@@ -129,18 +158,33 @@ const ConversationModalCommentContainer: FunctionComponent<Props> = ({
     };
   }, [comment.status]);
   return (
-    <HorizontalGutter data-testid={`conversation-modal-comment-${comment.id}`}>
+    <HorizontalGutter
+      data-testid={`conversation-modal-comment-${comment.id}`}
+      className={cn({ [styles.panelItem]: inPanel })}
+      style={
+        inPanel
+          ? {
+              marginLeft: `calc(${Math.min(
+                indent ?? 0,
+                4
+              )} * var(--spacing-5))`,
+            }
+          : undefined
+      }
+    >
       <Flex>
-        <Flex
-          direction="column"
-          alignItems="center"
-          className={cn(styles.adornments, {
-            [styles.highlightedCircle]: isHighlighted,
-          })}
-        >
-          {!isReply && <Circle className={styles.circle} />}
-          {(isParent || isReply) && <Line className={styles.line} />}
-        </Flex>
+        {!inPanel && (
+          <Flex
+            direction="column"
+            alignItems="center"
+            className={cn(styles.adornments, {
+              [styles.highlightedCircle]: isHighlighted,
+            })}
+          >
+            {!isReply && <Circle className={styles.circle} />}
+            {(isParent || isReply) && <Line className={styles.line} />}
+          </Flex>
+        )}
         <HorizontalGutter
           spacing={1}
           className={cn(styles.root, {
@@ -179,7 +223,30 @@ const ConversationModalCommentContainer: FunctionComponent<Props> = ({
                 </div>
               </Flex>
             </Flex>
-            <Flex>
+            <Flex direction={inPanel ? "column" : "row"}>
+              {inPanel && (
+                <Button
+                  className={styles.approveButton}
+                  color="regular"
+                  variant={
+                    comment.status === "APPROVED" ? "regular" : "outlined"
+                  }
+                  iconLeft
+                  disabled={comment.status === "APPROVED"}
+                  onClick={onApproveComment}
+                >
+                  <SvgIcon size="xs" Icon={CheckIcon} />
+                  {comment.status === "APPROVED" ? (
+                    <Localized id="narraltiv-conversation-approved">
+                      <span>Approved</span>
+                    </Localized>
+                  ) : (
+                    <Localized id="narraltiv-conversation-approveButton">
+                      <span>Approve</span>
+                    </Localized>
+                  )}
+                </Button>
+              )}
               <Popover
                 id={`reject-reason-${comment.id}`}
                 modifiers={{
@@ -232,7 +299,7 @@ const ConversationModalCommentContainer: FunctionComponent<Props> = ({
           </Flex>
         </HorizontalGutter>
       </Flex>
-      {isReply && comment.replyCount > 0 && (
+      {!inPanel && isReply && comment.replyCount > 0 && (
         <div className={styles.showReplies}>
           {!showReplies && (
             <Localized id="conversation-modal-showReplies">

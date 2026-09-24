@@ -2058,3 +2058,7 @@ reports-username-not-available = Username not available
 controlPanel-redis-redis = Redis
 controlPanel-redis-flushRedis = Flush Redis
 controlPanel-redis-flush = Flush
+
+## narraltiv
+narraltiv-conversation-approveButton = Approve
+narraltiv-conversation-approved = Approved

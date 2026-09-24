@@ -9,7 +9,7 @@ import React, {
 } from "react";
 
 import AutoLoadMore from "coral-admin/components/AutoLoadMore";
-import ConversationModalQuery from "coral-admin/components/ConversationModal/ConversationModalQuery";
+import ConversationPanel from "coral-admin/components/ConversationPanel/ConversationPanel";
 import ModerateCardContainer from "coral-admin/components/ModerateCard";
 import UserHistoryDrawer from "coral-admin/components/UserHistoryDrawer";
 import { HOTKEYS } from "coral-admin/constants";
@@ -65,8 +65,6 @@ const Queue: FunctionComponent<Props> = ({
   const [selectedComment, setSelectedComment] = useState<number | null>(-1);
   const [singleView, setSingleView] = useState(false);
   const [conversationCommentID, setConversationCommentID] = useState("");
-  const panelFirstRef = useRef<any>(null);
-  const panelLastRef = useRef<any>(null);
   const [hasModerated, setHasModerated] = useState(false);
   const [comments, setComments] = useState<typeof unfilteredComments>([]);
   const memoize = useMemoizer();
@@ -157,10 +155,6 @@ const Queue: FunctionComponent<Props> = ({
     setConversationCommentID(commentID);
   }, []);
 
-  const onClosePanel = useCallback(() => {
-    setConversationCommentID(activeCommentID);
-  }, [activeCommentID]);
-
   const onCloseUser = useCallback(() => {
     setUserDrawerID(activeAuthorID);
   }, [activeAuthorID]);
@@ -228,12 +222,8 @@ const Queue: FunctionComponent<Props> = ({
       </HorizontalGutter>
       <aside className={styles.contextColumn}>
         {conversationCommentID && (
-          <ConversationModalQuery
-            inline
+          <ConversationPanel
             commentID={conversationCommentID}
-            onClose={onClosePanel}
-            firstFocusableRef={panelFirstRef}
-            lastFocusableRef={panelLastRef}
             onUsernameClicked={onSetUserDrawerUserID}
           />
         )}
