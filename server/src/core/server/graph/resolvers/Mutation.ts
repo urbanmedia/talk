@@ -167,10 +167,11 @@ export const Mutation: Required<GQLMutationTypeResolver<void>> = {
       ctx.tenant.id,
       input.commentID,
       input.source,
-      input.labels.map(({ model, confidence, reason, code }) => ({
+      input.labels.map(({ model, confidence, reason, categories, code }) => ({
         code,
         confidence: confidence ?? undefined,
         reason: reason ?? undefined,
+        categories: categories ?? undefined,
         source: {
           kind: "SERVICE" as const,
           name: input.source,

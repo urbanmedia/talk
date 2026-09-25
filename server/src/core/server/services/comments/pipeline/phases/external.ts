@@ -108,6 +108,7 @@ export interface ExternalModerationLabel {
   code: string;
   confidence?: number;
   reason?: string;
+  categories?: string[];
   model?: string;
 }
 
@@ -160,6 +161,7 @@ const ExternalModerationResponseSchema = Joi.object().keys({
       code: Joi.string().trim().max(64).required(),
       confidence: Joi.number().min(0).max(1).optional(),
       reason: Joi.string().max(2000).optional(),
+      categories: Joi.array().items(Joi.string().max(200)).max(10).optional(),
       model: Joi.string().max(200).optional(),
     })
   ),

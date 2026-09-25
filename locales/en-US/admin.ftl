@@ -2076,3 +2076,4 @@ narraltiv-article-open = Open article
 narraltiv-article-moderate = Moderate this article
 narraltiv-labels-all = All
 narraltiv-labels-unlabeled = No label
+narraltiv-labels-categories = Patterns

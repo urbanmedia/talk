@@ -734,6 +734,11 @@ type CommentLabel {
   """
   reason: String
 
+  """
+  categories name the patterns found, e.g. "Gruppenbezogene Abwertung".
+  """
+  categories: [String!]!
+
   source: CommentLabelSource!
   createdAt: Time!
 }
@@ -773,6 +778,7 @@ input CommentLabelInput {
   code: String!
   confidence: Float
   reason: String
+  categories: [String!]
   model: String
 }
 

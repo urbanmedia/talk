@@ -22,3 +22,4 @@ narraltiv-article-open = Artikel öffnen
 narraltiv-article-moderate = Diesen Artikel moderieren
 narraltiv-labels-all = Alle
 narraltiv-labels-unlabeled = Ohne Label
+narraltiv-labels-categories = Merkmale

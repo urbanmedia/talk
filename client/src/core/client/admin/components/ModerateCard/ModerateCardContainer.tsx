@@ -510,6 +510,7 @@ const enhanced = withFragmentContainer<Props>({
         code
         confidence
         reason
+        categories
         source {
           name
           model

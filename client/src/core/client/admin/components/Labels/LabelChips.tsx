@@ -1,3 +1,4 @@
+import { Localized } from "@fluent/react/compat";
 import cn from "classnames";
 import React, { FunctionComponent, useState } from "react";
 
@@ -9,6 +10,7 @@ interface CommentLabel {
   readonly code: string;
   readonly confidence: number | null;
   readonly reason: string | null;
+  readonly categories: ReadonlyArray<string>;
   readonly source: { readonly name: string; readonly model: string | null };
 }
 
@@ -60,7 +62,21 @@ const LabelChips: FunctionComponent<Props> = ({ labels, taxonomy }) => {
       </div>
       {current && (
         <div className={styles.reason}>
-          {current.label.reason}
+          {current.label.categories.length > 0 && (
+            <>
+              <Localized id="narraltiv-labels-categories">
+                <div className={styles.reasonHeading}>Patterns</div>
+              </Localized>
+              <ul className={styles.categories}>
+                {current.label.categories.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+            </>
+          )}
+          {current.label.reason && (
+            <p className={styles.reasonText}>{current.label.reason}</p>
+          )}
           <span className={styles.source}>
             {current.label.source.name}
             {current.label.source.model

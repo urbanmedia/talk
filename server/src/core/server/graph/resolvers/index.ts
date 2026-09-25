@@ -100,6 +100,10 @@ const Resolvers: GQLResolver = {
   BanStatusHistory,
   CloseCommenting,
   Comment,
+  // narraltiv: older labels have no categories.
+  CommentLabel: {
+    categories: (label: { categories?: string[] }) => label.categories || [],
+  },
   CommentCounts,
   CommentCreatedPayload,
   CommentEditedPayload,

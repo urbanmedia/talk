@@ -222,9 +222,15 @@ export const MarkersContainer: React.FunctionComponent<
 
   const phases = useMemo(() => {
     const validPhases: Array<React.ReactElement<any>> =
-      props.comment?.revision?.metadata?.externalModeration?.map((p) => (
-        <Marker key={p.name}>{p.name}</Marker>
-      )) || [];
+      props.comment?.revision?.metadata?.externalModeration
+        // narraltiv: label-only phases decided nothing; the label shows the source.
+        ?.filter(
+          (p) =>
+            p.result.status ||
+            (p.result.tags && p.result.tags.length > 0) ||
+            (p.result.actions && p.result.actions.length > 0)
+        )
+        .map((p) => <Marker key={p.name}>{p.name}</Marker>) || [];
 
     return validPhases;
   }, [props.comment]);

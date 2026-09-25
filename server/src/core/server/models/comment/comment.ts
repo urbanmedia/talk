@@ -196,6 +196,7 @@ export interface CommentLabel {
   code: string;
   confidence?: number;
   reason?: string;
+  categories?: string[];
   source: { kind: "PHASE" | "SERVICE"; name: string; model?: string };
   createdAt: Date;
 }
