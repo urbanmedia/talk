@@ -1,4 +1,5 @@
 import { Localized } from "@fluent/react/compat";
+import cn from "classnames";
 import key from "keymaster";
 import React, {
   FunctionComponent,
@@ -192,21 +193,28 @@ const Queue: FunctionComponent<Props> = ({
           singleView={singleView}
           selected={selectedComment}
           card={(comment, i) => (
-            <ModerateCardContainer
+            <div
               key={comment.id}
-              settings={settings}
-              viewer={viewer}
-              comment={comment}
-              danglingLogic={danglingLogic}
-              showStoryInfo={showStoryInfo}
-              onUsernameClicked={onSetUserDrawerUserID}
-              onConversationClicked={onShowConversation}
-              onSetSelected={memoize(i, () => setSelectedComment(i))}
-              selected={selectedComment === i}
-              selectPrev={selectPrev}
-              selectNext={selectNext}
-              onModerated={() => setHasModerated(true)}
-            />
+              className={cn(styles.slot, {
+                [styles.activeSlot]: comment.id === activeCommentID,
+              })}
+            >
+              <ModerateCardContainer
+                key={comment.id}
+                settings={settings}
+                viewer={viewer}
+                comment={comment}
+                danglingLogic={danglingLogic}
+                showStoryInfo={showStoryInfo}
+                onUsernameClicked={onSetUserDrawerUserID}
+                onConversationClicked={onShowConversation}
+                onSetSelected={memoize(i, () => setSelectedComment(i))}
+                selected={selectedComment === i}
+                selectPrev={selectPrev}
+                selectNext={selectNext}
+                onModerated={() => setHasModerated(true)}
+              />
+            </div>
           )}
         />
 
