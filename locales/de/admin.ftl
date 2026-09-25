@@ -20,3 +20,5 @@ narraltiv-article-reported = Gemeldet
 narraltiv-article-rejected = Abgelehnt
 narraltiv-article-open = Artikel öffnen
 narraltiv-article-moderate = Diesen Artikel moderieren
+narraltiv-labels-all = Alle
+narraltiv-labels-unlabeled = Ohne Label

@@ -476,6 +476,7 @@ export default async function create(
       section: story.metadata?.section,
       // Remap the tags to include the createdAt.
       tags: result.tags.map((tag) => ({ type: tag, createdAt: now })),
+      labels: result.labels,
       body: result.body,
       status: result.status,
       ancestorIDs,

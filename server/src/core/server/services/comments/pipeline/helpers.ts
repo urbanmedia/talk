@@ -24,6 +24,11 @@ export function mergePhaseResult(
     final.metadata = { ...metadata, ...result.metadata };
   }
 
+  // narraltiv: collect labels from all phases.
+  if (result.labels && result.labels.length > 0) {
+    final.labels = [...(final.labels || []), ...result.labels];
+  }
+
   // If the result modified the comment body, we should replace it.
   if (!isUndefined(result.body)) {
     final.body = result.body;

@@ -46,6 +46,8 @@ interface Props {
   emptyElement?: React.ReactElement;
   showStoryInfo: boolean;
   viewNewCount?: number;
+  /** narraltiv: rendered above the cards, e.g. the label filter. */
+  header?: React.ReactNode;
 }
 
 const Queue: FunctionComponent<Props> = ({
@@ -60,6 +62,7 @@ const Queue: FunctionComponent<Props> = ({
   showStoryInfo,
   viewNewCount,
   onViewNew,
+  header,
 }) => {
   const { window } = useCoralContext();
   const [userDrawerId, setUserDrawerID] = useState("");
@@ -172,6 +175,7 @@ const Queue: FunctionComponent<Props> = ({
         />
       </aside>
       <HorizontalGutter className={styles.root} size="double">
+        {header}
         {Boolean(viewNewCount && viewNewCount > 0) && (
           <Flex
             justifyContent="center"

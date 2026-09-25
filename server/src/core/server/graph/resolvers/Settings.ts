@@ -6,6 +6,7 @@ import {
 import validFeatureFlagsFilter from "coral-server/models/settings/validFeatureFlagsFilter";
 import {
   areRepliesFlattened,
+  defaultModerationLabels,
   hasFeatureFlag,
   isAMPEnabled,
   isForReviewQueueEnabled,
@@ -22,6 +23,10 @@ import {
 import { LiveConfigurationInput } from "./LiveConfiguration";
 
 export const Settings: GQLSettingsTypeResolver<Tenant> = {
+  moderationLabels: ({ moderationLabels }) =>
+    moderationLabels && moderationLabels.length > 0
+      ? moderationLabels
+      : defaultModerationLabels,
   slack: ({ slack = {} }) => slack,
   featureFlags: ({ featureFlags = [] }, args, ctx) =>
     featureFlags.filter(validFeatureFlagsFilter(ctx.user)),

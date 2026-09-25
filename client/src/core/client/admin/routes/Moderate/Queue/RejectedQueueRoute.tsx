@@ -20,6 +20,7 @@ import {
   SectionFilter,
 } from "coral-admin/__generated__/RejectedQueueRoutePaginationQuery.graphql";
 
+import LabelFilterBar from "coral-admin/components/Labels/LabelFilterBar";
 import EmptyMessage from "./EmptyMessage";
 import LoadingQueue from "./LoadingQueue";
 import Queue from "./Queue";
@@ -97,6 +98,9 @@ export const RejectedQueueRoute: FunctionComponent<Props> = (props) => {
           </Localized>
         }
         showStoryInfo={!props.storyID}
+        header={
+          <LabelFilterBar labels={props.query.settings.moderationLabels} />
+        }
       />
     </IntersectionProvider>
   );
@@ -120,6 +124,7 @@ const enhanced = withPaginationContainer<
         siteID: { type: "ID" }
         section: { type: "SectionFilter" }
         orderBy: { type: "COMMENT_SORT", defaultValue: CREATED_AT_DESC }
+        label: { type: "String" }
       ) {
         comments(
           status: REJECTED
@@ -129,6 +134,7 @@ const enhanced = withPaginationContainer<
           first: $count
           after: $cursor
           orderBy: $orderBy
+          label: $label
         ) @connection(key: "RejectedQueue_comments", filters: []) {
           edges {
             node {
@@ -141,6 +147,12 @@ const enhanced = withPaginationContainer<
           }
         }
         settings {
+          moderationLabels {
+            code
+            name
+            color
+            enabled
+          }
           ...ModerateCardContainer_settings
         }
         viewer {
@@ -170,6 +182,7 @@ const enhanced = withPaginationContainer<
         $cursor: Cursor
         $count: Int!
         $orderBy: COMMENT_SORT
+        $label: String
       ) {
         ...RejectedQueueRoute_query
           @arguments(
@@ -179,6 +192,7 @@ const enhanced = withPaginationContainer<
             count: $count
             cursor: $cursor
             orderBy: $orderBy
+            label: $label
           )
       }
     `,
@@ -193,6 +207,7 @@ export const routeConfig = createRouteConfig<Props, RejectedQueueRoute_query>({
       $siteID: ID
       $section: SectionFilter
       $initialOrderBy: COMMENT_SORT
+      $initialLabel: String
     ) {
       ...RejectedQueueRoute_query
         @arguments(
@@ -200,6 +215,7 @@ export const routeConfig = createRouteConfig<Props, RejectedQueueRoute_query>({
           siteID: $siteID
           section: $section
           orderBy: $initialOrderBy
+          label: $initialLabel
         )
     }
   `,
@@ -211,6 +227,7 @@ export const routeConfig = createRouteConfig<Props, RejectedQueueRoute_query>({
     return {
       ...params,
       initialOrderBy,
+      initialLabel: match.location.query.label || null,
     };
   },
   cacheConfig: { force: true },

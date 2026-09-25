@@ -1,6 +1,10 @@
 import { defaultTo } from "lodash";
 
-import { CommentConnectionInput } from "coral-server/models/comment";
+import {
+  CommentConnectionInput,
+  countCommentLabels,
+  labelFilter,
+} from "coral-server/models/comment";
 import { retrieveCommentConnection } from "coral-server/services/comments";
 
 import {
@@ -26,14 +30,17 @@ export const ModerationQueue: GQLModerationQueueTypeResolver<ModerationQueueInpu
     },
     comments: (
       { connection },
-      { first, after, orderBy },
+      { first, after, orderBy, label },
       { mongo, tenant, logger }
     ) => {
       return retrieveCommentConnection(mongo, tenant.id, {
         ...connection,
+        filter: { ...connection.filter, ...labelFilter(label) },
         first: defaultTo(first, 10),
         after,
         orderBy: defaultTo(orderBy, GQLCOMMENT_SORT.CREATED_AT_DESC),
       });
     },
+    labelCounts: ({ connection }, args, { mongo, tenant }) =>
+      countCommentLabels(mongo, tenant.id, connection.filter || {}),
   };

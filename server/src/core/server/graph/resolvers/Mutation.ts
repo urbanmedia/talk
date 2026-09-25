@@ -1,4 +1,5 @@
 import { GQLMutationTypeResolver } from "coral-server/graph/schema/__generated__/types";
+import { setCommentLabels } from "coral-server/models/comment";
 
 export const Mutation: Required<GQLMutationTypeResolver<void>> = {
   editComment: async (source, { input }, ctx) => ({
@@ -159,6 +160,27 @@ export const Mutation: Required<GQLMutationTypeResolver<void>> = {
     story: await ctx.mutators.Stories.scrape(input),
     clientMutationId: input.clientMutationId,
   }),
+  setCommentLabels: async (source, { input }, ctx) => {
+    const now = new Date();
+    const comment = await setCommentLabels(
+      ctx.mongo,
+      ctx.tenant.id,
+      input.commentID,
+      input.source,
+      input.labels.map(({ model, confidence, reason, code }) => ({
+        code,
+        confidence: confidence ?? undefined,
+        reason: reason ?? undefined,
+        source: {
+          kind: "SERVICE" as const,
+          name: input.source,
+          model: model ?? undefined,
+        },
+        createdAt: now,
+      }))
+    );
+    return { comment, clientMutationId: input.clientMutationId };
+  },
   approveComment: async (source, { input }, ctx) => ({
     comment: await ctx.mutators.Actions.approveComment(input),
     clientMutationId: input.clientMutationId,

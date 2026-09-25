@@ -6,6 +6,14 @@ The goal of this document is to date-mark the indexes you add to support the cha
 
 If you are releasing, you can use this readme to check all the indexes prior to the release you are deploying and have a good idea of what indexes you might need to deploy to Mongo along with your release of a new Coral Docker image to kubernetes.
 
+## 2026-09-25 (narraltiv)
+
+```
+db.comments.createIndex({ tenantID: 1, status: 1, "labels.code": 1, createdAt: -1 });
+```
+
+- Supports the label (lane) filter and label counts in the moderation queues.
+
 ## 2024-03-07
 
 ```

@@ -48,6 +48,7 @@ import {
   UserToRejectedCommentsArgs,
 } from "coral-server/graph/schema/__generated__/types";
 
+import { labelFilter } from "coral-server/models/comment";
 import { requiredPropertyFilter, sectionFilter } from "./helpers";
 import { SingletonResolver } from "./util";
 
@@ -219,6 +220,7 @@ export default (ctx: GraphContext) => ({
     section,
     status,
     tag,
+    label,
     query,
     orderBy,
   }: QueryToCommentsArgs) => {
@@ -247,6 +249,7 @@ export default (ctx: GraphContext) => ({
         filter: {
           ...queryFilter(query),
           ...tagFilter(tag),
+          ...labelFilter(label),
           ...sectionFilter(ctx.tenant, section),
           // If these properties are not provided or are null, remove them from
           // the filter because they do not exist in a nullable state on the

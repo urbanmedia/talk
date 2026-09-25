@@ -694,7 +694,102 @@ type ModerationQueue {
     first: Int = 10 @constraint(max: 50)
     after: Cursor
     orderBy: COMMENT_SORT = CREATED_AT_DESC
+    """
+    narraltiv: label filters by label code; "__unlabeled" returns unlabeled.
+    """
+    label: String
   ): CommentsConnection!
+
+  """
+  narraltiv: labelCounts counts the comments in this queue per label code.
+  """
+  labelCounts: [ModerationLabelCount!]! @auth(roles: [MODERATOR, ADMIN])
+}
+
+"""
+narraltiv: ModerationLabelCount is the number of queued comments with a label.
+The code "__unlabeled" counts comments without any label.
+"""
+type ModerationLabelCount {
+  code: String!
+  count: Int!
+}
+
+"""
+narraltiv: CommentLabel is one AI classification of a comment.
+"""
+type CommentLabel {
+  """
+  code references a ModerationLabel in the settings.
+  """
+  code: String!
+
+  """
+  confidence is between 0 and 1.
+  """
+  confidence: Float
+
+  """
+  reason explains the classification to the moderator.
+  """
+  reason: String
+
+  source: CommentLabelSource!
+  createdAt: Time!
+}
+
+"""
+narraltiv: CommentLabelSource names the system that produced a CommentLabel.
+"""
+type CommentLabelSource {
+  """
+  kind is PHASE (external moderation phase) or SERVICE (setCommentLabels).
+  """
+  kind: String!
+  name: String!
+  model: String
+}
+
+"""
+narraltiv: ModerationLabel is one entry of the label taxonomy (a lane).
+"""
+type ModerationLabel {
+  code: String!
+  name: String!
+  description: String
+  color: String
+  enabled: Boolean!
+}
+
+input ModerationLabelInput {
+  code: String!
+  name: String!
+  description: String
+  color: String
+  enabled: Boolean!
+}
+
+input CommentLabelInput {
+  code: String!
+  confidence: Float
+  reason: String
+  model: String
+}
+
+input SetCommentLabelsInput {
+  commentID: ID!
+
+  """
+  source replaces all labels previously set by this source.
+  """
+  source: String!
+  labels: [CommentLabelInput!]!
+  clientMutationId: String!
+}
+
+type SetCommentLabelsPayload {
+  comment: Comment
+  clientMutationId: String!
 }
 
 """
@@ -2126,6 +2221,11 @@ type Settings @cacheControl(maxAge: 30) {
   id is a canonical identifier for this Tenant.
   """
   id: ID!
+
+  """
+  narraltiv: moderationLabels is the label taxonomy (lanes).
+  """
+  moderationLabels: [ModerationLabel!]! @auth(roles: [MODERATOR, ADMIN])
 
   """
   domain is the domain that is associated with this Tenant.
@@ -4639,6 +4739,11 @@ type Comment @cacheControl(maxAge: 5) {
   tags: [Tag!]!
 
   """
+  narraltiv: labels are AI classifications (lanes) for moderators. Never public.
+  """
+  labels: [CommentLabel!]! @auth(roles: [MODERATOR, ADMIN])
+
+  """
   deleted is whether the comment has been deleted.
   """
   deleted: Boolean
@@ -5393,6 +5498,7 @@ type Query {
     status: COMMENT_STATUS
     section: SectionFilter
     tag: TAG
+    label: String
     query: String
     orderBy: COMMENT_SORT = CREATED_AT_DESC
   ): CommentsConnection! @auth(roles: [ADMIN, MODERATOR])
@@ -6790,6 +6896,11 @@ input DSAConfigurationInput {
 SettingsInput is the partial type of the Settings type for performing mutations.
 """
 input SettingsInput {
+  """
+  narraltiv: moderationLabels replaces the label taxonomy.
+  """
+  moderationLabels: [ModerationLabelInput!]
+
   """
   live provides configuration options related to live updates for stories on
   this site.
@@ -10782,6 +10893,12 @@ type Mutation {
   """
   approveComment(input: ApproveCommentInput!): ApproveCommentPayload!
     @auth(roles: [MODERATOR, ADMIN])
+
+  """
+  narraltiv: setCommentLabels stores AI classifications from a service.
+  """
+  setCommentLabels(input: SetCommentLabelsInput!): SetCommentLabelsPayload!
+    @auth(roles: [ADMIN])
 
   """
   rejectComment will mark the Comment as REJECTED.

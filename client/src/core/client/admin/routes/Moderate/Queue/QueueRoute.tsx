@@ -27,6 +27,7 @@ import { QueueRoutePaginationPendingQueryVariables } from "coral-admin/__generat
 import { QueueRoutePaginationReportedQueryVariables } from "coral-admin/__generated__/QueueRoutePaginationReportedQuery.graphql";
 import { QueueRoutePaginationUnmoderatedQueryVariables } from "coral-admin/__generated__/QueueRoutePaginationUnmoderatedQuery.graphql";
 
+import LabelFilterBar from "coral-admin/components/Labels/LabelFilterBar";
 import EmptyMessage from "./EmptyMessage";
 import LoadingQueue from "./LoadingQueue";
 import Queue from "./Queue";
@@ -194,6 +195,15 @@ export const QueueRoute: FunctionComponent<Props> = ({
         showStoryInfo={!storyID}
         viewNewCount={viewNewCount}
         onViewNew={onViewNew}
+        header={
+          settings && queue ? (
+            <LabelFilterBar
+              labels={settings.moderationLabels}
+              counts={queue.labelCounts}
+              total={queue.count}
+            />
+          ) : null
+        }
       />
     </IntersectionProvider>
   );
@@ -217,6 +227,7 @@ const createQueueRoute = (
       return {
         ...params,
         initialOrderBy,
+        initialLabel: match.location.query.label || null,
       };
     },
     query: queueQuery,
@@ -274,10 +285,19 @@ const createQueueRoute = (
             count: { type: "Int", defaultValue: 5 }
             cursor: { type: "Cursor" }
             orderBy: { type: "COMMENT_SORT", defaultValue: CREATED_AT_DESC }
+            label: { type: "String" }
           ) {
             count
-            comments(first: $count, after: $cursor, orderBy: $orderBy)
-              @connection(key: "Queue_comments") {
+            labelCounts {
+              code
+              count
+            }
+            comments(
+              first: $count
+              after: $cursor
+              orderBy: $orderBy
+              label: $label
+            ) @connection(key: "Queue_comments", filters: ["orderBy"]) {
               viewNewEdges {
                 cursor
                 node {
@@ -312,6 +332,12 @@ const createQueueRoute = (
         `,
         settings: graphql`
           fragment QueueRoute_settings on Settings {
+            moderationLabels {
+              code
+              name
+              color
+              enabled
+            }
             ...ModerateCardContainer_settings
           }
         `,
@@ -348,10 +374,12 @@ export const PendingQueueRoute = createQueueRoute(
       $siteID: ID
       $section: SectionFilter
       $initialOrderBy: COMMENT_SORT
+      $initialLabel: String
     ) {
       moderationQueues(storyID: $storyID, siteID: $siteID, section: $section) {
         pending {
-          ...QueueRoute_queue @arguments(orderBy: $initialOrderBy)
+          ...QueueRoute_queue
+            @arguments(orderBy: $initialOrderBy, label: $initialLabel)
         }
       }
       settings {
@@ -372,11 +400,17 @@ export const PendingQueueRoute = createQueueRoute(
       $count: Int!
       $cursor: Cursor
       $orderBy: COMMENT_SORT
+      $label: String
     ) {
       moderationQueues(storyID: $storyID, siteID: $siteID, section: $section) {
         pending {
           ...QueueRoute_queue
-            @arguments(count: $count, cursor: $cursor, orderBy: $orderBy)
+            @arguments(
+              count: $count
+              cursor: $cursor
+              orderBy: $orderBy
+              label: $label
+            )
         }
       }
     }
@@ -397,10 +431,12 @@ export const ReportedQueueRoute = createQueueRoute(
       $siteID: ID
       $section: SectionFilter
       $initialOrderBy: COMMENT_SORT
+      $initialLabel: String
     ) {
       moderationQueues(storyID: $storyID, siteID: $siteID, section: $section) {
         reported {
-          ...QueueRoute_queue @arguments(orderBy: $initialOrderBy)
+          ...QueueRoute_queue
+            @arguments(orderBy: $initialOrderBy, label: $initialLabel)
         }
       }
       settings {
@@ -421,11 +457,17 @@ export const ReportedQueueRoute = createQueueRoute(
       $count: Int!
       $cursor: Cursor
       $orderBy: COMMENT_SORT
+      $label: String
     ) {
       moderationQueues(storyID: $storyID, siteID: $siteID, section: $section) {
         reported {
           ...QueueRoute_queue
-            @arguments(count: $count, cursor: $cursor, orderBy: $orderBy)
+            @arguments(
+              count: $count
+              cursor: $cursor
+              orderBy: $orderBy
+              label: $label
+            )
         }
       }
     }
@@ -446,10 +488,12 @@ export const UnmoderatedQueueRoute = createQueueRoute(
       $siteID: ID
       $section: SectionFilter
       $initialOrderBy: COMMENT_SORT
+      $initialLabel: String
     ) {
       moderationQueues(storyID: $storyID, siteID: $siteID, section: $section) {
         unmoderated {
-          ...QueueRoute_queue @arguments(orderBy: $initialOrderBy)
+          ...QueueRoute_queue
+            @arguments(orderBy: $initialOrderBy, label: $initialLabel)
         }
       }
       settings {
@@ -470,11 +514,17 @@ export const UnmoderatedQueueRoute = createQueueRoute(
       $count: Int!
       $cursor: Cursor
       $orderBy: COMMENT_SORT
+      $label: String
     ) {
       moderationQueues(storyID: $storyID, siteID: $siteID, section: $section) {
         unmoderated {
           ...QueueRoute_queue
-            @arguments(count: $count, cursor: $cursor, orderBy: $orderBy)
+            @arguments(
+              count: $count
+              cursor: $cursor
+              orderBy: $orderBy
+              label: $label
+            )
         }
       }
     }

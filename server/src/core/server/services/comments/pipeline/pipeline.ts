@@ -23,6 +23,7 @@ import {
   GQLTAG,
 } from "coral-server/graph/schema/__generated__/types";
 
+import { CommentLabel } from "coral-server/models/comment";
 import { mergePhaseResult } from "./helpers";
 import { moderationPhases } from "./phases";
 import { WordListService } from "./phases/wordList/service";
@@ -69,6 +70,11 @@ export interface PhaseResult {
    * when a comment is edited.
    */
   tags: GQLTAG[];
+
+  /**
+   * narraltiv: labels are AI classifications stored on the new comment.
+   */
+  labels?: CommentLabel[];
 }
 
 export interface ModerationPhaseContextInput {

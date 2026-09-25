@@ -130,7 +130,49 @@ export interface TenantSettings
 /**
  * Tenant describes a given Tenant on Coral that has Stories, Comments, and Users.
  */
-export type Tenant = Settings & TenantSettings;
+/** narraltiv: one lane in the label taxonomy. */
+export interface ModerationLabelSetting {
+  code: string;
+  name: string;
+  description?: string | null;
+  color?: string | null;
+  enabled: boolean;
+}
+
+/** narraltiv: taxonomy used until the tenant defines its own. */
+export const defaultModerationLabels: ModerationLabelSetting[] = [
+  {
+    code: "grey_area",
+    name: "Grauzone",
+    description: "Lawful but awful: Einordnung durch die Moderation nötig.",
+    color: "#B07414",
+    enabled: true,
+  },
+  {
+    code: "rule_violation",
+    name: "Regelverstoß",
+    description: "Verstößt voraussichtlich gegen die Netiquette.",
+    color: "#C64A3F",
+    enabled: true,
+  },
+  { code: "escalation", name: "Eskalation", color: "#B8562A", enabled: false },
+  {
+    code: "disinformation",
+    name: "Desinformation",
+    color: "#4E6796",
+    enabled: false,
+  },
+  { code: "fact_check", name: "Fact-Check", color: "#2F7C7C", enabled: false },
+  {
+    code: "newsroom_hint",
+    name: "Redaktionshinweis",
+    color: "#3F7D3A",
+    enabled: false,
+  },
+];
+
+export type Tenant = Settings &
+  TenantSettings & { moderationLabels?: ModerationLabelSetting[] };
 
 /**
  * CreateTenantInput is the set of properties that can be set when a given

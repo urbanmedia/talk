@@ -73,6 +73,7 @@ export const maybeLoadOnlyID = async (
 };
 
 export const Comment: GQLCommentTypeResolver<comment.Comment> = {
+  labels: (c) => c.labels || [],
   body: (c) => (c.revisions.length > 0 ? getLatestRevision(c).body : null),
   // Send the whole comment back when you request revisions. This way, we get to
   // know the comment ID. The field mapping is handled by the CommentRevision

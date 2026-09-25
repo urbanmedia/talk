@@ -36,6 +36,7 @@ import { ModerateCardContainerLocal } from "coral-admin/__generated__/ModerateCa
 import { UserStatusChangeContainer_viewer } from "coral-admin/__generated__/UserStatusChangeContainer_viewer.graphql";
 import { RejectCommentInput } from "coral-stream/__generated__/RejectCommentMutation.graphql";
 
+import LabelChips from "coral-admin/components/Labels/LabelChips";
 import FeatureCommentMutation from "./FeatureCommentMutation";
 import ModerateCard from "./ModerateCard";
 import ModeratedByContainer from "./ModeratedByContainer";
@@ -363,6 +364,12 @@ const ModerateCardContainer: FunctionComponent<Props> = ({
           highlight={highlight}
           inReplyTo={comment.parent && comment.parent.author}
           parentBody={comment.parent && comment.parent.body}
+          labelChips={
+            <LabelChips
+              labels={comment.labels}
+              taxonomy={settings.moderationLabels}
+            />
+          }
           comment={comment}
           settings={settings}
           dangling={danglingLogic(comment.status)}
@@ -499,6 +506,15 @@ const enhanced = withFragmentContainer<Props>({
       editing {
         edited
       }
+      labels {
+        code
+        confidence
+        reason
+        source {
+          name
+          model
+        }
+      }
       parent {
         body
         author {
@@ -533,6 +549,12 @@ const enhanced = withFragmentContainer<Props>({
   `,
   settings: graphql`
     fragment ModerateCardContainer_settings on Settings {
+      moderationLabels {
+        code
+        name
+        color
+        enabled
+      }
       protectedEmailDomains
       locale
       wordList {

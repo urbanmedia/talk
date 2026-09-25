@@ -103,9 +103,20 @@ export interface ExternalModerationRequest {
   tenantDomain: string;
 }
 
+/** narraltiv: label as returned by an external phase. */
+export interface ExternalModerationLabel {
+  code: string;
+  confidence?: number;
+  reason?: string;
+  model?: string;
+}
+
 export type ExternalModerationResponse = Partial<
   Pick<PhaseResult, "status" | "tags" | "moderationAction">
-> & { actions: PhaseResult["commentActions"] };
+> & {
+  actions: PhaseResult["commentActions"];
+  labels?: ExternalModerationLabel[];
+};
 
 const ExternalModerationResponseSchema = Joi.object().keys({
   moderationAction: Joi.object()
@@ -142,6 +153,15 @@ const ExternalModerationResponseSchema = Joi.object().keys({
     .allow(...Object.keys(GQLCOMMENT_STATUS)),
   tags: Joi.array().items(
     Joi.string().only().allow(GQLTAG.FEATURED, GQLTAG.STAFF).required()
+  ),
+  // narraltiv: AI classifications (lanes).
+  labels: Joi.array().items(
+    Joi.object().keys({
+      code: Joi.string().trim().max(64).required(),
+      confidence: Joi.number().min(0).max(1).optional(),
+      reason: Joi.string().max(2000).optional(),
+      model: Joi.string().max(200).optional(),
+    })
   ),
 });
 
@@ -288,11 +308,18 @@ async function processPhase(
  * internally we distinguish beteween "moderationActions" and "commentActions"
  */
 const mapActions = (
-  response: ExternalModerationResponse
+  response: ExternalModerationResponse,
+  phaseName: string,
+  now: Date
 ): Partial<PhaseResult> => {
   return {
     ...response,
     commentActions: response.actions,
+    labels: (response.labels || []).map(({ model, ...label }) => ({
+      ...label,
+      source: { kind: "PHASE" as const, name: phaseName, model },
+      createdAt: now,
+    })),
   };
 };
 
@@ -360,7 +387,7 @@ export const external: IntermediateModerationPhase = async (ctx) => {
         missingReason,
       });
 
-      const mappedResponse = mapActions(response);
+      const mappedResponse = mapActions(response, phase.name, ctx.now);
 
       // Merge the results in. If we're finished, return now!
       const finished = mergePhaseResult(mappedResponse, result);

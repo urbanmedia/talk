@@ -133,6 +133,11 @@ export interface Comment extends TenantResource {
   tags: CommentTag[];
 
   /**
+   * narraltiv: labels are AI classifications (lanes) for moderators.
+   */
+  labels?: CommentLabel[];
+
+  /**
    * rating is the optional value for the current rating linked to this Comment.
    */
   rating?: number;
@@ -183,6 +188,80 @@ export type CreateCommentInput = Omit<
   Required<Pick<Revision, "body" | "status">> &
   Pick<Revision, "metadata" | "media"> &
   Partial<Pick<Comment, "actionCounts" | "siteID">>;
+
+/** narraltiv: code for "no label" in filters and counts. */
+export const UNLABELED_CODE = "__unlabeled";
+
+export interface CommentLabel {
+  code: string;
+  confidence?: number;
+  reason?: string;
+  source: { kind: "PHASE" | "SERVICE"; name: string; model?: string };
+  createdAt: Date;
+}
+
+/** narraltiv: Mongo filter for the queue label filter. */
+export function labelFilter(label?: string | null) {
+  if (!label) {
+    return {};
+  }
+  if (label === UNLABELED_CODE) {
+    return { "labels.0": { $exists: false } };
+  }
+  return { "labels.code": label };
+}
+
+/**
+ * narraltiv: setCommentLabels replaces all labels of one source on a comment.
+ */
+export async function setCommentLabels(
+  mongo: MongoContext,
+  tenantID: string,
+  commentID: string,
+  sourceName: string,
+  labels: CommentLabel[]
+) {
+  await mongo
+    .comments()
+    .updateOne(
+      { tenantID, id: commentID },
+      { $pull: { labels: { "source.name": sourceName } } }
+    );
+  return mongo
+    .comments()
+    .findOneAndUpdate(
+      { tenantID, id: commentID },
+      { $push: { labels: { $each: labels } } },
+      { returnDocument: "after" }
+    );
+}
+
+/** narraltiv: counts per label code among comments matching a queue filter. */
+export async function countCommentLabels(
+  mongo: MongoContext,
+  tenantID: string,
+  filter: Record<string, unknown>
+) {
+  const match = { tenantID, ...filter };
+  const [grouped, unlabeled] = await Promise.all([
+    mongo
+      .comments()
+      .aggregate<{ _id: string; count: number }>([
+        { $match: match },
+        { $unwind: "$labels" },
+        { $group: { _id: "$labels.code", ids: { $addToSet: "$id" } } },
+        { $project: { count: { $size: "$ids" } } },
+      ])
+      .toArray(),
+    mongo
+      .comments()
+      .countDocuments({ ...match, ...labelFilter(UNLABELED_CODE) }),
+  ]);
+  return [
+    ...grouped.map((g) => ({ code: g._id, count: g.count })),
+    { code: UNLABELED_CODE, count: unlabeled },
+  ];
+}
 
 export async function createComment(
   mongo: MongoContext,

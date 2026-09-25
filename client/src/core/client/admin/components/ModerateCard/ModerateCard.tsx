@@ -56,6 +56,8 @@ interface Props {
     username: string | null;
   } | null;
   parentBody?: string | null;
+  /** narraltiv: AI label chips next to the feature button. */
+  labelChips?: React.ReactNode;
   comment: PropTypesOf<typeof MarkersContainer>["comment"] &
     PropTypesOf<typeof CommentAuthorContainer>["comment"] &
     PropTypesOf<typeof MediaContainer>["comment"];
@@ -114,6 +116,7 @@ const ModerateCard: FunctionComponent<Props> = ({
   highlight = false,
   inReplyTo,
   parentBody,
+  labelChips,
   comment,
   settings,
   rating,
@@ -253,6 +256,7 @@ const ModerateCard: FunctionComponent<Props> = ({
                 onClick={onFeature}
                 enabled={!deleted && !isQA && !readOnly}
               />
+              {labelChips}
             </Flex>
             {inReplyTo && inReplyTo.username && (
               <InReplyTo onUsernameClick={commentParentAuthorClick}>
