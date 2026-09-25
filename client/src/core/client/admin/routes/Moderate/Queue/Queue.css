@@ -36,20 +36,39 @@
 
 /* Active card drives both side columns; the rest steps back. */
 .slot {
+  position: relative;
   border-radius: var(--round-corners);
-  transition: opacity 150ms, box-shadow 150ms;
+  transition: opacity 150ms, box-shadow 150ms, filter 150ms;
 }
 
 .slot:not(.activeSlot) {
-  opacity: 0.6;
+  opacity: 0.45;
+  filter: grayscale(0.6);
 }
 
 .slot:not(.activeSlot):hover {
-  opacity: 0.9;
+  opacity: 0.85;
+  filter: none;
 }
 
 .activeSlot {
-  box-shadow: 0 0 0 3px var(--palette-primary-500);
+  box-shadow: 0 0 0 3px var(--palette-primary-500),
+    0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.activeSlot [data-testid^="moderate-comment-card"] {
+  background-color: var(--palette-primary-100);
+}
+
+.activeSlot::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(-1 * var(--spacing-3));
+  width: 6px;
+  border-radius: 3px;
+  background-color: var(--palette-primary-500);
 }
 
 .root {
