@@ -45,9 +45,8 @@
 
 .chips {
   position: relative;
-  display: inline-flex;
-  flex-shrink: 0;
-  margin-left: var(--spacing-2);
+  display: flex;
+  margin: var(--spacing-1) 0 var(--spacing-2);
 }
 
 .chipRow {
