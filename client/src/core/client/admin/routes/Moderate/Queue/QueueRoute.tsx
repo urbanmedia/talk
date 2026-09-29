@@ -195,7 +195,7 @@ export const QueueRoute: FunctionComponent<Props> = ({
         showStoryInfo={!storyID}
         viewNewCount={viewNewCount}
         onViewNew={onViewNew}
-        header={
+        lanes={
           settings && queue ? (
             <LabelFilterBar
               labels={settings.moderationLabels}

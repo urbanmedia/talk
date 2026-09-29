@@ -1,11 +1,15 @@
 import { Localized } from "@fluent/react/compat";
 import cn from "classnames";
 import { useRouter } from "found";
-import React, { FunctionComponent, useCallback } from "react";
+import React, { FunctionComponent, useCallback, useState } from "react";
+
+import { useCoralContext } from "coral-framework/lib/bootstrap";
 
 import styles from "./Labels.css";
 
 export const UNLABELED_CODE = "__unlabeled";
+
+const COLLAPSED_KEY = "narraltiv:lanesCollapsed";
 
 export interface ModerationLabel {
   readonly code: string;
@@ -20,7 +24,18 @@ interface Props {
   total?: number | null;
 }
 
-/** narraltiv: filters a queue by label (lane); the choice lives in the URL. */
+function readCollapsed(storage: Storage) {
+  try {
+    return storage.getItem(COLLAPSED_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * narraltiv: collapsible lane menu that filters the queue by label; the
+ * choice lives in the URL, the collapsed state in the browser.
+ */
 const LabelFilterBar: FunctionComponent<Props> = ({
   labels,
   counts,
@@ -28,6 +43,20 @@ const LabelFilterBar: FunctionComponent<Props> = ({
 }) => {
   const { match, router } = useRouter();
   const active: string | undefined = match.location.query.label;
+  const { window } = useCoralContext();
+  const [collapsed, setCollapsed] = useState(() =>
+    readCollapsed(window.localStorage)
+  );
+  const toggle = useCallback(() => {
+    setCollapsed((c) => {
+      try {
+        window.localStorage.setItem(COLLAPSED_KEY, c ? "0" : "1");
+      } catch {
+        // storage unavailable: keep the state for this page only
+      }
+      return !c;
+    });
+  }, [window]);
   const setLabel = useCallback(
     (code?: string) => {
       const query = { ...match.location.query };
@@ -43,49 +72,94 @@ const LabelFilterBar: FunctionComponent<Props> = ({
   const countOf = (code: string) =>
     counts ? counts.find((c) => c.code === code)?.count ?? 0 : null;
 
-  const chip = (
+  const lane = (
     key: string,
+    name: string,
     label: React.ReactNode,
     count: number | null | undefined,
-    code?: string,
-    color?: string | null
+    code: string | undefined,
+    dot: React.ReactNode
   ) => (
     <button
       key={key}
       type="button"
+      title={collapsed ? name : undefined}
+      aria-label={collapsed ? name : undefined}
       aria-pressed={active === code}
-      className={cn(styles.filter, { [styles.filterActive]: active === code })}
+      className={cn(styles.lane, { [styles.laneActive]: active === code })}
       onClick={() => setLabel(code)}
     >
-      {color && <i className={styles.dot} style={{ background: color }} />}
-      {label}
+      {dot}
+      {!collapsed && <span className={styles.laneName}>{label}</span>}
       {count !== null && count !== undefined && (
-        <span className={styles.count}>{count}</span>
+        <span className={styles.laneCount}>{count}</span>
       )}
     </button>
   );
 
   return (
-    <div className={styles.filterBar} role="group" aria-label="Label filter">
-      {chip(
+    <nav
+      className={cn(styles.lanes, { [styles.lanesCollapsed]: collapsed })}
+      aria-label="Lanes"
+    >
+      <div className={styles.lanesHead}>
+        {!collapsed && (
+          <Localized id="narraltiv-lanes-title">
+            <span className={styles.lanesTitle}>Lanes</span>
+          </Localized>
+        )}
+        <Localized
+          id={collapsed ? "narraltiv-lanes-expand" : "narraltiv-lanes-collapse"}
+          attrs={{ title: true, "aria-label": true }}
+        >
+          <button
+            type="button"
+            className={styles.lanesToggle}
+            onClick={toggle}
+            title={collapsed ? "Expand" : "Collapse"}
+            aria-label={collapsed ? "Expand" : "Collapse"}
+            aria-expanded={!collapsed}
+          >
+            {collapsed ? "»" : "«"}
+          </button>
+        </Localized>
+      </div>
+      {lane(
         "all",
+        "Alle",
         <Localized id="narraltiv-labels-all">
           <span>All</span>
         </Localized>,
-        total
+        total,
+        undefined,
+        <i className={cn(styles.dot, styles.dotAll)} />
       )}
       {labels
         .filter((l) => l.enabled)
-        .map((l) => chip(l.code, l.name, countOf(l.code), l.code, l.color))}
-      {chip(
+        .map((l) =>
+          lane(
+            l.code,
+            l.name,
+            l.name,
+            countOf(l.code),
+            l.code,
+            <i
+              className={styles.dot}
+              style={{ background: l.color || undefined }}
+            />
+          )
+        )}
+      {lane(
         UNLABELED_CODE,
+        "Ohne Label",
         <Localized id="narraltiv-labels-unlabeled">
           <span>No label</span>
         </Localized>,
         countOf(UNLABELED_CODE),
-        UNLABELED_CODE
+        UNLABELED_CODE,
+        <i className={cn(styles.dot, styles.dotNone)} />
       )}
-    </div>
+    </nav>
   );
 };
 

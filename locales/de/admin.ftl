@@ -44,3 +44,10 @@ narraltiv-user-history-recent = Letzte { $value } { $unit ->
   }: { $rate } % abgelehnt von { $submitted }
 narraltiv-queue-otherUser = Andere Person geöffnet
 narraltiv-queue-backToAuthor = Zurück zur Verfasser:in
+narraltiv-lanes-title = Lanes
+narraltiv-lanes-collapse =
+    .title = Lanes einklappen
+    .aria-label = Lanes einklappen
+narraltiv-lanes-expand =
+    .title = Lanes ausklappen
+    .aria-label = Lanes ausklappen

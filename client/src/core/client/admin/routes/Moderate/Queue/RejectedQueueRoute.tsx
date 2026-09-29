@@ -98,7 +98,7 @@ export const RejectedQueueRoute: FunctionComponent<Props> = (props) => {
           </Localized>
         }
         showStoryInfo={!props.storyID}
-        header={
+        lanes={
           <LabelFilterBar labels={props.query.settings.moderationLabels} />
         }
       />

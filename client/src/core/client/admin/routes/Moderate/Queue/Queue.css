@@ -1,4 +1,4 @@
-/* narraltiv: queue | context | user, full width */
+/* narraltiv: lanes | queue | context | user, full width */
 .layout {
   width: 100%;
   box-sizing: border-box;
@@ -6,11 +6,17 @@
 
   display: grid;
   grid-template-columns:
+    auto
     minmax(520px, 1.3fr)
     minmax(400px, 1.6fr)
     minmax(300px, 1fr);
   gap: var(--spacing-5);
   align-items: start;
+}
+
+.laneColumn {
+  position: sticky;
+  top: var(--spacing-4);
 }
 
 .userColumn,
@@ -79,7 +85,7 @@
 
 @media (max-width: 1300px) {
   .layout {
-    grid-template-columns: minmax(520px, 1fr) minmax(420px, 1.2fr);
+    grid-template-columns: auto minmax(520px, 1fr) minmax(420px, 1.2fr);
   }
   .userColumn {
     display: none;
