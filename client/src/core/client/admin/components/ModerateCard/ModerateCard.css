@@ -228,3 +228,14 @@ $moderateCardLinkTextColor: $colors-teal-700;
 .decisionMetaOnly:not(:empty) {
   margin-top: var(--spacing-2);
 }
+
+.hotkey {
+  margin-left: var(--spacing-1);
+  padding: 0 4px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-1);
+  text-transform: uppercase;
+  opacity: 0.6;
+}

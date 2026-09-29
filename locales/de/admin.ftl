@@ -54,3 +54,5 @@ narraltiv-conversation-replies = { $count ->
 narraltiv-conversation-hideReplies = Antworten ausblenden
 narraltiv-conversation-neighbors = Weitere Threads zu diesem Artikel ({ $count })
 narraltiv-conversation-closeThread = ▴ Thread zuklappen
+narraltiv-card-reject = Ablehnen
+narraltiv-card-rejected = Abgelehnt

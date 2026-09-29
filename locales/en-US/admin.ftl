@@ -2101,3 +2101,5 @@ narraltiv-conversation-replies = { $count ->
 narraltiv-conversation-hideReplies = Hide replies
 narraltiv-conversation-neighbors = Other threads on this article ({ $count })
 narraltiv-conversation-closeThread = ▴ Close thread
+narraltiv-card-reject = Reject
+narraltiv-card-rejected = Rejected
