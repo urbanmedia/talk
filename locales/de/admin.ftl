@@ -23,3 +23,22 @@ narraltiv-article-moderate = Diesen Artikel moderieren
 narraltiv-labels-all = Alle
 narraltiv-labels-unlabeled = Ohne Label
 narraltiv-labels-categories = Merkmale
+narraltiv-conversation-parentOfSelected = Bezugskommentar
+narraltiv-conversation-showAll = Ganzen Thread zeigen ({ $count })
+narraltiv-conversation-showPath = Nur den Pfad zu diesem Kommentar
+narraltiv-conversation-collapsed = { $count ->
+    [one] 1 weitere Antwort
+   *[other] { $count } weitere Antworten
+  }
+narraltiv-hotkeys-contextTab = Kontext zeigen
+narraltiv-hotkeys-articleTab = Artikel zeigen
+narraltiv-user-history-title = Kommentarhistorie
+narraltiv-user-history-allTime = Gesamter Zeitraum
+narraltiv-user-history-recent = Letzte { $value } { $unit ->
+    [day] { $value ->
+      [1] Tag
+     *[other] Tage
+    }
+    [hour] Stunden
+   *[other] { $unit }
+  }: { $rate } % abgelehnt von { $submitted }

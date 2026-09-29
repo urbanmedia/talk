@@ -100,7 +100,11 @@ const ArticlePanel: FunctionComponent<Props> = ({ commentID }) => (
       ];
       return (
         <div className={styles.root}>
-          {m?.image && <img className={styles.image} src={m.image} alt="" />}
+          {m?.image && (
+            <a href={m.image} target="_blank" rel="noopener noreferrer">
+              <img className={styles.image} src={m.image} alt="" />
+            </a>
+          )}
           <h2 className={styles.title}>{m?.title || story.url}</h2>
           {m?.description && (
             <p className={styles.description}>{m.description}</p>

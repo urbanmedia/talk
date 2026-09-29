@@ -155,10 +155,6 @@ const Queue: FunctionComponent<Props> = ({
     setUserDrawerID(userID);
   }, []);
 
-  const onShowConversation = useCallback((commentID: string) => {
-    setConversationCommentID(commentID);
-  }, []);
-
   const onCloseUser = useCallback(() => {
     setUserDrawerID(activeAuthorID);
   }, [activeAuthorID]);
@@ -211,7 +207,6 @@ const Queue: FunctionComponent<Props> = ({
                 danglingLogic={danglingLogic}
                 showStoryInfo={showStoryInfo}
                 onUsernameClicked={onSetUserDrawerUserID}
-                onConversationClicked={onShowConversation}
                 onSetSelected={memoize(i, () => setSelectedComment(i))}
                 selected={selectedComment === i}
                 selectPrev={selectPrev}
@@ -235,6 +230,7 @@ const Queue: FunctionComponent<Props> = ({
       <aside className={styles.contextColumn}>
         {conversationCommentID && (
           <ContextPanel
+            key={conversationCommentID}
             commentID={conversationCommentID}
             onUsernameClicked={onSetUserDrawerUserID}
           />

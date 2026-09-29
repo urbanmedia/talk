@@ -60,3 +60,24 @@ $conversationModalCommentText: var(--palette-text-500);
   margin-top: var(--spacing-1);
   margin-bottom: var(--spacing-1);
 }
+
+.parentOfSelected {
+  border-left-color: var(--palette-primary-500);
+  border-left-style: dashed;
+}
+
+.parentLabel {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-1);
+  font-weight: var(--font-weight-primary-semi-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--palette-primary-500);
+}
+
+.deepReply {
+  display: inline-block;
+  padding: 0 var(--spacing-1);
+  border-radius: var(--round-corners);
+  background-color: var(--palette-grey-200);
+}

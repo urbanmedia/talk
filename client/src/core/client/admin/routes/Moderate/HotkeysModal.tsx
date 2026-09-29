@@ -93,6 +93,22 @@ const HotkeysModal: FunctionComponent<Props> = ({ open, onClose }) => {
                     </div>
                   </Localized>
                 </Flex>
+                <Flex alignItems="center">
+                  <div className={styles.hotKeyContainer}>
+                    <div className={styles.hotKey}>1</div>
+                  </div>
+                  <Localized id="narraltiv-hotkeys-contextTab">
+                    <div className={styles.hotKeyAction}>Show context</div>
+                  </Localized>
+                </Flex>
+                <Flex alignItems="center">
+                  <div className={styles.hotKeyContainer}>
+                    <div className={styles.hotKey}>2</div>
+                  </div>
+                  <Localized id="narraltiv-hotkeys-articleTab">
+                    <div className={styles.hotKeyAction}>Show article</div>
+                  </Localized>
+                </Flex>
               </HorizontalGutter>
               <HorizontalGutter spacing={2}>
                 <Localized id="hotkeysModal-moderation-decisions">

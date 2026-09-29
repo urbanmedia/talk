@@ -8,3 +8,34 @@
 .item + .item {
   margin-top: var(--spacing-3);
 }
+
+.toggleAll,
+.collapsed {
+  display: block;
+  border: none;
+  background: none;
+  padding: var(--spacing-1) 0;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-2);
+  font-weight: var(--font-weight-primary-semi-bold);
+  color: var(--palette-primary-500);
+  cursor: pointer;
+}
+
+.toggleAll {
+  margin-bottom: var(--spacing-2);
+}
+
+.collapsed {
+  width: 100%;
+  margin-top: var(--spacing-2);
+  padding: var(--spacing-1) var(--spacing-2);
+  text-align: left;
+  border: 1px dashed var(--palette-grey-400);
+  border-radius: var(--round-corners);
+}
+
+.toggleAll:hover,
+.collapsed:hover {
+  text-decoration: underline;
+}

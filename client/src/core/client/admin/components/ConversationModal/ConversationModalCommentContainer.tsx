@@ -42,6 +42,17 @@ import { RejectCommentReasonInput } from "coral-stream/__generated__/RejectComme
 import ModerationReason from "../ModerationReason/ModerationReason";
 import styles from "./ConversationModalCommentContainer.css";
 
+/**
+ * narraltiv: indent without limit; beyond FULL_STEPS levels each step gets
+ * narrower and "reply to" is highlighted.
+ */
+const FULL_STEPS = 6;
+const indentOf = (depth: number) =>
+  `calc(${Math.min(depth, FULL_STEPS)} * var(--spacing-3) + ${Math.max(
+    depth - FULL_STEPS,
+    0
+  )} * var(--spacing-1))`;
+
 interface Props {
   comment: ConversationModalCommentContainer_comment;
   isHighlighted: boolean;
@@ -50,6 +61,8 @@ interface Props {
   isReply?: boolean;
   /** narraltiv: thread depth in the side panel; enables indent and approve. */
   indent?: number;
+  /** narraltiv: the comment the selected comment replies to. */
+  isParentOfSelected?: boolean;
 }
 
 const ConversationModalCommentContainer: FunctionComponent<Props> = ({
@@ -59,6 +72,7 @@ const ConversationModalCommentContainer: FunctionComponent<Props> = ({
   isReply,
   onUsernameClick,
   indent,
+  isParentOfSelected = false,
 }) => {
   const inPanel = indent !== undefined;
   const rejectComment = useMutation(RejectCommentMutation);
@@ -160,18 +174,23 @@ const ConversationModalCommentContainer: FunctionComponent<Props> = ({
   return (
     <HorizontalGutter
       data-testid={`conversation-modal-comment-${comment.id}`}
-      className={cn({ [styles.panelItem]: inPanel })}
+      className={cn({
+        [styles.panelItem]: inPanel,
+        [styles.parentOfSelected]: isParentOfSelected,
+      })}
       style={
         inPanel
           ? {
-              marginLeft: `calc(${Math.min(
-                indent ?? 0,
-                4
-              )} * var(--spacing-5))`,
+              marginLeft: indentOf(indent ?? 0),
             }
           : undefined
       }
     >
+      {isParentOfSelected && (
+        <Localized id="narraltiv-conversation-parentOfSelected">
+          <div className={styles.parentLabel}>Referenced comment</div>
+        </Localized>
+      )}
       <Flex>
         {!inPanel && (
           <Flex
@@ -202,14 +221,20 @@ const ConversationModalCommentContainer: FunctionComponent<Props> = ({
                         username={comment.author.username}
                       />
                     )}
-                    <Timestamp>{comment.createdAt}</Timestamp>
+                    <Timestamp absolute>{comment.createdAt}</Timestamp>
                   </Flex>
                   {comment.parent &&
                     comment.parent.author &&
                     comment.parent.author.username && (
-                      <InReplyTo onUsernameClick={commentParentAuthorClick}>
-                        {comment.parent.author.username}
-                      </InReplyTo>
+                      <div
+                        className={cn({
+                          [styles.deepReply]: (indent ?? 0) > FULL_STEPS,
+                        })}
+                      >
+                        <InReplyTo onUsernameClick={commentParentAuthorClick}>
+                          {comment.parent.author.username}
+                        </InReplyTo>
+                      </div>
                     )}
                 </div>
 

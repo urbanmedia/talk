@@ -2077,3 +2077,15 @@ narraltiv-article-moderate = Moderate this article
 narraltiv-labels-all = All
 narraltiv-labels-unlabeled = No label
 narraltiv-labels-categories = Patterns
+narraltiv-conversation-parentOfSelected = Referenced comment
+narraltiv-conversation-showAll = Show whole thread ({ $count })
+narraltiv-conversation-showPath = Only the path to this comment
+narraltiv-conversation-collapsed = { $count ->
+    [one] 1 more reply
+   *[other] { $count } more replies
+  }
+narraltiv-hotkeys-contextTab = Show context
+narraltiv-hotkeys-articleTab = Show article
+narraltiv-user-history-title = Comment history
+narraltiv-user-history-allTime = All time
+narraltiv-user-history-recent = Last { framework-timeago-time }: { $rate }% rejected of { $submitted }

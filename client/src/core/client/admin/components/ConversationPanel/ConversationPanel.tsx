@@ -1,5 +1,11 @@
 import { Localized } from "@fluent/react/compat";
-import React, { FunctionComponent, useEffect, useMemo, useRef } from "react";
+import React, {
+  FunctionComponent,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { graphql } from "react-relay";
 
 import ConversationModalCommentContainer from "coral-admin/components/ConversationModal/ConversationModalCommentContainer";
@@ -19,11 +25,15 @@ interface Props {
 type Thread = NonNullable<QueryTypes["response"]["comment"]>;
 type Node = Thread["allChildComments"]["edges"][number]["node"];
 
-/** Depth-first order of the whole thread, each comment with its depth. */
+/**
+ * Depth-first order of the whole thread, each comment with its depth.
+ * Comments whose parent is missing (e.g. not visible) hang under the root.
+ */
 function flatten(root: Node, children: Node[]) {
+  const ids = new Set([root.id, ...children.map((c) => c.id)]);
   const byParent = new Map<string, Node[]>();
   for (const c of children) {
-    const pid = c.parent ? c.parent.id : "";
+    const pid = c.parent && ids.has(c.parent.id) ? c.parent.id : root.id;
     byParent.set(pid, [...(byParent.get(pid) || []), c]);
   }
   const out: Array<{ node: Node; depth: number }> = [];
@@ -35,19 +45,79 @@ function flatten(root: Node, children: Node[]) {
   return out;
 }
 
+type Row =
+  | { kind: "comment"; node: Node; depth: number }
+  | { kind: "collapsed"; key: string; count: number };
+
 const ConversationThread: FunctionComponent<Props & { comment: Thread }> = ({
   comment,
   commentID,
   onUsernameClicked,
 }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const items = useMemo(() => {
+  const [showAll, setShowAll] = useState(false);
+  const [opened, setOpened] = useState<string[]>([]);
+
+  const { items, parentID } = useMemo(() => {
     const root = comment.rootParent || comment;
-    return flatten(
-      root,
-      root.allChildComments.edges.map((e) => e.node)
-    );
+    const children = root.allChildComments.edges.map((e) => e.node);
+    // The selected comment must always be there, even if the list lacks it.
+    if (root.id !== comment.id && !children.some((c) => c.id === comment.id)) {
+      children.push(comment as unknown as Node);
+    }
+    return {
+      items: flatten(root, children),
+      parentID: comment.parent ? comment.parent.id : null,
+    };
   }, [comment]);
+
+  // Path from the root to the selected comment, plus the selected subtree.
+  const visible = useMemo(() => {
+    const byID = new Map(items.map((i) => [i.node.id, i.node]));
+    const keep = new Set<string>();
+    let cur: Node | undefined = byID.get(commentID);
+    while (cur) {
+      keep.add(cur.id);
+      cur = cur.parent ? byID.get(cur.parent.id) : undefined;
+    }
+    const idx = items.findIndex((i) => i.node.id === commentID);
+    if (idx >= 0) {
+      const d = items[idx].depth;
+      for (let j = idx + 1; j < items.length && items[j].depth > d; j++) {
+        keep.add(items[j].node.id);
+      }
+    }
+    return keep;
+  }, [items, commentID]);
+
+  const rows = useMemo(() => {
+    const out: Row[] = [];
+    let run: typeof items = [];
+    const flush = () => {
+      if (run.length === 0) {
+        return;
+      }
+      const key = run[0].node.id;
+      if (opened.includes(key)) {
+        run.forEach((r) => out.push({ kind: "comment", ...r }));
+      } else {
+        out.push({ kind: "collapsed", key, count: run.length });
+      }
+      run = [];
+    };
+    for (const it of items) {
+      if (showAll || visible.has(it.node.id)) {
+        flush();
+        out.push({ kind: "comment", ...it });
+      } else {
+        run.push(it);
+      }
+    }
+    flush();
+    return out;
+  }, [items, visible, showAll, opened]);
+
+  const hidden = items.length - visible.size;
 
   // Open at the comment in question, not at the top of the thread.
   useEffect(() => {
@@ -64,16 +134,53 @@ const ConversationThread: FunctionComponent<Props & { comment: Thread }> = ({
 
   return (
     <div ref={scrollRef} className={styles.scroll}>
-      {items.map(({ node, depth }) => (
-        <div key={node.id} className={styles.item}>
-          <ConversationModalCommentContainer
-            comment={node}
-            indent={depth}
-            isHighlighted={node.id === commentID}
-            onUsernameClick={onUsernameClicked}
-          />
-        </div>
-      ))}
+      {hidden > 0 && (
+        <button
+          type="button"
+          className={styles.toggleAll}
+          onClick={() => setShowAll(!showAll)}
+        >
+          {showAll ? (
+            <Localized id="narraltiv-conversation-showPath">
+              <span>Only the path to this comment</span>
+            </Localized>
+          ) : (
+            <Localized
+              id="narraltiv-conversation-showAll"
+              vars={{ count: items.length }}
+            >
+              <span>Show whole thread ({items.length})</span>
+            </Localized>
+          )}
+        </button>
+      )}
+      {rows.map((row) =>
+        row.kind === "collapsed" ? (
+          <button
+            key={`c-${row.key}`}
+            type="button"
+            className={styles.collapsed}
+            onClick={() => setOpened([...opened, row.key])}
+          >
+            <Localized
+              id="narraltiv-conversation-collapsed"
+              vars={{ count: row.count }}
+            >
+              <span>{row.count} more replies</span>
+            </Localized>
+          </button>
+        ) : (
+          <div key={row.node.id} className={styles.item}>
+            <ConversationModalCommentContainer
+              comment={row.node}
+              indent={row.depth}
+              isHighlighted={row.node.id === commentID}
+              isParentOfSelected={row.node.id === parentID}
+              onUsernameClick={onUsernameClicked}
+            />
+          </div>
+        )
+      )}
     </div>
   );
 };

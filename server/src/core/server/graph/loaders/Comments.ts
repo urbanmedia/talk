@@ -49,6 +49,7 @@ import {
 } from "coral-server/graph/schema/__generated__/types";
 
 import { labelFilter } from "coral-server/models/comment";
+import { hasModeratorRole } from "coral-server/models/user/helpers";
 import { requiredPropertyFilter, sectionFilter } from "./helpers";
 import { SingletonResolver } from "./util";
 
@@ -485,8 +486,9 @@ export default (ctx: GraphContext) => ({
       throw new StoryNotFoundError(comment.storyID);
     }
 
+    // narraltiv: moderators need every status; the cache holds published only.
     const cacheAvailable = await ctx.cache.available(ctx.tenant.id);
-    if (!cacheAvailable) {
+    if (!cacheAvailable || (ctx.user && hasModeratorRole(ctx.user))) {
       return retrieveChildrenForParentConnection(
         ctx.mongo,
         ctx.tenant.id,
