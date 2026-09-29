@@ -2080,10 +2080,6 @@ narraltiv-labels-categories = Patterns
 narraltiv-conversation-parentOfSelected = Referenced comment
 narraltiv-conversation-showAll = Show whole thread ({ $count })
 narraltiv-conversation-showPath = Only the path to this comment
-narraltiv-conversation-collapsed = { $count ->
-    [one] 1 more reply
-   *[other] { $count } more replies
-  }
 narraltiv-hotkeys-contextTab = Show context
 narraltiv-hotkeys-articleTab = Show article
 narraltiv-user-history-title = Comment history
@@ -2098,3 +2094,10 @@ narraltiv-lanes-collapse =
 narraltiv-lanes-expand =
     .title = Expand lanes
     .aria-label = Expand lanes
+narraltiv-conversation-replies = { $count ->
+    [one] 1 reply
+   *[other] { $count } replies
+  }
+narraltiv-conversation-hideReplies = Hide replies
+narraltiv-conversation-neighbors = Other threads on this article ({ $count })
+narraltiv-conversation-closeThread = ▴ Close thread

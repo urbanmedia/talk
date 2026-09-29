@@ -47,7 +47,7 @@ import styles from "./ConversationModalCommentContainer.css";
  * narrower and "reply to" is highlighted.
  */
 const FULL_STEPS = 6;
-const indentOf = (depth: number) =>
+export const indentOf = (depth: number) =>
   `calc(${Math.min(depth, FULL_STEPS)} * var(--spacing-3) + ${Math.max(
     depth - FULL_STEPS,
     0

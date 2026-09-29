@@ -26,10 +26,6 @@ narraltiv-labels-categories = Merkmale
 narraltiv-conversation-parentOfSelected = Bezugskommentar
 narraltiv-conversation-showAll = Ganzen Thread zeigen ({ $count })
 narraltiv-conversation-showPath = Nur den Pfad zu diesem Kommentar
-narraltiv-conversation-collapsed = { $count ->
-    [one] 1 weitere Antwort
-   *[other] { $count } weitere Antworten
-  }
 narraltiv-hotkeys-contextTab = Kontext zeigen
 narraltiv-hotkeys-articleTab = Artikel zeigen
 narraltiv-user-history-title = Kommentarhistorie
@@ -51,3 +47,10 @@ narraltiv-lanes-collapse =
 narraltiv-lanes-expand =
     .title = Lanes ausklappen
     .aria-label = Lanes ausklappen
+narraltiv-conversation-replies = { $count ->
+    [one] 1 Antwort
+   *[other] { $count } Antworten
+  }
+narraltiv-conversation-hideReplies = Antworten ausblenden
+narraltiv-conversation-neighbors = Weitere Threads zu diesem Artikel ({ $count })
+narraltiv-conversation-closeThread = ▴ Thread zuklappen
