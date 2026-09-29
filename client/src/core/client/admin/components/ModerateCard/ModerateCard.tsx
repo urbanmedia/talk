@@ -233,71 +233,72 @@ const ModerateCard: FunctionComponent<Props> = ({
     isArchived ||
     isArchiving;
 
-  // narraltiv: labelled buttons for the bar below the active card.
-  const barButtons = (
-    <Flex itemGutter>
-      <Popover
-        id={`reject-reason-bar-${id}`}
-        modifiers={{ arrow: { enabled: false }, offset: { offset: "0, 4" } }}
-        body={({ toggleVisibility }) => (
-          <ClickOutside onClickOutside={toggleVisibility}>
-            <Dropdown>
-              <ModerationReason
-                onReason={(reason) => {
-                  onReason(reason);
-                  toggleVisibility();
-                }}
-                onCancel={toggleVisibility}
-                id={id}
-              />
-            </Dropdown>
-          </ClickOutside>
-        )}
-        placement="bottom-end"
-      >
-        {({ toggleVisibility, ref }) => (
-          <Button
-            ref={ref}
-            color="alert"
-            variant={status === "rejected" ? "regular" : "outlined"}
-            iconLeft
-            disabled={rejectDisabled}
-            onClick={dsaFeaturesEnabled ? toggleVisibility : onReject}
-          >
-            <SvgIcon size="xs" Icon={RemoveIcon} />
-            {status === "rejected" ? (
-              <Localized id="narraltiv-card-rejected">
-                <span>Rejected</span>
-              </Localized>
-            ) : (
-              <Localized id="narraltiv-card-reject">
-                <span>Reject</span>
-              </Localized>
-            )}
-            <kbd className={styles.hotkey}>{HOTKEYS.REJECT}</kbd>
-          </Button>
-        )}
-      </Popover>
-      <Button
-        color="regular"
-        variant={status === "approved" ? "regular" : "outlined"}
-        iconLeft
-        disabled={approveDisabled}
-        onClick={onApprove}
-      >
-        <SvgIcon size="xs" Icon={CheckIcon} />
-        {status === "approved" ? (
-          <Localized id="narraltiv-conversation-approved">
-            <span>Approved</span>
-          </Localized>
-        ) : (
-          <Localized id="narraltiv-conversation-approveButton">
-            <span>Approve</span>
-          </Localized>
-        )}
-        <kbd className={styles.hotkey}>{HOTKEYS.APPROVE}</kbd>
-      </Button>
-    </Flex>
+  // narraltiv: labelled buttons for the bar below the active card;
+  // reject left and approve right, like their keys D and F.
+  const rejectBarButton = (
+    <Popover
+      id={`reject-reason-bar-${id}`}
+      modifiers={{ arrow: { enabled: false }, offset: { offset: "0, 4" } }}
+      body={({ toggleVisibility }) => (
+        <ClickOutside onClickOutside={toggleVisibility}>
+          <Dropdown>
+            <ModerationReason
+              onReason={(reason) => {
+                onReason(reason);
+                toggleVisibility();
+              }}
+              onCancel={toggleVisibility}
+              id={id}
+            />
+          </Dropdown>
+        </ClickOutside>
+      )}
+      placement="bottom-end"
+    >
+      {({ toggleVisibility, ref }) => (
+        <Button
+          ref={ref}
+          color="alert"
+          variant={status === "rejected" ? "regular" : "outlined"}
+          iconLeft
+          disabled={rejectDisabled}
+          onClick={dsaFeaturesEnabled ? toggleVisibility : onReject}
+        >
+          <SvgIcon size="xs" Icon={RemoveIcon} />
+          {status === "rejected" ? (
+            <Localized id="narraltiv-card-rejected">
+              <span>Rejected</span>
+            </Localized>
+          ) : (
+            <Localized id="narraltiv-card-reject">
+              <span>Reject</span>
+            </Localized>
+          )}
+          <kbd className={styles.hotkey}>{HOTKEYS.REJECT}</kbd>
+        </Button>
+      )}
+    </Popover>
+  );
+  const approveBarButton = (
+    <Button
+      color="regular"
+      variant={status === "approved" ? "regular" : "outlined"}
+      iconLeft
+      disabled={approveDisabled}
+      onClick={onApprove}
+    >
+      <SvgIcon size="xs" Icon={CheckIcon} />
+      {status === "approved" ? (
+        <Localized id="narraltiv-conversation-approved">
+          <span>Approved</span>
+        </Localized>
+      ) : (
+        <Localized id="narraltiv-conversation-approveButton">
+          <span>Approve</span>
+        </Localized>
+      )}
+      <kbd className={styles.hotkey}>{HOTKEYS.APPROVE}</kbd>
+    </Button>
   );
 
   const decisionButtons = (
@@ -533,8 +534,9 @@ const ModerateCard: FunctionComponent<Props> = ({
       </Flex>
       {decisionPlacement === "bottom" && (
         <div className={styles.decisionBar}>
+          {rejectBarButton}
           <div className={styles.decisionMeta}>{moderatedBy}</div>
-          {barButtons}
+          {approveBarButton}
         </div>
       )}
       {decisionPlacement === "hidden" && (

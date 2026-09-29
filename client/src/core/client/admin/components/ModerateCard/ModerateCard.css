@@ -222,7 +222,10 @@ $moderateCardLinkTextColor: $colors-teal-700;
 }
 
 .decisionMeta {
+  flex: 1;
   min-width: 0;
+  display: flex;
+  justify-content: center;
 }
 
 .decisionMetaOnly:not(:empty) {
