@@ -45,3 +45,11 @@
 .neighbor {
   margin-top: var(--spacing-3);
 }
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 120px;
+}

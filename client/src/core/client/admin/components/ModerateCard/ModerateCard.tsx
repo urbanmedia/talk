@@ -106,6 +106,8 @@ interface Props {
   isArchiving?: boolean;
   dsaFeaturesEnabled: boolean;
   onReason: (reason: RejectCommentReasonInput) => void;
+  /** narraltiv: "bottom" for the active card, "hidden" for the others. */
+  decisionPlacement?: "aside" | "bottom" | "hidden";
 }
 
 const ModerateCard: FunctionComponent<Props> = ({
@@ -152,6 +154,7 @@ const ModerateCard: FunctionComponent<Props> = ({
   isArchiving,
   onReason,
   dsaFeaturesEnabled,
+  decisionPlacement = "aside",
 }) => {
   const div = useRef<HTMLDivElement>(null);
 
@@ -213,6 +216,75 @@ const ModerateCard: FunctionComponent<Props> = ({
     }
   }, [onUsernameClick, inReplyTo]);
 
+  const decisionButtons = (
+    <Flex itemGutter>
+      <Popover
+        id={`reject-reason-${id}`}
+        modifiers={{
+          arrow: { enabled: false },
+          offset: { offset: "0, 4" },
+        }}
+        body={({ toggleVisibility, visible }) => {
+          return (
+            <ClickOutside onClickOutside={toggleVisibility}>
+              <Dropdown>
+                <ModerationReason
+                  onReason={(reason) => {
+                    onReason(reason);
+                    toggleVisibility();
+                  }}
+                  onCancel={toggleVisibility}
+                  id={id}
+                />
+              </Dropdown>
+            </ClickOutside>
+          );
+        }}
+        placement="bottom-start"
+      >
+        {({ toggleVisibility, visible, ref }) => {
+          return (
+            <RejectButton
+              ref={ref}
+              toggle={dsaFeaturesEnabled}
+              open={visible}
+              onClick={dsaFeaturesEnabled ? toggleVisibility : onReject}
+              invert={status === "rejected"}
+              disabled={
+                status === "rejected" ||
+                dangling ||
+                deleted ||
+                readOnly ||
+                isArchived ||
+                isArchiving
+              }
+              readOnly={readOnly}
+              className={cn({
+                [styles.miniButton]: mini,
+              })}
+            />
+          );
+        }}
+      </Popover>
+      <ApproveButton
+        onClick={onApprove}
+        invert={status === "approved"}
+        disabled={
+          status === "approved" ||
+          dangling ||
+          deleted ||
+          readOnly ||
+          isArchived ||
+          isArchiving
+        }
+        readOnly={readOnly}
+        className={cn({
+          [styles.miniButton]: mini,
+        })}
+      />
+    </Flex>
+  );
+
   return (
     <Card
       className={cn(
@@ -229,7 +301,11 @@ const ModerateCard: FunctionComponent<Props> = ({
       onClick={onFocusOrClick}
     >
       <Flex>
-        <div className={styles.mainContainer}>
+        <div
+          className={cn(styles.mainContainer, {
+            [styles.mainContainerFull]: decisionPlacement !== "aside",
+          })}
+        >
           <div
             className={cn(styles.topBar, {
               [styles.topBarMini]: mini && !inReplyTo,
@@ -297,11 +373,13 @@ const ModerateCard: FunctionComponent<Props> = ({
                 </Button>
               </div>
             )}
-            <div
-              className={cn(styles.separator, {
-                [styles.ruledSeparator]: !mini,
-              })}
-            />
+            {decisionPlacement === "aside" && (
+              <div
+                className={cn(styles.separator, {
+                  [styles.ruledSeparator]: !mini,
+                })}
+              />
+            )}
           </div>
           <div className={styles.footer}>
             <HorizontalGutter spacing={3}>
@@ -347,91 +425,37 @@ const ModerateCard: FunctionComponent<Props> = ({
             </HorizontalGutter>
           </div>
         </div>
-        <Flex
-          className={cn(styles.aside, {
-            [styles.asideWithoutReplyTo]: !inReplyTo,
-            [styles.asideMini]: mini && !inReplyTo,
-            [styles.asideMiniWithReplyTo]:
-              mini && inReplyTo && inReplyTo.username,
-          })}
-          alignItems="center"
-          direction="column"
-          itemGutter
-        >
-          {!mini && (
-            <Localized id="moderate-comment-decision">
-              <div className={styles.decision}>DECISION</div>
-            </Localized>
-          )}
-          <Flex itemGutter>
-            <Popover
-              id={`reject-reason-${id}`}
-              modifiers={{
-                arrow: { enabled: false },
-                offset: { offset: "0, 4" },
-              }}
-              body={({ toggleVisibility, visible }) => {
-                return (
-                  <ClickOutside onClickOutside={toggleVisibility}>
-                    <Dropdown>
-                      <ModerationReason
-                        onReason={(reason) => {
-                          onReason(reason);
-                          toggleVisibility();
-                        }}
-                        onCancel={toggleVisibility}
-                        id={id}
-                      />
-                    </Dropdown>
-                  </ClickOutside>
-                );
-              }}
-              placement="bottom-start"
-            >
-              {({ toggleVisibility, visible, ref }) => {
-                return (
-                  <RejectButton
-                    ref={ref}
-                    toggle={dsaFeaturesEnabled}
-                    open={visible}
-                    onClick={dsaFeaturesEnabled ? toggleVisibility : onReject}
-                    invert={status === "rejected"}
-                    disabled={
-                      status === "rejected" ||
-                      dangling ||
-                      deleted ||
-                      readOnly ||
-                      isArchived ||
-                      isArchiving
-                    }
-                    readOnly={readOnly}
-                    className={cn({
-                      [styles.miniButton]: mini,
-                    })}
-                  />
-                );
-              }}
-            </Popover>
-            <ApproveButton
-              onClick={onApprove}
-              invert={status === "approved"}
-              disabled={
-                status === "approved" ||
-                dangling ||
-                deleted ||
-                readOnly ||
-                isArchived ||
-                isArchiving
-              }
-              readOnly={readOnly}
-              className={cn({
-                [styles.miniButton]: mini,
-              })}
-            />
+        {decisionPlacement === "aside" && (
+          <Flex
+            className={cn(styles.aside, {
+              [styles.asideWithoutReplyTo]: !inReplyTo,
+              [styles.asideMini]: mini && !inReplyTo,
+              [styles.asideMiniWithReplyTo]:
+                mini && inReplyTo && inReplyTo.username,
+            })}
+            alignItems="center"
+            direction="column"
+            itemGutter
+          >
+            {!mini && (
+              <Localized id="moderate-comment-decision">
+                <div className={styles.decision}>DECISION</div>
+              </Localized>
+            )}
+            {decisionButtons}
+            {moderatedBy}
           </Flex>
-          {moderatedBy}
-        </Flex>
+        )}
       </Flex>
+      {decisionPlacement === "bottom" && (
+        <div className={styles.decisionBar}>
+          <div className={styles.decisionMeta}>{moderatedBy}</div>
+          {decisionButtons}
+        </div>
+      )}
+      {decisionPlacement === "hidden" && (
+        <div className={styles.decisionMetaOnly}>{moderatedBy}</div>
+      )}
     </Card>
   );
 };

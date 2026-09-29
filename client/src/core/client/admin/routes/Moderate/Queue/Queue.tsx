@@ -203,6 +203,9 @@ const Queue: FunctionComponent<Props> = ({
                 selectPrev={selectPrev}
                 selectNext={selectNext}
                 onModerated={() => setHasModerated(true)}
+                decisionPlacement={
+                  comment.id === activeCommentID ? "bottom" : "hidden"
+                }
               />
             </div>
           )}

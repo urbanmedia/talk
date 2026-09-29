@@ -205,3 +205,26 @@ $moderateCardLinkTextColor: $colors-teal-700;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* narraltiv: decisions below the active card, none beside the others. */
+.mainContainerFull {
+  margin-right: 0;
+}
+
+.decisionBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+  margin-top: var(--spacing-3);
+  padding-top: var(--spacing-3);
+  border-top: 1px solid var(--palette-grey-300);
+}
+
+.decisionMeta {
+  min-width: 0;
+}
+
+.decisionMetaOnly:not(:empty) {
+  margin-top: var(--spacing-2);
+}

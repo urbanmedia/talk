@@ -350,7 +350,11 @@ const ConversationPanel: FunctionComponent<Props & { embedded?: boolean }> = ({
         return <QueryError error={error} />;
       }
       if (!props) {
-        return <Spinner />;
+        return (
+          <div className={styles.loading}>
+            <Spinner />
+          </div>
+        );
       }
       if (!props.comment) {
         return (

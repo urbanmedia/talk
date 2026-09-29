@@ -58,6 +58,8 @@ interface Props {
   selectNext?: () => void;
   loadNext?: (() => void) | null;
   onModerated?: () => void;
+  /** narraltiv: where the decision buttons go; default is Coral's aside. */
+  decisionPlacement?: "aside" | "bottom" | "hidden";
 }
 
 function getStatus(comment: ModerateCardContainer_comment) {
@@ -104,6 +106,7 @@ const ModerateCardContainer: FunctionComponent<Props> = ({
   onSetSelected: setSelected,
   loadNext,
   onModerated,
+  decisionPlacement,
 }) => {
   const approveComment = useMutation(ApproveCommentMutation);
   const rejectComment = useMutation(RejectCommentMutation);
@@ -404,6 +407,7 @@ const ModerateCardContainer: FunctionComponent<Props> = ({
           storyHref={getModerationLink({ storyID: comment.story.id })}
           onModerateStory={handleModerateStory}
           mini={mini}
+          decisionPlacement={decisionPlacement}
           hideUsername={hideUsername}
           deleted={comment.deleted ? comment.deleted : false}
           edited={comment.editing.edited}

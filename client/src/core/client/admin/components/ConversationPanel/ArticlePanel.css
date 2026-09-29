@@ -64,3 +64,11 @@
 .links a {
   color: var(--palette-primary-500);
 }
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 120px;
+}
