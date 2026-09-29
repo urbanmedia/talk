@@ -1,10 +1,14 @@
 #!/bin/bash
-# Deploy the prebuilt narraltiv patch set to coral.example.org.
-# Needs: client/dist and server/dist built (pnpm run build / build:server).
+# Deploy the prebuilt narraltiv patch set to the demo server.
+# Needs: client/dist and server/dist built (pnpm run build / build:server),
+# and narraltiv/.env with DEPLOY_HOST and DEPLOY_URL (see .env.example).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 TAG="${1:?usage: deploy.sh <tag, e.g. nt4>}"
-HOST=user@example-server
+# shellcheck disable=SC1091
+source narraltiv/.env
+HOST="${DEPLOY_HOST:?DEPLOY_HOST missing in narraltiv/.env}"
+URL="${DEPLOY_URL:?DEPLOY_URL missing in narraltiv/.env}"
 B=$(mktemp -d)
 trap 'rm -rf "$B"' EXIT
 
@@ -27,7 +31,7 @@ USER node
 DOCKER
 
 rsync -az --delete "$B/" "$HOST:/srv/coral-demo/build/talk/"
-ssh -o BatchMode=yes "$HOST" TAG="$TAG" 'bash -s' <<'REMOTE'
+ssh -o BatchMode=yes "$HOST" TAG="$TAG" URL="$URL" 'bash -s' <<'REMOTE'
 set -euo pipefail
 cd /srv/coral-demo
 D=backup/$(date +%y%m%d-%H%M)
@@ -43,5 +47,5 @@ for i in $(seq 1 40); do
 done
 echo "backup: $D"
 grep "image: narraltiv/talk" docker-compose.yml
-curl -s -o /dev/null -w "health %{http_code}\n" https://coral.example.org/api/health
+curl -s -o /dev/null -w "health %{http_code}\n" "$URL/api/health"
 REMOTE
