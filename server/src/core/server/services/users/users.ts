@@ -1495,7 +1495,9 @@ export async function destroyModeratorNote(
   id: string,
   createdBy: User
 ) {
-  return deleteModeratorNote(mongo, tenant.id, userID, id, createdBy.id);
+  // narraltiv: admins may delete any note, e.g. those of former colleagues.
+  const author = createdBy.role === GQLUSER_ROLE.ADMIN ? null : createdBy.id;
+  return deleteModeratorNote(mongo, tenant.id, userID, id, author);
 }
 
 /**

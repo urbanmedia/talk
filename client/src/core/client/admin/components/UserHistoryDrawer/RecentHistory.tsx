@@ -18,6 +18,8 @@ interface Props {
   timeFrame: number;
   rejectionRate: number;
   submitted: number;
+  /** narraltiv: all-time figures; the recent ones then show below. */
+  allTime?: { rejectionRate: number; submitted: number } | null;
 }
 
 const RecentHistory: FunctionComponent<Props> = ({
@@ -25,8 +27,57 @@ const RecentHistory: FunctionComponent<Props> = ({
   timeFrame,
   rejectionRate,
   submitted,
+  allTime,
 }) => {
   const { scaled, unit } = reduceSeconds(timeFrame, [TIME.DAY]);
+  if (allTime) {
+    return (
+      <HorizontalGutter spacing={2}>
+        <div>
+          <Localized id="narraltiv-user-history-title">
+            <h3 className={styles.title}>Comment history</h3>
+          </Localized>
+          <Localized id="narraltiv-user-history-allTime">
+            <p className={styles.subTitle}>All time</p>
+          </Localized>
+        </div>
+        <Flex spacing={3}>
+          <div>
+            <p className={styles.amount}>
+              {Math.round(allTime.rejectionRate * 100)}%
+            </p>
+            <Localized id="moderate-user-drawer-recent-history-rejected">
+              <span className={styles.amountLabel}>Rejected</span>
+            </Localized>
+          </div>
+          <div>
+            <p className={styles.amount}>{allTime.submitted}</p>
+            <Localized id="moderate-user-drawer-recent-history-tooltip-submitted">
+              <p className={styles.amountLabel}>Submitted</p>
+            </Localized>
+          </div>
+        </Flex>
+        <Localized
+          id="narraltiv-user-history-recent"
+          vars={{
+            value: scaled,
+            unit,
+            rate: Math.round(rejectionRate * 100),
+            submitted,
+          }}
+        >
+          <p
+            className={cn(styles.subTitle, {
+              [styles.triggered]: triggered,
+            })}
+          >
+            Last {scaled} {unit}: {Math.round(rejectionRate * 100)}% rejected of{" "}
+            {submitted}
+          </p>
+        </Localized>
+      </HorizontalGutter>
+    );
+  }
 
   return (
     <HorizontalGutter spacing={2}>

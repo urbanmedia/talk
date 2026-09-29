@@ -245,7 +245,9 @@ const ModerateCard: FunctionComponent<Props> = ({
                   <CommentAuthorContainer comment={comment} />
                 </>
               )}
-              <Timestamp className={styles.timestamp}>{createdAt}</Timestamp>
+              <Timestamp absolute className={styles.timestamp}>
+                {createdAt}
+              </Timestamp>
               {edited && (
                 <Localized id="moderate-comment-edited">
                   <span className={styles.edited}>(edited)</span>

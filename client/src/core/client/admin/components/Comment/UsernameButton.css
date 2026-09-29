@@ -19,3 +19,8 @@ $moderateCardUsernameBackgroundHover: var(--palette-grey-200);
     border-style: none;
   }
 }
+
+/* narraltiv: keep the username when copying a comment. */
+.root.root {
+  user-select: text;
+}

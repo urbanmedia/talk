@@ -9,6 +9,8 @@ export interface TimestampProps {
   children: string;
   toggleAbsolute?: boolean;
   onToggleAbsolute?: (showAbsolute: boolean) => void;
+  /** narraltiv: always show the compact absolute date as selectable text. */
+  absolute?: boolean;
 }
 
 const Timestamp: FunctionComponent<TimestampProps> = ({
@@ -16,6 +18,7 @@ const Timestamp: FunctionComponent<TimestampProps> = ({
   children,
   toggleAbsolute,
   onToggleAbsolute,
+  absolute = false,
 }) => {
   const [showAbsolute, setShowAbsolute] = useState(false);
   const toggleShowAbsolute = useCallback(() => {
@@ -27,6 +30,17 @@ const Timestamp: FunctionComponent<TimestampProps> = ({
       setShowAbsolute(!showAbsolute);
     }
   }, [toggleAbsolute, onToggleAbsolute, showAbsolute, setShowAbsolute]);
+  if (absolute) {
+    return (
+      <span className={styles.absolute}>
+        <AbsoluteTime
+          date={children}
+          compact
+          className={cn(styles.text, className)}
+        />
+      </span>
+    );
+  }
   return (
     <BaseButton className={styles.root} onClick={toggleShowAbsolute}>
       {showAbsolute ? (

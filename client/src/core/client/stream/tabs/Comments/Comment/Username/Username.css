@@ -13,3 +13,8 @@
   max-width: 80%;
   padding: var(--spacing-3);
 }
+
+/* narraltiv: keep the username when copying a comment. */
+.root.root {
+  user-select: text;
+}

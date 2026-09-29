@@ -41,3 +41,8 @@ $moderateCardUsernameBackgroundHover: var(--palette-grey-200);
 
   margin-left: calc(-1 * var(--spacing-1));
 }
+
+/* narraltiv: keep the username when copying a comment. */
+.usernameButton.usernameButton {
+  user-select: text;
+}

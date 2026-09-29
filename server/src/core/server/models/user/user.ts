@@ -3526,14 +3526,14 @@ export async function createModeratorNote(
  * @param tenantID the ID of the Tenant that this User exists on
  * @param userID the ID of the user
  * @param id the ID of the note to delete
- * @param createdBy the ID of the note author
+ * @param createdBy the ID of the note author; null lets any note go (admins)
  */
 export async function deleteModeratorNote(
   mongo: MongoContext,
   tenantID: string,
   userID: string,
   id: string,
-  createdBy: string
+  createdBy: string | null
 ) {
   const result = await mongo.users().findOneAndUpdate(
     {
@@ -3542,7 +3542,7 @@ export async function deleteModeratorNote(
     },
     {
       $pull: {
-        moderatorNotes: { id, createdBy },
+        moderatorNotes: createdBy ? { id, createdBy } : { id },
       },
     },
     {

@@ -21,6 +21,7 @@ import CreateModeratorNoteMutation from "./CreateModeratorNoteMutation";
 import DeleteModeratorNoteMutation from "./DeleteModeratorNoteMutation";
 import ModeratorNote from "./ModeratorNote";
 
+import { GQLUSER_ROLE } from "coral-framework/schema";
 import styles from "./UserDrawerNotesContainer.css";
 
 interface Props {
@@ -97,7 +98,9 @@ const UserDrawerNotesContainer: FunctionComponent<Props> = ({
                     moderator={note.createdBy.username}
                     createdAt={note.createdAt}
                     onDelete={
-                      viewer && viewer.id === note.createdBy.id
+                      viewer &&
+                      (viewer.id === note.createdBy.id ||
+                        viewer.role === GQLUSER_ROLE.ADMIN)
                         ? onDelete
                         : null
                     }
@@ -127,6 +130,7 @@ const enhanced = withFragmentContainer<Props>({
   viewer: graphql`
     fragment UserDrawerNotesContainer_viewer on User {
       id
+      role
     }
   `,
 })(UserDrawerNotesContainer);

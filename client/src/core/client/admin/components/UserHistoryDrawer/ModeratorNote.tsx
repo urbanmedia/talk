@@ -31,7 +31,7 @@ const ModeratorNote: FunctionComponent<Props> = ({
       <div className={styles.body}>{body}</div>
       <Flex justifyContent="space-between">
         <Flex alignItems="center" className={styles.footerLeft}>
-          <Timestamp>{createdAt}</Timestamp>
+          <Timestamp absolute>{createdAt}</Timestamp>
           {moderator && (
             <Flex alignItems="center">
               <Localized id="moderatorNote-left-by">

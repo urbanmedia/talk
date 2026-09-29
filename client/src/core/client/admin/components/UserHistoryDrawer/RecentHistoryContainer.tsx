@@ -16,43 +16,41 @@ interface Props {
   settings: RecentHistoryContainer_settings;
 }
 
+type Statuses = RecentHistoryContainer_user["recentCommentHistory"]["statuses"];
+
+/** Submitted comments and the share rejected among published + rejected. */
+function summarize(statuses: Statuses) {
+  const submitted = Object.values(statuses).reduce((a, n) => a + n, 0);
+  const published = PUBLISHED_STATUSES.reduce((a, s) => a + statuses[s], 0);
+  const rejected = statuses[GQLCOMMENT_STATUS.REJECTED];
+  const total = published + rejected;
+  return { submitted, rejectionRate: total === 0 ? 0 : rejected / total };
+}
+
 const RecentHistoryContainer: FunctionComponent<Props> = ({
   user,
   settings,
 }) => {
-  const submitted = useMemo(
-    () =>
-      Object.keys(user.recentCommentHistory.statuses).reduce(
-        (acc, key: keyof typeof user.recentCommentHistory.statuses) =>
-          user.recentCommentHistory.statuses[key] + acc,
-        0
-      ),
+  const recent = useMemo(
+    () => summarize(user.recentCommentHistory.statuses),
     [user]
   );
-  const rejectionRate = useMemo(() => {
-    const published = PUBLISHED_STATUSES.reduce(
-      (acc, status) => user.recentCommentHistory.statuses[status] + acc,
-      0
-    );
-    const rejected =
-      user.recentCommentHistory.statuses[GQLCOMMENT_STATUS.REJECTED];
-    const total = published + rejected;
-    if (total === 0) {
-      return 0;
-    }
-
-    return rejected / total;
-  }, [user]);
+  // narraltiv: all-time figures as the main view; 7 days are too short.
+  const allTime = useMemo(
+    () => (user.commentCounts ? summarize(user.commentCounts.statuses) : null),
+    [user]
+  );
   const triggered =
     settings.recentCommentHistory.enabled &&
-    rejectionRate >= settings.recentCommentHistory.triggerRejectionRate;
+    recent.rejectionRate >= settings.recentCommentHistory.triggerRejectionRate;
 
   return (
     <RecentHistory
       triggered={triggered}
       timeFrame={settings.recentCommentHistory.timeFrame}
-      rejectionRate={rejectionRate}
-      submitted={submitted}
+      rejectionRate={recent.rejectionRate}
+      submitted={recent.submitted}
+      allTime={allTime}
     />
   );
 };
@@ -60,6 +58,15 @@ const RecentHistoryContainer: FunctionComponent<Props> = ({
 const enhanced = withFragmentContainer<Props>({
   user: graphql`
     fragment RecentHistoryContainer_user on User {
+      commentCounts {
+        statuses {
+          NONE
+          APPROVED
+          REJECTED
+          PREMOD
+          SYSTEM_WITHHELD
+        }
+      }
       recentCommentHistory {
         statuses {
           NONE
