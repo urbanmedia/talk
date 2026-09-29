@@ -161,15 +161,6 @@ const Queue: FunctionComponent<Props> = ({
 
   return (
     <div className={styles.layout}>
-      <aside className={styles.userColumn}>
-        <UserHistoryDrawer
-          inline
-          open
-          onClose={onCloseUser}
-          userID={userDrawerId}
-          setUserID={onSetUserDrawerUserID}
-        />
-      </aside>
       <HorizontalGutter className={styles.root} size="double">
         {header}
         {Boolean(viewNewCount && viewNewCount > 0) && (
@@ -235,6 +226,31 @@ const Queue: FunctionComponent<Props> = ({
             onUsernameClicked={onSetUserDrawerUserID}
           />
         )}
+      </aside>
+      <aside className={styles.userColumn}>
+        {userDrawerId && userDrawerId !== activeAuthorID && (
+          <div className={styles.otherUser}>
+            <Localized id="narraltiv-queue-otherUser">
+              <span>Another user is open</span>
+            </Localized>
+            <button
+              type="button"
+              className={styles.backButton}
+              onClick={onCloseUser}
+            >
+              <Localized id="narraltiv-queue-backToAuthor">
+                <span>Back to author</span>
+              </Localized>
+            </button>
+          </div>
+        )}
+        <UserHistoryDrawer
+          inline
+          open
+          onClose={onCloseUser}
+          userID={userDrawerId}
+          setUserID={onSetUserDrawerUserID}
+        />
       </aside>
     </div>
   );

@@ -2089,3 +2089,5 @@ narraltiv-hotkeys-articleTab = Show article
 narraltiv-user-history-title = Comment history
 narraltiv-user-history-allTime = All time
 narraltiv-user-history-recent = Last { framework-timeago-time }: { $rate }% rejected of { $submitted }
+narraltiv-queue-otherUser = Another user is open
+narraltiv-queue-backToAuthor = Back to author

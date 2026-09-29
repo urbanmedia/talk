@@ -42,3 +42,5 @@ narraltiv-user-history-recent = Letzte { $value } { $unit ->
     [hour] Stunden
    *[other] { $unit }
   }: { $rate } % abgelehnt von { $submitted }
+narraltiv-queue-otherUser = Andere Person geöffnet
+narraltiv-queue-backToAuthor = Zurück zur Verfasser:in
