@@ -12,7 +12,7 @@ import {
   createMockMongoContex,
   createMockRedis,
 } from "coral-server/test/mocks";
-import moderate, { Moderate } from "./moderate";
+import moderate, { Moderate, trainingFor } from "./moderate";
 
 import {
   GQLCOMMENT_STATUS,
@@ -24,7 +24,6 @@ import { I18n } from "coral-server/services/i18n";
 jest.mock("coral-server/models/comment/comment");
 jest.mock("coral-server/stacks/helpers");
 jest.mock("coral-server/models/action/moderation/comment");
-jest.mock("coral-server/models/user/user");
 
 it("requires a valid rejection reason if dsaFeatures are enabled", async () => {
   const tenant = createTenantFixture({
@@ -92,19 +91,13 @@ describe("training", () => {
   /* eslint-disable @typescript-eslint/no-var-requires */
   const commentModel = require("coral-server/models/comment/comment");
   const actionModel = require("coral-server/models/action/moderation/comment");
-  const userModel = require("coral-server/models/user/user");
   const helpers = require("coral-server/stacks/helpers");
   /* eslint-enable @typescript-eslint/no-var-requires */
 
-  const run = async (aiTraining: boolean | undefined, training?: boolean) => {
+  const run = async (training?: boolean) => {
     const tenant = createTenantFixture();
     const story = createStoryFixture({ tenantID: tenant.id });
     const comment = createCommentFixture({ storyID: story.id });
-    const moderator = createUserFixture({
-      tenantID: tenant.id,
-      role: GQLUSER_ROLE.MODERATOR,
-      aiTraining,
-    });
     const { ctx: mongoContext } = createMockMongoContex();
 
     commentModel.retrieveComment.mockImplementation(async () => comment);
@@ -113,7 +106,6 @@ describe("training", () => {
     actionModel.createCommentModerationAction.mockImplementation(
       async () => ({})
     );
-    userModel.retrieveUser.mockImplementation(async () => moderator);
     helpers.updateAllCommentCounts.mockImplementation(async () => ({}));
 
     await moderate(
@@ -124,9 +116,9 @@ describe("training", () => {
       tenant,
       {
         commentID: comment.id,
-        moderatorID: moderator.id,
+        moderatorID: "moderator",
         commentRevisionID: comment.revisions[comment.revisions.length - 1].id,
-        status: GQLCOMMENT_STATUS.APPROVED,
+        status: GQLCOMMENT_STATUS.REJECTED,
         training,
       },
       new Date(),
@@ -137,19 +129,19 @@ describe("training", () => {
     return actionModel.createCommentModerationAction.mock.calls[0][2];
   };
 
-  it("defaults to true", async () => {
-    expect((await run(undefined)).training).toBe(true);
-  });
-
-  it("honours an explicit false", async () => {
-    expect((await run(true, false)).training).toBe(false);
-  });
-
-  it("falls back to the moderator setting", async () => {
+  it("stores an explicit value", async () => {
     expect((await run(false)).training).toBe(false);
+    expect((await run(true)).training).toBe(true);
   });
 
-  it("honours an explicit true over the moderator setting", async () => {
-    expect((await run(false, true)).training).toBe(true);
+  it("leaves bulk decisions without a value unmarked", async () => {
+    expect(await run(undefined)).not.toHaveProperty("training");
+  });
+
+  it("trainingFor prefers the decision, then the moderator setting", () => {
+    expect(trainingFor(undefined, {})).toBe(true);
+    expect(trainingFor(null, { aiTraining: false })).toBe(false);
+    expect(trainingFor(false, { aiTraining: true })).toBe(false);
+    expect(trainingFor(true, { aiTraining: false })).toBe(true);
   });
 });

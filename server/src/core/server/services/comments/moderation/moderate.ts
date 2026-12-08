@@ -19,12 +19,21 @@ import {
   updateCommentStatus,
 } from "coral-server/models/comment";
 import { Tenant } from "coral-server/models/tenant";
-import { retrieveUser } from "coral-server/models/user";
 import { I18n } from "coral-server/services/i18n";
 import { AugmentedRedis } from "coral-server/services/redis";
 import { updateAllCommentCounts } from "coral-server/stacks/helpers";
 
 export type Moderate = Omit<CreateCommentModerationActionInput, "storyID">;
+
+/** narraltiv: an explicit per-decision value wins, else the moderator's setting (absent = on). */
+export function trainingFor(
+  requested: boolean | null | undefined,
+  moderator: { aiTraining?: boolean }
+): boolean {
+  return typeof requested === "boolean"
+    ? requested
+    : moderator.aiTraining !== false;
+}
 
 export default async function moderate(
   mongo: MongoContext,
@@ -110,13 +119,8 @@ export default async function moderate(
     );
   }
 
-  // narraltiv: without an explicit value, use the moderator's AI training setting.
-  const { training: requested, ...rest } = input;
-  let training = requested;
-  if (training === undefined && input.moderatorID) {
-    const moderator = await retrieveUser(mongo, tenant.id, input.moderatorID);
-    training = moderator?.aiTraining !== false;
-  }
+  // narraltiv: only interactive decisions carry training; bulk paths (ban, deletion) stay unmarked.
+  const { training, ...rest } = input;
 
   // Create the moderation action in the audit log.
   const action = await createCommentModerationAction(
@@ -125,7 +129,7 @@ export default async function moderate(
     {
       ...rest,
       storyID: comment.storyID,
-      ...(training === undefined ? {} : { training }),
+      ...(typeof training === "boolean" ? { training } : {}),
     },
     now,
     isArchived
