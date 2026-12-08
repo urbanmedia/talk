@@ -549,6 +549,10 @@ export const Mutation: Required<GQLMutationTypeResolver<void>> = {
       clientMutationId,
     };
   },
+  updateAITraining: async (source, { input }, ctx) => ({
+    user: await ctx.mutators.Users.updateAITraining(input),
+    clientMutationId: input.clientMutationId,
+  }),
   updateBio: async (source, { input }, ctx) => ({
     user: await ctx.mutators.Users.updateBio(input),
     clientMutationId: input.clientMutationId,

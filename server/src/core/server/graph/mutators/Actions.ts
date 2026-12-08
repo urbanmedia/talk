@@ -31,7 +31,9 @@ export const Actions = (ctx: GraphContext) => ({
       input.commentRevisionID,
       ctx.user!.id,
       ctx.now,
-      ctx.req
+      ctx.req,
+      true,
+      input.training ?? ctx.user!.aiTraining !== false
     );
   },
   rejectComment: async (input: GQLRejectCommentInput) => {
@@ -67,7 +69,8 @@ export const Actions = (ctx: GraphContext) => ({
       undefined,
       ctx.req,
       true,
-      !!(story.isArchived || story.isArchiving)
+      !!(story.isArchived || story.isArchiving),
+      input.training ?? ctx.user!.aiTraining !== false
     );
   },
   reviewCommentFlag: async (input: GQLReviewCommentFlagInput) => {

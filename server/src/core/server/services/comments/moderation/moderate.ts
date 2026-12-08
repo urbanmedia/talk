@@ -19,6 +19,7 @@ import {
   updateCommentStatus,
 } from "coral-server/models/comment";
 import { Tenant } from "coral-server/models/tenant";
+import { retrieveUser } from "coral-server/models/user";
 import { I18n } from "coral-server/services/i18n";
 import { AugmentedRedis } from "coral-server/services/redis";
 import { updateAllCommentCounts } from "coral-server/stacks/helpers";
@@ -109,13 +110,22 @@ export default async function moderate(
     );
   }
 
+  // narraltiv: without an explicit value, use the moderator's AI training setting.
+  const { training: requested, ...rest } = input;
+  let training = requested;
+  if (training === undefined && input.moderatorID) {
+    const moderator = await retrieveUser(mongo, tenant.id, input.moderatorID);
+    training = moderator?.aiTraining !== false;
+  }
+
   // Create the moderation action in the audit log.
   const action = await createCommentModerationAction(
     mongo,
     tenant.id,
     {
-      ...input,
+      ...rest,
       storyID: comment.storyID,
+      ...(training === undefined ? {} : { training }),
     },
     now,
     isArchived

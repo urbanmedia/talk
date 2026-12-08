@@ -36,6 +36,7 @@ const enhanced = withRouteConfig<Props>({
       viewer {
         ...ErrorReporterSetUserContainer_viewer
         ...UserMenuContainer_viewer
+        ...AITrainingToggleContainer_viewer
         ...NavigationContainer_viewer
       }
       settings {

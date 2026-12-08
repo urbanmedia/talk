@@ -225,7 +225,9 @@ $moderateCardLinkTextColor: $colors-teal-700;
   flex: 1;
   min-width: 0;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-1);
 }
 
 .decisionMetaOnly:not(:empty) {

@@ -71,6 +71,11 @@ export interface CommentModerationAction extends TenantResource {
    * this comment moderation action.
    */
   reportID?: string;
+
+  /**
+   * training is true when this decision may be used for AI training.
+   */
+  training?: boolean;
 }
 
 export type CreateCommentModerationActionInput = Omit<

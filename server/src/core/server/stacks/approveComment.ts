@@ -90,7 +90,8 @@ const approveComment = async (
   moderatorID: string,
   now: Date,
   request?: Request | undefined,
-  createNotification = true
+  createNotification = true,
+  training?: boolean
 ) => {
   const updateAllCommentCountsArgs = { actionCounts: {} };
 
@@ -109,6 +110,7 @@ const approveComment = async (
       commentRevisionID,
       moderatorID,
       status: GQLCOMMENT_STATUS.APPROVED,
+      training,
     },
     now,
     undefined,

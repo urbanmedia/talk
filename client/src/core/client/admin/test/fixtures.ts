@@ -424,6 +424,7 @@ export const moderationActions = createFixtures<GQLCommentModerationAction>([
 
 export const baseUser = createFixture<GQLUser>({
   profiles: [{ __typename: "LocalProfile" }],
+  aiTraining: true,
   createdAt: "2018-07-06T18:24:00.000Z",
   status: {
     current: [],

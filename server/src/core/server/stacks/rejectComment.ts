@@ -164,7 +164,8 @@ const rejectComment = async (
   reportID?: string,
   request?: Request | undefined,
   sendNotification = true,
-  isArchived = false
+  isArchived = false,
+  training?: boolean
 ) => {
   const updateAllCommentCountsArgs = {
     actionCounts: {},
@@ -184,6 +185,7 @@ const rejectComment = async (
       rejectionReason: reason,
       status: GQLCOMMENT_STATUS.REJECTED,
       reportID,
+      training,
     },
     now,
     isArchived,

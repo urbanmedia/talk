@@ -75,6 +75,7 @@ const ApproveCommentMutation = createMutation(
           commentID: input.commentID,
           commentRevisionID: input.commentRevisionID,
           clientMutationId: (clientMutationId++).toString(),
+          training: input.training,
         },
         storyID: input.storyID,
         siteID: input.siteID,

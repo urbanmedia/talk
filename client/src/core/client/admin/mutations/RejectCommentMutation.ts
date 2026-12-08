@@ -76,6 +76,7 @@ const RejectCommentMutation = createMutation(
           commentRevisionID: input.commentRevisionID,
           clientMutationId: (clientMutationId++).toString(),
           reason: input.reason,
+          training: input.training,
         },
         storyID: input.storyID,
         siteID: input.siteID,
