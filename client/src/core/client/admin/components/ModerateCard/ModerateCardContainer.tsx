@@ -40,6 +40,7 @@ import LabelChips from "coral-admin/components/Labels/LabelChips";
 import FeatureCommentMutation from "./FeatureCommentMutation";
 import ModerateCard from "./ModerateCard";
 import ModeratedByContainer from "./ModeratedByContainer";
+import TrainingToggle from "./TrainingToggle";
 import UnfeatureCommentMutation from "./UnfeatureCommentMutation";
 
 interface Props {
@@ -131,6 +132,12 @@ const ModerateCardContainer: FunctionComponent<Props> = ({
   );
 
   const [showBanModal, setShowBanModal] = useState(false);
+
+  // narraltiv: inverts the viewer's AI training default for the next decision.
+  const [trainingInverted, setTrainingInverted] = useState(false);
+  const toggleTraining = useCallback(() => setTrainingInverted((v) => !v), []);
+  // Undefined lets the server apply the viewer's current setting.
+  const training = trainingInverted ? !viewer.aiTraining : undefined;
   const [{ rejecting, reason: rejectionReason }, dispatch] =
     useReducer<RejectionReducer>( // TODO use dispatch
       (state, input) => {
@@ -163,6 +170,7 @@ const ModerateCardContainer: FunctionComponent<Props> = ({
 
     const { storyID, siteID, section } = parseModerationOptions(match);
 
+    setTrainingInverted(false);
     await approveComment({
       commentID: comment.id,
       commentRevisionID: comment.revision.id,
@@ -170,6 +178,7 @@ const ModerateCardContainer: FunctionComponent<Props> = ({
       siteID,
       section,
       orderBy: moderationQueueSort,
+      training,
     });
     if (loadNext) {
       loadNext();
@@ -178,6 +187,7 @@ const ModerateCardContainer: FunctionComponent<Props> = ({
       onModerated();
     }
   }, [
+    training,
     approveComment,
     comment.id,
     comment.revision,
@@ -199,6 +209,7 @@ const ModerateCardContainer: FunctionComponent<Props> = ({
 
     const { storyID, siteID, section } = parseModerationOptions(match);
 
+    setTrainingInverted(false);
     await rejectComment({
       commentID: comment.id,
       commentRevisionID: comment.revision.id,
@@ -207,6 +218,7 @@ const ModerateCardContainer: FunctionComponent<Props> = ({
       siteID,
       section,
       orderBy: moderationQueueSort,
+      training,
     });
 
     dispatch({ action: "REJECTION_COMPLETE" });
@@ -227,6 +239,7 @@ const ModerateCardContainer: FunctionComponent<Props> = ({
     moderationQueueSort,
     onModerated,
     rejectionReason,
+    training,
   ]);
 
   const handleFeature = useCallback(() => {
@@ -408,6 +421,14 @@ const ModerateCardContainer: FunctionComponent<Props> = ({
           onModerateStory={handleModerateStory}
           mini={mini}
           decisionPlacement={decisionPlacement}
+          trainingToggle={
+            <TrainingToggle
+              defaultOn={viewer.aiTraining}
+              inverted={trainingInverted}
+              onToggle={toggleTraining}
+              disabled={readOnly || !!comment.deleted}
+            />
+          }
           hideUsername={hideUsername}
           deleted={comment.deleted ? comment.deleted : false}
           edited={comment.editing.edited}
@@ -578,6 +599,7 @@ const enhanced = withFragmentContainer<Props>({
     fragment ModerateCardContainer_viewer on User {
       id
       role
+      aiTraining
       moderationScopes {
         scoped
         sites {

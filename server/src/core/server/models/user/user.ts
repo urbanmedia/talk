@@ -695,6 +695,12 @@ export interface User extends TenantResource {
    * used for the Top commenter feature
    */
   lastFeaturedDate?: Date | null;
+
+  /**
+   * aiTraining is the moderator's consent to use their decisions for AI
+   * training. Absent means true.
+   */
+  aiTraining?: boolean;
 }
 
 export function hashPassword(password: string): Promise<string> {
@@ -3349,6 +3355,26 @@ export async function updateUserMediaSettings(
     }
 
     throw new Error("an unexpected error occurred");
+  }
+
+  return result;
+}
+
+export async function updateUserAITraining(
+  mongo: MongoContext,
+  tenantID: string,
+  id: string,
+  aiTraining: boolean
+) {
+  const result = await mongo
+    .users()
+    .findOneAndUpdate(
+      { id, tenantID },
+      { $set: { aiTraining } },
+      { returnDocument: "after" }
+    );
+  if (!result) {
+    throw new UserNotFoundError(id);
   }
 
   return result;

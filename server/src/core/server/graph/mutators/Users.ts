@@ -32,6 +32,7 @@ import {
   setPassword,
   setUsername,
   suspend,
+  updateAITraining,
   updateAvatar,
   updateBio,
   updateEmail,
@@ -82,6 +83,7 @@ import {
   GQLSetPasswordInput,
   GQLSetUsernameInput,
   GQLSuspendUserInput,
+  GQLUpdateAITrainingInput,
   GQLUpdateBioInput,
   GQLUpdateEmailInput,
   GQLUpdateEmailNotificationSettingsInput,
@@ -255,6 +257,14 @@ export const Users = (ctx: GraphContext) => ({
       input.userID,
       input.username,
       ctx.user!
+    ),
+  updateAITraining: async (input: GQLUpdateAITrainingInput) =>
+    updateAITraining(
+      ctx.mongo,
+      ctx.cache,
+      ctx.tenant,
+      ctx.user!,
+      input.aiTraining
     ),
   updateBio: async (input: GQLUpdateBioInput) =>
     updateBio(ctx.mongo, ctx.cache, ctx.tenant, ctx.user!, input.bio),

@@ -110,6 +110,8 @@ interface Props {
   onReason: (reason: RejectCommentReasonInput) => void;
   /** narraltiv: "bottom" for the active card, "hidden" for the others. */
   decisionPlacement?: "aside" | "bottom" | "hidden";
+  /** narraltiv: per-decision AI training exception, shown with the decision. */
+  trainingToggle?: React.ReactNode;
 }
 
 const ModerateCard: FunctionComponent<Props> = ({
@@ -157,6 +159,7 @@ const ModerateCard: FunctionComponent<Props> = ({
   onReason,
   dsaFeaturesEnabled,
   decisionPlacement = "aside",
+  trainingToggle,
 }) => {
   const div = useRef<HTMLDivElement>(null);
 
@@ -528,6 +531,7 @@ const ModerateCard: FunctionComponent<Props> = ({
               </Localized>
             )}
             {decisionButtons}
+            {trainingToggle}
             {moderatedBy}
           </Flex>
         )}
@@ -535,7 +539,10 @@ const ModerateCard: FunctionComponent<Props> = ({
       {decisionPlacement === "bottom" && (
         <div className={styles.decisionBar}>
           {rejectBarButton}
-          <div className={styles.decisionMeta}>{moderatedBy}</div>
+          <div className={styles.decisionMeta}>
+            {trainingToggle}
+            {moderatedBy}
+          </div>
           {approveBarButton}
         </div>
       )}

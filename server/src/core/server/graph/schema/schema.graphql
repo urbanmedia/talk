@@ -3609,6 +3609,13 @@ type User {
     )
 
   """
+  narraltiv: aiTraining is true when this moderator's decisions may be used for
+  AI training.
+  """
+  aiTraining: Boolean!
+    @auth(roles: [ADMIN, MODERATOR], userIDField: "id")
+
+  """
   bio is a user-defined biography.
   """
   bio: String
@@ -8053,6 +8060,12 @@ input ApproveCommentInput {
   commentRevisionID: ID!
 
   """
+  narraltiv: training marks this decision as usable for AI training. Defaults
+  to the moderator's aiTraining setting.
+  """
+  training: Boolean
+
+  """
   clientMutationId is required for Relay support.
   """
   clientMutationId: String!
@@ -8122,6 +8135,12 @@ input RejectCommentInput {
   reason is the reason the comment is being rejected if DSA features are enabled.
   """
   reason: RejectCommentReasonInput
+
+  """
+  narraltiv: training marks this decision as usable for AI training. Defaults
+  to the moderator's aiTraining setting.
+  """
+  training: Boolean
 
   """
   clientMutationId is required for Relay support.
@@ -8239,6 +8258,35 @@ input SetUsernameInput {
 type SetUsernamePayload {
   """
   user is the possibly modified User.
+  """
+  user: User!
+
+  """
+  clientMutationId is required for Relay support.
+  """
+  clientMutationId: String!
+}
+
+##################
+# updateAITraining
+##################
+
+input UpdateAITrainingInput {
+  """
+  aiTraining sets whether the current User's decisions may be used for AI
+  training.
+  """
+  aiTraining: Boolean!
+
+  """
+  clientMutationId is required for Relay support.
+  """
+  clientMutationId: String!
+}
+
+type UpdateAITrainingPayload {
+  """
+  user is the modified User.
   """
   user: User!
 
@@ -10934,6 +10982,12 @@ type Mutation {
         WARNED
       ]
     )
+
+  """
+  narraltiv: updateAITraining sets the current moderator's AI training consent.
+  """
+  updateAITraining(input: UpdateAITrainingInput!): UpdateAITrainingPayload!
+    @auth(roles: [ADMIN, MODERATOR])
 
   """
   updateBio will update the users bio.

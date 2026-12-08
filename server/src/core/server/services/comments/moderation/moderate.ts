@@ -25,6 +25,16 @@ import { updateAllCommentCounts } from "coral-server/stacks/helpers";
 
 export type Moderate = Omit<CreateCommentModerationActionInput, "storyID">;
 
+/** narraltiv: an explicit per-decision value wins, else the moderator's setting (absent = on). */
+export function trainingFor(
+  requested: boolean | null | undefined,
+  moderator: { aiTraining?: boolean }
+): boolean {
+  return typeof requested === "boolean"
+    ? requested
+    : moderator.aiTraining !== false;
+}
+
 export default async function moderate(
   mongo: MongoContext,
   redis: AugmentedRedis,
@@ -109,13 +119,17 @@ export default async function moderate(
     );
   }
 
+  // narraltiv: only interactive decisions carry training; bulk paths (ban, deletion) stay unmarked.
+  const { training, ...rest } = input;
+
   // Create the moderation action in the audit log.
   const action = await createCommentModerationAction(
     mongo,
     tenant.id,
     {
-      ...input,
+      ...rest,
       storyID: comment.storyID,
+      ...(typeof training === "boolean" ? { training } : {}),
     },
     now,
     isArchived

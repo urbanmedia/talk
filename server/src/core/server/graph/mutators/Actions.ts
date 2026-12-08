@@ -1,4 +1,5 @@
 import GraphContext from "coral-server/graph/context";
+import { trainingFor } from "coral-server/services/comments/moderation/moderate";
 import { approveComment, rejectComment } from "coral-server/stacks";
 import reviewCommentAction from "coral-server/stacks/reviewCommentAction";
 
@@ -31,7 +32,9 @@ export const Actions = (ctx: GraphContext) => ({
       input.commentRevisionID,
       ctx.user!.id,
       ctx.now,
-      ctx.req
+      ctx.req,
+      true,
+      trainingFor(input.training, ctx.user!)
     );
   },
   rejectComment: async (input: GQLRejectCommentInput) => {
@@ -67,7 +70,8 @@ export const Actions = (ctx: GraphContext) => ({
       undefined,
       ctx.req,
       true,
-      !!(story.isArchived || story.isArchiving)
+      !!(story.isArchived || story.isArchiving),
+      trainingFor(input.training, ctx.user!)
     );
   },
   reviewCommentFlag: async (input: GQLReviewCommentFlagInput) => {

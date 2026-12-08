@@ -94,6 +94,7 @@ export const User: GQLUserTypeResolver<user.User> = {
       : user.defaultInPageNotificationSettings;
   },
   mediaSettings: ({ mediaSettings = {} }) => mediaSettings,
+  aiTraining: ({ aiTraining }) => aiTraining !== false,
   hasNewNotifications: ({ lastSeenNotificationDate }, input, ctx) => {
     if (!ctx.user) {
       return false;

@@ -91,6 +91,7 @@ import {
   setUserUsername,
   siteBanUser,
   suspendUser,
+  updateUserAITraining,
   updateUserAvatar,
   updateUserBio,
   updateUserEmail,
@@ -2506,6 +2507,28 @@ export async function updateMediaSettings(
     tenant.id,
     user.id,
     settings
+  );
+
+  const cacheAvailable = await cache.available(tenant.id);
+  if (cacheAvailable) {
+    await cache.users.update(updatedUser);
+  }
+
+  return updatedUser;
+}
+
+export async function updateAITraining(
+  mongo: MongoContext,
+  cache: DataCache,
+  tenant: Tenant,
+  user: User,
+  aiTraining: boolean
+) {
+  const updatedUser = await updateUserAITraining(
+    mongo,
+    tenant.id,
+    user.id,
+    aiTraining
   );
 
   const cacheAvailable = await cache.available(tenant.id);
