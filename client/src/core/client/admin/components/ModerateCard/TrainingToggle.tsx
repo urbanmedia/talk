@@ -2,7 +2,8 @@ import { Localized } from "@fluent/react/compat";
 import cn from "classnames";
 import React, { FunctionComponent } from "react";
 
-import { CheckIcon, SvgIcon } from "coral-ui/components/icons";
+import SparklesIcon from "coral-admin/App/AITraining/SparklesIcon";
+import { SvgIcon } from "coral-ui/components/icons";
 import { BaseButton } from "coral-ui/components/v2";
 
 import styles from "./TrainingToggle.css";
@@ -16,34 +17,37 @@ interface Props {
   disabled?: boolean;
 }
 
-/** narraltiv: per-decision exception from the AI training default. */
+/** narraltiv: per-decision exception from the AI training default; faint while it follows the default. */
 const TrainingToggle: FunctionComponent<Props> = ({
   defaultOn,
   inverted,
   onToggle,
   disabled,
-}) => (
-  <BaseButton
-    className={cn(styles.root, { [styles.inverted]: inverted })}
-    role="checkbox"
-    aria-checked={inverted}
-    onClick={onToggle}
-    disabled={disabled}
-    data-testid="moderate-comment-trainingToggle"
-  >
-    <span className={styles.box}>
-      {inverted && <SvgIcon size="xxs" Icon={CheckIcon} />}
-    </span>
-    {defaultOn ? (
-      <Localized id="narraltiv-card-trainingExclude">
-        <span>not for training</span>
-      </Localized>
-    ) : (
-      <Localized id="narraltiv-card-trainingInclude">
-        <span>for training</span>
-      </Localized>
-    )}
-  </BaseButton>
-);
+}) => {
+  const on = defaultOn !== inverted;
+  const id = `narraltiv-card-training-${on ? "on" : "off"}${
+    inverted ? "-exception" : ""
+  }`;
+  return (
+    <Localized id={id} attrs={{ title: true, "aria-label": true }}>
+      <BaseButton
+        className={cn(styles.root, {
+          [styles.off]: !on,
+          [styles.inverted]: inverted,
+        })}
+        role="switch"
+        aria-checked={on}
+        onClick={onToggle}
+        disabled={disabled}
+        title={on ? "Used for AI training" : "Not used for AI training"}
+        aria-label={on ? "Used for AI training" : "Not used for AI training"}
+        data-exception={inverted}
+        data-testid="moderate-comment-trainingToggle"
+      >
+        <SvgIcon size="md" Icon={SparklesIcon} />
+      </BaseButton>
+    </Localized>
+  );
+};
 
 export default TrainingToggle;

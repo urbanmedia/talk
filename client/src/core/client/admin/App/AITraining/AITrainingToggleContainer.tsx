@@ -58,9 +58,6 @@ const AITrainingToggleContainer: FunctionComponent<Props> = ({ viewer }) => {
         data-testid="aiTraining-toggle"
       >
         <SvgIcon size="lg" Icon={SparklesIcon} />
-        <span className={styles.track} aria-hidden="true">
-          <span className={styles.thumb} />
-        </span>
       </BaseButton>
     </Localized>
   );

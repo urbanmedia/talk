@@ -531,7 +531,7 @@ const ModerateCard: FunctionComponent<Props> = ({
               </Localized>
             )}
             {decisionButtons}
-            {trainingToggle}
+            <span className={styles.trainingSlot}>{trainingToggle}</span>
             {moderatedBy}
           </Flex>
         )}
@@ -540,7 +540,7 @@ const ModerateCard: FunctionComponent<Props> = ({
         <div className={styles.decisionBar}>
           {rejectBarButton}
           <div className={styles.decisionMeta}>
-            {trainingToggle}
+            <span className={styles.trainingSlot}>{trainingToggle}</span>
             {moderatedBy}
           </div>
           {approveBarButton}

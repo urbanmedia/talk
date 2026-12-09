@@ -244,3 +244,17 @@ $moderateCardLinkTextColor: $colors-teal-700;
   text-transform: uppercase;
   opacity: 0.6;
 }
+
+/* narraltiv: the AI training icon shows on hover or focus; an exception always shows. */
+.trainingSlot {
+  display: inline-flex;
+}
+
+.trainingSlot > [data-exception="false"] {
+  visibility: hidden;
+}
+
+.root:hover .trainingSlot > *,
+.root:focus-within .trainingSlot > * {
+  visibility: visible;
+}
