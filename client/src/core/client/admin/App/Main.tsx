@@ -35,8 +35,8 @@ const Main: FunctionComponent<Props> = ({ children, viewer, settings }) => (
       </Begin>
       <End>
         <DecisionHistoryButton />
-        <Divider />
         <AITrainingToggleContainer viewer={viewer} />
+        <Divider />
         <UserMenuContainer viewer={viewer} />
       </End>
     </AppBar>
