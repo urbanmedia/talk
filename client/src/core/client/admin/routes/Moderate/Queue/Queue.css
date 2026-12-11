@@ -7,9 +7,9 @@
   display: grid;
   grid-template-columns:
     auto
-    minmax(520px, 1.3fr)
-    minmax(400px, 1.6fr)
-    minmax(300px, 1fr);
+    minmax(440px, 1.3fr)
+    minmax(360px, 1.6fr)
+    minmax(280px, 1fr);
   gap: var(--spacing-5);
   align-items: start;
 }
@@ -83,12 +83,19 @@
   position: relative;
 }
 
-@media (max-width: 1300px) {
+/* Breakpoints keep the column minimums inside the viewport. */
+@media (max-width: 1599px) {
   .layout {
-    grid-template-columns: auto minmax(520px, 1fr) minmax(420px, 1.2fr);
+    grid-template-columns: auto minmax(440px, 1fr) minmax(340px, 1.2fr);
   }
   .userColumn {
     display: none;
+  }
+}
+
+@media (max-width: 1099px) {
+  .layout {
+    grid-template-columns: auto minmax(0, 1fr) minmax(300px, 1fr);
   }
 }
 
