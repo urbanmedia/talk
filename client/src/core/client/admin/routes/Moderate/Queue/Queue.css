@@ -24,8 +24,8 @@
   display: grid;
   grid-template-columns:
     auto
-    minmax(440px, 1.3fr)
-    minmax(360px, 1.6fr)
+    minmax(440px, 1.6fr)
+    minmax(360px, 1.2fr)
     minmax(280px, 1fr);
   gap: 20px;
   align-items: start;
