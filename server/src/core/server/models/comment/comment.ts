@@ -209,6 +209,21 @@ export function labelFilter(label?: string | null, hidden: string[] = []) {
   if (label === UNLABELED_CODE) {
     return { labels: { $not: { $elemMatch: { code: { $nin: hidden } } } } };
   }
+  // "code:min-max" limits the label's confidence to min..max percent.
+  const range = /^(.+):(\d{1,3})-(\d{1,3})$/.exec(label);
+  if (range) {
+    return {
+      labels: {
+        $elemMatch: {
+          code: range[1],
+          confidence: {
+            $gte: Number(range[2]) / 100,
+            $lte: Number(range[3]) / 100,
+          },
+        },
+      },
+    };
+  }
   return { "labels.code": label };
 }
 
