@@ -4,7 +4,6 @@ import React, { FunctionComponent, useCallback, useState } from "react";
 
 import {
   MessagesBubbleSquareIcon,
-  PaperWriteIcon,
   RemoveIcon,
   SvgIcon,
   TimeReverseIcon,
@@ -12,7 +11,6 @@ import {
 import { Flex, Tab, TabBar, TabContent, TabPane } from "coral-ui/components/v2";
 
 import UserDrawerAccountHistoryQuery from "./UserDrawerAccountHistoryQuery";
-import UserDrawerNotesQuery from "./UserDrawerNotesQuery";
 import UserHistoryDrawerAllCommentsQuery from "./UserHistoryDrawerAllCommentsQuery";
 import UserHistoryDrawerRejectedCommentsQuery from "./UserHistoryDrawerRejectedCommentsQuery";
 
@@ -30,11 +28,7 @@ interface Props {
   setUserID?: (id: string) => void;
 }
 
-const UserHistoryTabs: FunctionComponent<Props> = ({
-  userID,
-  notesCount,
-  setUserID,
-}) => {
+const UserHistoryTabs: FunctionComponent<Props> = ({ userID, setUserID }) => {
   const [currentTab, setCurrentTab] = useState<UserTabs>("NOTES");
 
   const onTabChanged = useCallback(
@@ -81,22 +75,6 @@ const UserHistoryTabs: FunctionComponent<Props> = ({
             </Localized>
           </Flex>
         </Tab>
-        <Tab tabID="NOTES" onTabClick={onTabChanged}>
-          <Flex
-            alignItems="center"
-            className={cn(styles.tab, {
-              [styles.activeTab]: currentTab === "NOTES",
-            })}
-          >
-            <SvgIcon className={styles.tabIcon} Icon={PaperWriteIcon} />
-            <Flex>
-              <Localized id="moderate-user-drawer-tab-notes">
-                <span>Notes</span>
-              </Localized>
-              {notesCount > 0 && <div className={styles.redDot} />}
-            </Flex>
-          </Flex>
-        </Tab>
         <Tab tabID="ACCOUNT_HISTORY" onTabClick={onTabChanged}>
           <Flex
             className={cn(styles.tab, {
@@ -133,13 +111,6 @@ const UserHistoryTabs: FunctionComponent<Props> = ({
           <div className={styles.container}>
             <div className={styles.scrollable}>
               <UserDrawerAccountHistoryQuery userID={userID} />
-            </div>
-          </div>
-        </TabPane>
-        <TabPane tabID="NOTES">
-          <div className={styles.container}>
-            <div className={styles.scrollable}>
-              <UserDrawerNotesQuery userID={userID} />
             </div>
           </div>
         </TabPane>
