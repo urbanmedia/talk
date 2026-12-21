@@ -149,26 +149,33 @@ export const defaultModerationLabels: ModerationLabelSetting[] = [
     enabled: true,
   },
   {
+    code: "newsroom_hint",
+    name: "Redaktionshinweis",
+    color: "#3F7D3A",
+    enabled: true,
+  },
+  { code: "escalation", name: "Eskalation", color: "#B8562A", enabled: true },
+  {
+    code: "disinformation",
+    name: "Desinformation",
+    color: "#4E6796",
+    enabled: true,
+  },
+  {
     code: "rule_violation",
     name: "Regelverstoß",
     description: "Verstößt voraussichtlich gegen die Netiquette.",
     color: "#C64A3F",
     enabled: true,
   },
-  { code: "escalation", name: "Eskalation", color: "#B8562A", enabled: false },
   {
-    code: "disinformation",
-    name: "Desinformation",
-    color: "#4E6796",
+    code: "tsp_score",
+    name: "TSP-Score",
+    description: "Pauls Modell: Wahrscheinlichkeit einer Ablehnung.",
+    color: "#5A5A5A",
     enabled: false,
   },
   { code: "fact_check", name: "Fact-Check", color: "#2F7C7C", enabled: false },
-  {
-    code: "newsroom_hint",
-    name: "Redaktionshinweis",
-    color: "#3F7D3A",
-    enabled: false,
-  },
 ];
 
 export type Tenant = Settings &
