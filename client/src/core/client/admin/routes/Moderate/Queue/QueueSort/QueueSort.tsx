@@ -15,7 +15,11 @@ const QueueSort: FunctionComponent = () => {
   const changeQueueSort = useMutation(ChangeQueueSortMutation);
   const onChange = useCallback(
     async (e: React.ChangeEvent<HTMLSelectElement>) => {
-      const sortOrder = e.target.value as "CREATED_AT_DESC" | "CREATED_AT_ASC";
+      const sortOrder = e.target.value as
+        | "CREATED_AT_DESC"
+        | "CREATED_AT_ASC"
+        | "CONFIDENCE_DESC"
+        | "CONFIDENCE_ASC";
       await changeQueueSort({ sortOrder });
     },
     [changeQueueSort]
@@ -36,6 +40,12 @@ const QueueSort: FunctionComponent = () => {
         </Localized>
         <Localized id="queue-sortMenu-oldest">
           <Option value="CREATED_AT_ASC">Oldest</Option>
+        </Localized>
+        <Localized id="narraltiv-sortMenu-confidenceDesc">
+          <Option value="CONFIDENCE_DESC">Highest % first</Option>
+        </Localized>
+        <Localized id="narraltiv-sortMenu-confidenceAsc">
+          <Option value="CONFIDENCE_ASC">Lowest % first</Option>
         </Localized>
       </SelectField>
     </div>

@@ -27,7 +27,10 @@ import {
   Query,
   resolveConnection,
 } from "coral-server/models/helpers";
-import { TenantResource } from "coral-server/models/tenant";
+import {
+  ModerationLabelSetting,
+  TenantResource,
+} from "coral-server/models/tenant";
 import { dotize } from "coral-server/utils/dotize";
 
 import {
@@ -201,15 +204,55 @@ export interface CommentLabel {
   createdAt: Date;
 }
 
-/** narraltiv: Mongo filter for the queue label filter; hidden codes do not count as a label. */
-export function labelFilter(label?: string | null, hidden: string[] = []) {
+/** narraltiv: recommendation codes in the label filter. */
+export const REJECT_CODE = "__reject";
+export const RELEASE_CODE = "__release";
+
+/** narraltiv: lanes that recommend rejection, as one $or filter (null if none). */
+function rejectFilter(taxonomy: ModerationLabelSetting[]) {
+  const lanes = taxonomy.filter(
+    (l) => l.enabled && typeof l.rejectFrom === "number"
+  );
+  if (lanes.length === 0) {
+    return null;
+  }
+  return {
+    $or: lanes.map((l) => ({
+      labels: {
+        $elemMatch: {
+          code: l.code,
+          confidence: { $gte: (l.rejectFrom as number) / 100 },
+        },
+      },
+    })),
+  };
+}
+
+/**
+ * narraltiv: Mongo filter for the queue label filter. Disabled codes do not
+ * count as a label; "code:min-max" limits the confidence to min..max percent.
+ */
+export function labelFilter(
+  label?: string | null,
+  taxonomy: ModerationLabelSetting[] = []
+): Record<string, unknown> {
   if (!label) {
     return {};
   }
+  const hidden = taxonomy.filter((l) => !l.enabled).map((l) => l.code);
   if (label === UNLABELED_CODE) {
     return { labels: { $not: { $elemMatch: { code: { $nin: hidden } } } } };
   }
-  // "code:min-max" limits the label's confidence to min..max percent.
+  if (label === REJECT_CODE) {
+    return rejectFilter(taxonomy) ?? { _id: { $exists: false } };
+  }
+  if (label === RELEASE_CODE) {
+    // Labelled (at least a hidden score) but no visible lane label.
+    return {
+      "labels.0": { $exists: true },
+      labels: { $not: { $elemMatch: { code: { $nin: hidden } } } },
+    };
+  }
   const range = /^(.+):(\d{1,3})-(\d{1,3})$/.exec(label);
   if (range) {
     return {
@@ -225,6 +268,15 @@ export function labelFilter(label?: string | null, hidden: string[] = []) {
     };
   }
   return { "labels.code": label };
+}
+
+/** narraltiv: the lane code a label filter selects, for sorting by confidence. */
+export function labelSortCode(label?: string | null) {
+  if (!label || label.startsWith("__")) {
+    return null;
+  }
+  const range = /^(.+):\d{1,3}-\d{1,3}$/.exec(label);
+  return range ? range[1] : label;
 }
 
 /**
@@ -243,24 +295,47 @@ export async function setCommentLabels(
       { tenantID, id: commentID },
       { $pull: { labels: { "source.name": sourceName } } }
     );
+  await mongo
+    .comments()
+    .updateOne(
+      { tenantID, id: commentID },
+      { $push: { labels: { $each: labels } } }
+    );
   return mongo
     .comments()
     .findOneAndUpdate(
       { tenantID, id: commentID },
-      { $push: { labels: { $each: labels } } },
+      [{ $set: { labelConfidence: LABEL_CONFIDENCE } }],
       { returnDocument: "after" }
     );
 }
+
+/** narraltiv: labels -> { code: confidence }, kept on the comment for sorting. */
+export const LABEL_CONFIDENCE = {
+  $arrayToObject: {
+    $map: {
+      input: {
+        $filter: {
+          input: { $ifNull: ["$labels", []] },
+          as: "l",
+          cond: { $ne: [{ $ifNull: ["$$l.confidence", null] }, null] },
+        },
+      },
+      as: "l",
+      in: { k: "$$l.code", v: "$$l.confidence" },
+    },
+  },
+};
 
 /** narraltiv: counts per label code among comments matching a queue filter. */
 export async function countCommentLabels(
   mongo: MongoContext,
   tenantID: string,
   filter: Record<string, unknown>,
-  hidden: string[] = []
+  taxonomy: ModerationLabelSetting[] = []
 ) {
   const match = { tenantID, ...filter };
-  const [grouped, unlabeled] = await Promise.all([
+  const [grouped, unlabeled, reject, release] = await Promise.all([
     mongo
       .comments()
       .aggregate<{ _id: string; count: number }>([
@@ -272,11 +347,19 @@ export async function countCommentLabels(
       .toArray(),
     mongo
       .comments()
-      .countDocuments({ ...match, ...labelFilter(UNLABELED_CODE, hidden) }),
+      .countDocuments({ ...match, ...labelFilter(UNLABELED_CODE, taxonomy) }),
+    mongo
+      .comments()
+      .countDocuments({ ...match, ...labelFilter(REJECT_CODE, taxonomy) }),
+    mongo
+      .comments()
+      .countDocuments({ ...match, ...labelFilter(RELEASE_CODE, taxonomy) }),
   ]);
   return [
     ...grouped.map((g) => ({ code: g._id, count: g.count })),
     { code: UNLABELED_CODE, count: unlabeled },
+    { code: REJECT_CODE, count: reject },
+    { code: RELEASE_CODE, count: release },
   ];
 }
 
@@ -542,7 +625,10 @@ export async function retrieveManyComments(
 export type CommentConnectionInput = OrderedConnectionInput<
   Comment,
   GQLCOMMENT_SORT
->;
+> & {
+  /** narraltiv: lane code whose confidence the CONFIDENCE sorts use. */
+  confidenceCode?: string | null;
+};
 
 function cursorGetterFactory(
   input: Pick<CommentConnectionInput, "orderBy" | "after">
@@ -553,6 +639,8 @@ function cursorGetterFactory(
       return (comment) => comment.createdAt;
     case GQLCOMMENT_SORT.REPLIES_DESC:
     case GQLCOMMENT_SORT.REACTION_DESC:
+    case GQLCOMMENT_SORT.CONFIDENCE_DESC:
+    case GQLCOMMENT_SORT.CONFIDENCE_ASC:
       return (_, index) =>
         (input.after ? (input.after as number) : 0) + index + 1;
   }
@@ -904,6 +992,19 @@ function applyInputToQuery(
         query.after(input.after as number);
       }
       return query;
+    case GQLCOMMENT_SORT.CONFIDENCE_DESC:
+    case GQLCOMMENT_SORT.CONFIDENCE_ASC: {
+      const dir = input.orderBy === GQLCOMMENT_SORT.CONFIDENCE_DESC ? -1 : 1;
+      query.orderBy(
+        input.confidenceCode
+          ? { [`labelConfidence.${input.confidenceCode}`]: dir, createdAt: -1 }
+          : { createdAt: -1 }
+      );
+      if (input.after) {
+        query.after(input.after as number);
+      }
+      return query;
+    }
   }
 }
 

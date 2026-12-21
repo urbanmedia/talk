@@ -764,6 +764,11 @@ type ModerationLabel {
   description: String
   color: String
   enabled: Boolean!
+
+  """
+  rejectFrom is the confidence in percent from which this lane recommends rejection.
+  """
+  rejectFrom: Int
 }
 
 input ModerationLabelInput {
@@ -772,6 +777,7 @@ input ModerationLabelInput {
   description: String
   color: String
   enabled: Boolean!
+  rejectFrom: Int
 }
 
 input CommentLabelInput {
@@ -4910,6 +4916,12 @@ enum COMMENT_SORT {
   CREATED_AT_ASC
   REPLIES_DESC
   REACTION_DESC
+
+  """
+  narraltiv: confidence of the filtered lane label; without a lane filter, newest first.
+  """
+  CONFIDENCE_DESC
+  CONFIDENCE_ASC
 }
 
 enum REPORT_SORT {

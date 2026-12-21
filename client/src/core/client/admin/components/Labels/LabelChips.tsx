@@ -22,17 +22,43 @@ interface Props {
 /** narraltiv: AI labels on a card; a hint for the moderator, not a decision. */
 const LabelChips: FunctionComponent<Props> = ({ labels, taxonomy }) => {
   const [open, setOpen] = useState<string | null>(null);
-  const shown = labels
+  const all = labels
     .map((l) => ({ label: l, def: taxonomy.find((t) => t.code === l.code) }))
-    .filter(({ def }) => !def || def.enabled)
-    .slice(0, 2);
+    .filter(({ def }) => !def || def.enabled);
+  const shown = all.slice(0, 2);
+  const reject = all.some(
+    ({ label, def }) =>
+      typeof def?.rejectFrom === "number" &&
+      label.confidence !== null &&
+      label.confidence * 100 >= def.rejectFrom
+  );
+  const release = labels.length > 0 && all.length === 0;
+  const badge = (reject || release) && (
+    <Localized
+      id={
+        reject
+          ? "narraltiv-recommendations-reject"
+          : "narraltiv-recommendations-release"
+      }
+    >
+      <span
+        className={cn(styles.recommendation, {
+          [styles.recommendationReject]: reject,
+          [styles.recommendationRelease]: !reject,
+        })}
+      >
+        {reject ? "Rejection recommended" : "Approval recommended"}
+      </span>
+    </Localized>
+  );
   if (shown.length === 0) {
-    return null;
+    return badge ? <div className={styles.chips}>{badge}</div> : null;
   }
   const current = shown.find(({ label }) => label.code === open);
   return (
     <div className={styles.chips}>
       <div className={styles.chipRow}>
+        {badge}
         {shown.map(({ label, def }) => (
           <button
             key={label.code}

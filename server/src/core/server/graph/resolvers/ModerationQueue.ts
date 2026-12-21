@@ -4,8 +4,9 @@ import {
   CommentConnectionInput,
   countCommentLabels,
   labelFilter,
+  labelSortCode,
 } from "coral-server/models/comment";
-import { hiddenLabelCodes } from "coral-server/models/tenant";
+import { moderationLabelsOf } from "coral-server/models/tenant";
 import { retrieveCommentConnection } from "coral-server/services/comments";
 
 import {
@@ -38,11 +39,12 @@ export const ModerationQueue: GQLModerationQueueTypeResolver<ModerationQueueInpu
         ...connection,
         filter: {
           ...connection.filter,
-          ...labelFilter(label, hiddenLabelCodes(tenant)),
+          ...labelFilter(label, moderationLabelsOf(tenant)),
         },
         first: defaultTo(first, 10),
         after,
         orderBy: defaultTo(orderBy, GQLCOMMENT_SORT.CREATED_AT_DESC),
+        confidenceCode: labelSortCode(label),
       });
     },
     labelCounts: ({ connection }, args, { mongo, tenant }) =>
@@ -50,6 +52,6 @@ export const ModerationQueue: GQLModerationQueueTypeResolver<ModerationQueueInpu
         mongo,
         tenant.id,
         connection.filter || {},
-        hiddenLabelCodes(tenant)
+        moderationLabelsOf(tenant)
       ),
   };
