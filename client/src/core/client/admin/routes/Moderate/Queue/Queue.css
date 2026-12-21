@@ -104,7 +104,7 @@
 
 @media (max-width: 1099px) {
   .layout {
-    grid-template-columns: auto minmax(0, 1fr) 280px;
+    grid-template-columns: auto minmax(0, 1fr) 260px;
   }
 }
 

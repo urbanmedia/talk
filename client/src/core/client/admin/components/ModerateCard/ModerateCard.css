@@ -223,8 +223,19 @@ $moderateCardLinkTextColor: $colors-teal-700;
   color: var(--mod-ink);
 }
 
+/* Content may shrink and wrap; it must never run under the button column. */
+.stackedCard > :first-child,
+.stackedCard .mainContainer {
+  min-width: 0;
+}
+
 .stackedCard .topBar {
   margin-bottom: var(--spacing-3);
+}
+
+.stackedCard .topBar > :first-child {
+  flex-wrap: wrap;
+  row-gap: var(--spacing-1);
 }
 
 .stackedCard .timestamp,
@@ -361,12 +372,23 @@ $moderateCardLinkTextColor: $colors-teal-700;
   text-align: center;
 }
 
-/* Below 1600 px the key hints drop out so the button column fits. */
+/* Narrower screens drop key hints, then icons, so the button column fits. */
 @media (max-width: 1599px) {
   .root.stackedCard {
     grid-template-columns: minmax(0, 1fr) 136px;
   }
   .decisionButton .hotkey {
+    display: none;
+  }
+}
+
+@media (max-width: 1099px) {
+  .root.stackedCard {
+    grid-template-columns: minmax(0, 1fr) 120px;
+    column-gap: var(--spacing-3);
+    padding: var(--spacing-4);
+  }
+  .decisionButton svg {
     display: none;
   }
 }
