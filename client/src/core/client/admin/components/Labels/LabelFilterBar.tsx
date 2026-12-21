@@ -49,7 +49,8 @@ const LabelFilterBar: FunctionComponent<Props> = ({
   const range = param ? /^(.+):(\d{1,3})-(\d{1,3})$/.exec(param) : null;
   const active = range ? range[1] : param;
   const min = range ? Number(range[2]) : 50;
-  const { window } = useCoralContext();
+  const { window, locales } = useCoralContext();
+  const number = new Intl.NumberFormat(locales);
   const [collapsed, setCollapsed] = useState(() =>
     readCollapsed(window.localStorage)
   );
@@ -110,7 +111,7 @@ const LabelFilterBar: FunctionComponent<Props> = ({
       {dot}
       {!collapsed && <span className={styles.laneName}>{label}</span>}
       {count !== null && count !== undefined && (
-        <span className={styles.laneCount}>{count}</span>
+        <span className={styles.laneCount}>{number.format(count)}</span>
       )}
     </button>
   );
