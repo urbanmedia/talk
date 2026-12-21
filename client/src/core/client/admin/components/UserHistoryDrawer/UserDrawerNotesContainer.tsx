@@ -63,17 +63,20 @@ const UserDrawerNotesContainer: FunctionComponent<Props> = ({
             onSubmit={handleSubmit}
             data-testid="userdrawer-notes-form"
           >
-            <Localized id="moderate-user-drawer-notes-field">
-              <Field id="suspendModal-message" name="body" validate={required}>
-                {({ input }) => (
+            <Field id="suspendModal-message" name="body" validate={required}>
+              {({ input }) => (
+                <Localized
+                  id="moderate-user-drawer-notes-field"
+                  attrs={{ placeholder: true }}
+                >
                   <Textarea
                     placeholder="Leave a note..."
                     {...input}
                     className={styles.textArea}
                   />
-                )}
-              </Field>
-            </Localized>
+                </Localized>
+              )}
+            </Field>
             <Flex justifyContent="flex-end">
               <Localized id="moderate-user-drawer-notes-button">
                 <Button type="submit">Add note</Button>
