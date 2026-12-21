@@ -18,7 +18,11 @@ import { retrieveSharedModerationQueueQueuesCounts } from "coral-server/models/c
 import { hasPublishedStatus } from "coral-server/models/comment/helpers";
 import { Connection, createEmptyConnection } from "coral-server/models/helpers";
 import { Story } from "coral-server/models/story";
-import { hasFeatureFlag, Tenant } from "coral-server/models/tenant";
+import {
+  hasFeatureFlag,
+  hiddenLabelCodes,
+  Tenant,
+} from "coral-server/models/tenant";
 import { User } from "coral-server/models/user";
 import {
   retrieveAllCommentsUserConnection,
@@ -250,7 +254,7 @@ export default (ctx: GraphContext) => ({
         filter: {
           ...queryFilter(query),
           ...tagFilter(tag),
-          ...labelFilter(label),
+          ...labelFilter(label, hiddenLabelCodes(ctx.tenant)),
           ...sectionFilter(ctx.tenant, section),
           // If these properties are not provided or are null, remove them from
           // the filter because they do not exist in a nullable state on the

@@ -28,11 +28,12 @@ const COUNT_FRESHNESS_EXPIRY_SECONDS = Math.floor(ms("24h") / 1000);
 
 const freshenKey = (key: string) => `${key}:fresh`;
 
+// narraltiv: ":v2" drops counts cached before the shadow sync wrote comments directly to Mongo.
 const commentCountsModerationQueueTotalKey = (tenantID: string) =>
-  `${tenantID}:commentCounts:moderationQueue:total`;
+  `${tenantID}:commentCounts:moderationQueue:v2:total`;
 
 const commentCountsModerationQueueQueuesKey = (tenantID: string) =>
-  `${tenantID}:commentCounts:moderationQueue:queues`;
+  `${tenantID}:commentCounts:moderationQueue:v2:queues`;
 
 interface SharedModerationQueueCountsMatch {
   tenantID: string;
