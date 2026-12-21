@@ -21,6 +21,7 @@ import {
 } from "coral-admin/__generated__/RejectedQueueRoutePaginationQuery.graphql";
 
 import LabelFilterBar from "coral-admin/components/Labels/LabelFilterBar";
+import { labelWithShard } from "coral-admin/components/Shard/shard";
 import EmptyMessage from "./EmptyMessage";
 import LoadingQueue from "./LoadingQueue";
 import Queue from "./Queue";
@@ -228,7 +229,7 @@ export const routeConfig = createRouteConfig<Props, RejectedQueueRoute_query>({
     return {
       ...params,
       initialOrderBy,
-      initialLabel: match.location.query.label || null,
+      initialLabel: labelWithShard(match.location.query),
     };
   },
   cacheConfig: { force: true },

@@ -16,6 +16,7 @@ import { ArchiveIcon, SvgIcon } from "coral-ui/components/icons";
 import { SubBar } from "coral-ui/components/v2/SubBar";
 import { CallOut } from "coral-ui/components/v3";
 
+import ShardSelect from "coral-admin/components/Shard/ShardSelect";
 import HotkeysModal from "./HotkeysModal";
 import ModerateNavigationContainer from "./ModerateNavigation";
 import ModerateSearchBarContainer from "./ModerateSearchBar";
@@ -117,6 +118,7 @@ const Moderate: FunctionComponent<Props> = ({
           settings={settings}
         />
         <QueueSort />
+        <ShardSelect />
       </SubBar>
       <div className={styles.background} />
       <MainLayout
