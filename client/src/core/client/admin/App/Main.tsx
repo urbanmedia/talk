@@ -29,7 +29,7 @@ const Main: FunctionComponent<Props> = ({ children, viewer, settings }) => (
     <AppBar gutterBegin gutterEnd>
       <Begin itemGutter="double">
         <div className={styles.logoContainer}>
-          <LogoHorizontal />
+          <LogoHorizontal fill="#FFFFFF" />
         </div>
         <NavigationContainer viewer={viewer} settings={settings} />
       </Begin>

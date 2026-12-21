@@ -30,7 +30,7 @@ $user-drawer-status-label: var(--palette-text-500);
 .username {
   font-family: var(--font-family-secondary);
   font-weight: var(--font-weight-secondary-bold);
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1.2;
 }
 
@@ -43,6 +43,10 @@ $user-drawer-status-label: var(--palette-text-500);
   font-size: var(--font-size-3);
   line-height: 1;
   color: $user-drawer-account-info;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .icon {
@@ -62,7 +66,7 @@ $user-drawer-status-label: var(--palette-text-500);
 .userStatusLabel {
   font-family: var(--font-family-primary);
   font-weight: var(--font-weight-primary-bold);
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.14;
   color: $user-drawer-status-label;
   margin-right: var(--spacing-1);

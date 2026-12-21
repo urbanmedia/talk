@@ -1,5 +1,5 @@
-$navigation-item-selected: $colors-teal-600;
-$navigation-item-default: var(--palette-text-100);
+$navigation-item-selected: var(--sub-bar-ink-active, $colors-teal-600);
+$navigation-item-default: var(--sub-bar-ink, var(--palette-text-100));
 
 .root {
   height: 100%;
@@ -31,7 +31,7 @@ $navigation-item-default: var(--palette-text-100);
 
 .active {
   font-weight: var(--font-weight-primary-bold);
-  border-bottom: 3px solid $navigation-item-selected;
+  border-bottom: 3px solid var(--sub-bar-underline, $navigation-item-selected);
   color: $navigation-item-selected;
 }
 

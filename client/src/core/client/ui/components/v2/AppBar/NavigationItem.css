@@ -1,9 +1,7 @@
-$main-nav-text: var(--palette-text-100);
-$main-nav-background: $colors-pure-white;
-$main-nav-hover-background: $colors-coral-200;
-$main-nav-active-background: $colors-coral-500;
-$main-nav-active-text: $colors-pure-white;
-$main-nav-hover-text: var(--palette-text-500);
+/* narraltiv: light text on the dark header, white underline when active. */
+$main-nav-text: var(--app-bar-ink, var(--palette-text-100));
+$main-nav-hover-background: var(--app-bar-hover, var(--palette-grey-200));
+$main-nav-strong-text: var(--app-bar-ink-strong, var(--palette-text-500));
 
 .root {
 }
@@ -12,34 +10,29 @@ $main-nav-hover-text: var(--palette-text-500);
   font-family: var(--font-family-primary);
   font-weight: var(--font-weight-primary-semi-bold);
   font-size: var(--font-size-3);
-  text-transform: uppercase;
 
   color: $main-nav-text;
   height: 100%;
   display: inline-flex;
   align-items: center;
-  padding: 0 var(--mini-unit);
+  box-sizing: border-box;
+  padding: 3px var(--spacing-3) 0;
+  border-bottom: 3px solid transparent;
   text-decoration: none;
 
   &:hover {
     cursor: pointer;
-    color: $main-nav-hover-text;
+    color: $main-nav-strong-text;
     background-color: $main-nav-hover-background;
   }
 }
 
 .active {
-  font-family: var(--font-family-primary);
   font-weight: var(--font-weight-primary-bold);
-  font-size: var(--font-size-3);
-  text-transform: uppercase;
-
-  background-color: $main-nav-active-background;
-  text-decoration: none;
-  color: $main-nav-active-text;
+  border-bottom-color: $main-nav-strong-text;
+  color: $main-nav-strong-text;
 
   &:hover {
-    color: $main-nav-active-text;
-    background-color: $main-nav-active-background;
+    color: $main-nav-strong-text;
   }
 }

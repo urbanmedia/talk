@@ -6,7 +6,7 @@
 }
 
 .activeTab {
-  border-bottom: 1px solid var(--color-teal-500);
+  border-bottom: 1px solid var(--palette-primary-500);
 }
 
 .tabIcon {

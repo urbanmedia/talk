@@ -1,4 +1,4 @@
-$userMenuButtonColor: var(--palette-text-100);
+$userMenuButtonColor: var(--app-bar-ink, var(--palette-text-100));
 
 .button {
   padding-top: 0;

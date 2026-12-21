@@ -210,7 +210,7 @@ const ConversationModalCommentContainer: FunctionComponent<Props> = ({
             [styles.highlighted]: isHighlighted,
           })}
         >
-          <Flex>
+          <Flex className={cn({ [styles.panelRow]: inPanel })}>
             <Flex className={styles.commentWrapper}>
               <Flex direction="column">
                 <div>
@@ -248,15 +248,13 @@ const ConversationModalCommentContainer: FunctionComponent<Props> = ({
                 </div>
               </Flex>
             </Flex>
-            <Flex direction={inPanel ? "column" : "row"}>
+            <Flex className={cn({ [styles.panelActions]: inPanel })}>
               {inPanel && (
-                <Button
-                  className={styles.approveButton}
-                  color="regular"
-                  variant={
-                    comment.status === "APPROVED" ? "regular" : "outlined"
-                  }
-                  iconLeft
+                <button
+                  type="button"
+                  className={cn(styles.panelButton, styles.panelApprove, {
+                    [styles.panelDecided]: comment.status === "APPROVED",
+                  })}
                   disabled={comment.status === "APPROVED"}
                   onClick={onApproveComment}
                 >
@@ -270,7 +268,7 @@ const ConversationModalCommentContainer: FunctionComponent<Props> = ({
                       <span>Approve</span>
                     </Localized>
                   )}
-                </Button>
+                </button>
               )}
               <Popover
                 id={`reject-reason-${comment.id}`}
@@ -300,23 +298,43 @@ const ConversationModalCommentContainer: FunctionComponent<Props> = ({
                     attrs={{ "aria-label": true }}
                     elems={{ icon: <SvgIcon size="xs" Icon={RemoveIcon} /> }}
                   >
-                    <Button
-                      ref={ref}
-                      className={styles.rejectButton}
-                      color="alert"
-                      variant={rejectButtonOptions.variant}
-                      iconLeft
-                      disabled={rejectButtonOptions.disabled}
-                      onClick={
-                        dsaFeaturesEnabled
-                          ? toggleVisibility
-                          : () => onRejectComment()
-                      }
-                      aria-label={rejectButtonOptions.ariaLabel}
-                    >
-                      <SvgIcon size="xs" Icon={RemoveIcon} />
-                      {rejectButtonOptions.text}
-                    </Button>
+                    {inPanel ? (
+                      <button
+                        ref={ref}
+                        type="button"
+                        className={cn(styles.panelButton, styles.panelReject, {
+                          [styles.panelDecided]: comment.status === "REJECTED",
+                        })}
+                        disabled={rejectButtonOptions.disabled}
+                        onClick={
+                          dsaFeaturesEnabled
+                            ? toggleVisibility
+                            : () => onRejectComment()
+                        }
+                        aria-label={rejectButtonOptions.ariaLabel}
+                      >
+                        <SvgIcon size="xs" Icon={RemoveIcon} />
+                        {rejectButtonOptions.text}
+                      </button>
+                    ) : (
+                      <Button
+                        ref={ref}
+                        className={styles.rejectButton}
+                        color="alert"
+                        variant={rejectButtonOptions.variant}
+                        iconLeft
+                        disabled={rejectButtonOptions.disabled}
+                        onClick={
+                          dsaFeaturesEnabled
+                            ? toggleVisibility
+                            : () => onRejectComment()
+                        }
+                        aria-label={rejectButtonOptions.ariaLabel}
+                      >
+                        <SvgIcon size="xs" Icon={RemoveIcon} />
+                        {rejectButtonOptions.text}
+                      </Button>
+                    )}
                   </Localized>
                 )}
               </Popover>

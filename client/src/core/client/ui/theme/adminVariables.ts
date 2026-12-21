@@ -17,6 +17,19 @@ const adminVariables = {
       900: colors.teal900,
     },
   },
+  /** narraltiv: denser admin type scale; 12 meta, 14 body/UI, 18 names and numbers. */
+  fontSize: {
+    ...sharedVariables.fontSize,
+    1: "0.75rem",
+    2: "0.875rem",
+    3: "0.875rem",
+    4: "1rem",
+    5: "1.125rem",
+    6: "1.125rem",
+    7: "1.5rem",
+    8: "1.75rem",
+    9: "2rem",
+  },
 };
 
 export default adminVariables;
