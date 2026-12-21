@@ -3,8 +3,6 @@
 .root {
   height: calc(6 * var(--mini-unit));
   background-color: $story-search-background;
-  /* narraltiv: one dark block; a faint line instead of a second shade. */
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
   margin-top: -1px;
   border-bottom: 0;
 }
