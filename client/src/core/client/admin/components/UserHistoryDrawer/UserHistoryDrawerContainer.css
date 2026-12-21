@@ -72,3 +72,9 @@ $user-drawer-status-label: var(--palette-text-500);
 .notAvailable {
   color: var(--palette-text-100);
 }
+
+/* narraltiv: moderator notes right under name and e-mail. */
+.notes {
+  max-height: 40vh;
+  overflow-y: auto;
+}

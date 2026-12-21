@@ -11,7 +11,6 @@ import {
   ButtonSvgIcon,
   CalendarIcon,
   EmailActionUnreadIcon,
-  MultipleNeutralIcon,
   PlantIcon,
   RemoveIcon,
   SingleNeutralProfilePictureIcon,
@@ -35,6 +34,7 @@ import MemberBioContainer from "./MemberBioContainer";
 import RecentHistoryContainer from "./RecentHistoryContainer";
 import Tabs from "./Tabs";
 import UserBadgesContainer from "./UserBadgesContainer";
+import UserDrawerNotesQuery from "./UserDrawerNotesQuery";
 import UserStatusDetailsContainer from "./UserStatusDetailsContainer";
 
 import styles from "./UserHistoryDrawerContainer.css";
@@ -196,16 +196,6 @@ const UserHistoryDrawerContainer: FunctionComponent<Props> = ({
                 {formatter(user.createdAt)}
               </span>
             </Flex>
-            <Flex alignItems="center" spacing={2}>
-              <Localized
-                id="moderate-user-drawer-member-id"
-                attrs={{ title: true }}
-              >
-                <SvgIcon className={styles.icon} Icon={MultipleNeutralIcon} />
-              </Localized>
-              <span className={styles.userDetailValue}>{user.id}</span>
-              <CopyButton text={user.id} />
-            </Flex>
             {settings.featureFlags.includes(
               GQLFEATURE_FLAG.CONFIGURE_PUBLIC_PROFILE_URL
             ) &&
@@ -234,6 +224,9 @@ const UserHistoryDrawerContainer: FunctionComponent<Props> = ({
               )}
           </HorizontalGutter>
         </HorizontalGutter>
+        <div className={styles.notes}>
+          <UserDrawerNotesQuery userID={user.id} />
+        </div>
         <MemberBioContainer user={user} />
         <RecentHistoryContainer user={user} settings={settings} />
       </HorizontalGutter>
