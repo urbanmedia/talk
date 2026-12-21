@@ -491,9 +491,16 @@ export default (ctx: GraphContext) => ({
       throw new StoryNotFoundError(comment.storyID);
     }
 
-    // narraltiv: moderators need every status; the cache holds published only.
+    // narraltiv: moderators see the whole thread in every status (held parents included).
+    if (ctx.user && hasModeratorRole(ctx.user)) {
+      return retrieveCommentConnection(ctx.mongo, ctx.tenant.id, {
+        first: 9999,
+        orderBy: defaultTo(orderBy, GQLCOMMENT_SORT.CREATED_AT_ASC),
+        filter: { ancestorIDs: comment.id, storyID: comment.storyID },
+      }).then(primeCommentsFromConnection(ctx));
+    }
     const cacheAvailable = await ctx.cache.available(ctx.tenant.id);
-    if (!cacheAvailable || (ctx.user && hasModeratorRole(ctx.user))) {
+    if (!cacheAvailable) {
       return retrieveChildrenForParentConnection(
         ctx.mongo,
         ctx.tenant.id,
