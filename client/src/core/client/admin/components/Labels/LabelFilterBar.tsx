@@ -42,7 +42,11 @@ const LabelFilterBar: FunctionComponent<Props> = ({
   total,
 }) => {
   const { match, router } = useRouter();
-  const active: string | undefined = match.location.query.label;
+  const param: string | undefined = match.location.query.label;
+  const range = param ? /^(.+):(\d{1,3})-(\d{1,3})$/.exec(param) : null;
+  const active = range ? range[1] : param;
+  const min = range ? Number(range[2]) : 50;
+  const max = range ? Number(range[3]) : 100;
   const { window } = useCoralContext();
   const [collapsed, setCollapsed] = useState(() =>
     readCollapsed(window.localStorage)
@@ -69,6 +73,19 @@ const LabelFilterBar: FunctionComponent<Props> = ({
     },
     [match.location, router]
   );
+  const setRange = useCallback(
+    (lo: number, hi: number) => {
+      if (!active) {
+        return;
+      }
+      const query = { ...match.location.query };
+      query.label =
+        lo <= 50 && hi >= 100 ? active : `${active}:${lo}-${Math.max(lo, hi)}`;
+      router.replace({ ...match.location, query });
+    },
+    [active, match.location, router]
+  );
+  const steps = [50, 60, 70, 80, 90, 100];
   const countOf = (code: string) =>
     counts ? counts.find((c) => c.code === code)?.count ?? 0 : null;
 
@@ -136,19 +153,49 @@ const LabelFilterBar: FunctionComponent<Props> = ({
       )}
       {labels
         .filter((l) => l.enabled)
-        .map((l) =>
-          lane(
-            l.code,
-            l.name,
-            l.name,
-            countOf(l.code),
-            l.code,
-            <i
-              className={styles.dot}
-              style={{ background: l.color || undefined }}
-            />
-          )
-        )}
+        .map((l) => (
+          <React.Fragment key={l.code}>
+            {lane(
+              l.code,
+              l.name,
+              l.name,
+              countOf(l.code),
+              l.code,
+              <i
+                className={styles.dot}
+                style={{ background: l.color || undefined }}
+              />
+            )}
+            {!collapsed && active === l.code && (
+              <div className={styles.range}>
+                <select
+                  aria-label="von %"
+                  value={min}
+                  onChange={(e) => setRange(Number(e.target.value), max)}
+                >
+                  {steps.slice(0, -1).map((v) => (
+                    <option key={v} value={v}>
+                      {v}
+                    </option>
+                  ))}
+                </select>
+                <span>–</span>
+                <select
+                  aria-label="bis %"
+                  value={max}
+                  onChange={(e) => setRange(min, Number(e.target.value))}
+                >
+                  {steps.slice(1).map((v) => (
+                    <option key={v} value={v} disabled={v <= min}>
+                      {v}
+                    </option>
+                  ))}
+                </select>
+                <span>%</span>
+              </div>
+            )}
+          </React.Fragment>
+        ))}
       {lane(
         UNLABELED_CODE,
         "Ohne Label",
