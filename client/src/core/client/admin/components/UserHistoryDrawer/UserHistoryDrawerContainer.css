@@ -6,6 +6,8 @@ $user-drawer-status-label: var(--palette-text-500);
 .comments {
   flex: auto;
   overflow: auto;
+  /* narraltiv: keep the history usable when the column is short. */
+  min-height: 240px;
 }
 
 .close {
@@ -28,8 +30,8 @@ $user-drawer-status-label: var(--palette-text-500);
 .username {
   font-family: var(--font-family-secondary);
   font-weight: var(--font-weight-secondary-bold);
-  font-size: var(--font-size-6);
-  line-height: 0.67;
+  font-size: 20px;
+  line-height: 1.2;
 }
 
 .userDetail {
@@ -60,7 +62,7 @@ $user-drawer-status-label: var(--palette-text-500);
 .userStatusLabel {
   font-family: var(--font-family-primary);
   font-weight: var(--font-weight-primary-bold);
-  font-size: var(--font-size-2);
+  font-size: 13px;
   line-height: 1.14;
   color: $user-drawer-status-label;
   margin-right: var(--spacing-1);

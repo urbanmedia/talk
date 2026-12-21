@@ -162,7 +162,7 @@ const Queue: FunctionComponent<Props> = ({
   return (
     <div className={styles.layout}>
       <aside className={styles.laneColumn}>{lanes}</aside>
-      <HorizontalGutter className={styles.root} size="double">
+      <HorizontalGutter className={styles.root} size="triple">
         {Boolean(viewNewCount && viewNewCount > 0) && (
           <Flex
             justifyContent="center"
@@ -203,9 +203,7 @@ const Queue: FunctionComponent<Props> = ({
                 selectPrev={selectPrev}
                 selectNext={selectNext}
                 onModerated={() => setHasModerated(true)}
-                decisionPlacement={
-                  comment.id === activeCommentID ? "bottom" : "hidden"
-                }
+                decisionPlacement="stacked"
               />
             </div>
           )}
@@ -221,40 +219,42 @@ const Queue: FunctionComponent<Props> = ({
         )}
         {comments.length === 0 && emptyElement}
       </HorizontalGutter>
-      <aside className={styles.contextColumn}>
-        {conversationCommentID && (
-          <ContextPanel
-            key={conversationCommentID}
-            commentID={conversationCommentID}
-            onUsernameClicked={onSetUserDrawerUserID}
-          />
-        )}
-      </aside>
-      <aside className={styles.userColumn}>
-        {userDrawerId && userDrawerId !== activeAuthorID && (
-          <div className={styles.otherUser}>
-            <Localized id="narraltiv-queue-otherUser">
-              <span>Another user is open</span>
-            </Localized>
-            <button
-              type="button"
-              className={styles.backButton}
-              onClick={onCloseUser}
-            >
-              <Localized id="narraltiv-queue-backToAuthor">
-                <span>Back to author</span>
+      <div className={styles.sideColumn}>
+        <aside className={styles.contextColumn}>
+          {conversationCommentID && (
+            <ContextPanel
+              key={conversationCommentID}
+              commentID={conversationCommentID}
+              onUsernameClicked={onSetUserDrawerUserID}
+            />
+          )}
+        </aside>
+        <aside className={styles.userColumn}>
+          {userDrawerId && userDrawerId !== activeAuthorID && (
+            <div className={styles.otherUser}>
+              <Localized id="narraltiv-queue-otherUser">
+                <span>Another user is open</span>
               </Localized>
-            </button>
-          </div>
-        )}
-        <UserHistoryDrawer
-          inline
-          open
-          onClose={onCloseUser}
-          userID={userDrawerId}
-          setUserID={onSetUserDrawerUserID}
-        />
-      </aside>
+              <button
+                type="button"
+                className={styles.backButton}
+                onClick={onCloseUser}
+              >
+                <Localized id="narraltiv-queue-backToAuthor">
+                  <span>Back to author</span>
+                </Localized>
+              </button>
+            </div>
+          )}
+          <UserHistoryDrawer
+            inline
+            open
+            onClose={onCloseUser}
+            userID={userDrawerId}
+            setUserID={onSetUserDrawerUserID}
+          />
+        </aside>
+      </div>
     </div>
   );
 };

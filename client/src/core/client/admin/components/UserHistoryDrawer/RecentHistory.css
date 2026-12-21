@@ -7,7 +7,8 @@ $recent-history-triggered: var(--palette-error-500);
   text-transform: uppercase;
   font-family: var(--font-family-primary);
   font-weight: var(--font-weight-primary-bold);
-  font-size: var(--font-size-3);
+  font-size: 13px;
+  letter-spacing: 0.06em;
   margin: 0;
   line-height: 1.3;
   color: $recent-history-title;
@@ -17,7 +18,7 @@ $recent-history-triggered: var(--palette-error-500);
   color: $recent-history-subtitle;
   font-family: var(--font-family-primary);
   font-weight: var(--font-weight-primary-regular);
-  font-size: var(--font-size-2);
+  font-size: 13px;
   margin: 0;
   line-height: 1.285;
 }
@@ -28,7 +29,7 @@ $recent-history-triggered: var(--palette-error-500);
 .amount {
   font-family: var(--font-family-primary);
   font-weight: var(--font-weight-primary-semi-bold);
-  font-size: var(--font-size-6);
+  font-size: 20px;
   line-height: 1;
   color: $recent-history-info;
   margin: 0;
@@ -37,7 +38,7 @@ $recent-history-triggered: var(--palette-error-500);
 .amountLabel {
   font-family: var(--font-family-primary);
   font-weight: var(--font-weight-primary-semi-bold);
-  font-size: var(--font-size-2);
+  font-size: 13px;
   color: $recent-history-info;
   margin: 0;
 }
