@@ -11,10 +11,10 @@ import {
   CheckDoubleIcon,
   CheckIcon,
   FlagPlainIcon,
+  ListBulletsIcon,
   MessagesBubbleSquareIcon,
   RemoveIcon,
   SvgIcon,
-  TimeClockCircleIcon,
 } from "coral-ui/components/icons";
 import { Counter, SubBarNavigation } from "coral-ui/components/v2";
 
@@ -37,7 +37,6 @@ interface Props {
 const Navigation: FunctionComponent<Props> = ({
   unmoderatedCount,
   reportedCount,
-  pendingCount,
   storyID,
   siteID,
   section,
@@ -49,10 +48,10 @@ const Navigation: FunctionComponent<Props> = ({
   const moderationLinks = useMemo(() => {
     return [
       getModerationLink({ queue: "reported", storyID, siteID, section }),
-      getModerationLink({ queue: "pending", storyID, siteID, section }),
       getModerationLink({ queue: "unmoderated", storyID, siteID, section }),
       getModerationLink({ queue: "approved", storyID, siteID, section }),
       getModerationLink({ queue: "rejected", storyID, siteID, section }),
+      getModerationLink({ queue: "all", storyID, siteID, section }),
       getModerationLink({ queue: "review", storyID, siteID, section }),
     ];
   }, [storyID, siteID, section]);
@@ -103,22 +102,6 @@ const Navigation: FunctionComponent<Props> = ({
         </NavigationLink>
       )}
       <NavigationLink to={moderationLinks[1]}>
-        <SvgIcon className={styles.icon} Icon={TimeClockCircleIcon} />
-        <Localized id="moderate-navigation-pending">
-          <span>Pending</span>
-        </Localized>
-        {isNumber(pendingCount) && (
-          <Counter data-testid="moderate-navigation-pending-count">
-            <Localized
-              id="moderate-navigation-comment-count"
-              vars={{ count: pendingCount }}
-            >
-              {pendingCount}
-            </Localized>
-          </Counter>
-        )}
-      </NavigationLink>
-      <NavigationLink to={moderationLinks[2]}>
         <SvgIcon Icon={MessagesBubbleSquareIcon} className={styles.icon} />
         <Localized id="moderate-navigation-unmoderated">
           <span>Unmoderated</span>
@@ -134,16 +117,22 @@ const Navigation: FunctionComponent<Props> = ({
           </Counter>
         )}
       </NavigationLink>
-      <NavigationLink to={moderationLinks[3]}>
+      <NavigationLink to={moderationLinks[2]}>
         <SvgIcon Icon={CheckIcon} size="xs" className={styles.icon} />
         <Localized id="moderate-navigation-approved">
           <span>Approved</span>
         </Localized>
       </NavigationLink>
-      <NavigationLink to={moderationLinks[4]}>
+      <NavigationLink to={moderationLinks[3]}>
         <SvgIcon Icon={RemoveIcon} className={styles.icon} />
         <Localized id="moderate-navigation-rejected">
           <span>Rejected</span>
+        </Localized>
+      </NavigationLink>
+      <NavigationLink to={moderationLinks[4]}>
+        <SvgIcon Icon={ListBulletsIcon} className={styles.icon} />
+        <Localized id="moderate-navigation-all">
+          <span>All</span>
         </Localized>
       </NavigationLink>
       {enableForReview && (

@@ -38,6 +38,7 @@ import InviteRoute from "./routes/Invite";
 import LoginRoute from "./routes/Login";
 import ModerateRoute from "./routes/Moderate";
 import {
+  AllQueueRouteConfig,
   ApprovedQueueRouteConfig,
   ForReviewQueueRouteConfig,
   ModerationQueue,
@@ -82,7 +83,7 @@ export default makeRouteConfig(
             path="reported/sites/:siteID"
             {...ReportedQueueRoute.routeConfig}
           />
-          <Route path="pending" {...PendingQueueRoute.routeConfig} />
+          <Redirect from="pending" to="/admin/moderate/unmoderated" />
           <Route
             path="pending/stories/:storyID"
             {...PendingQueueRoute.routeConfig}
@@ -101,6 +102,9 @@ export default makeRouteConfig(
             {...UnmoderatedQueueRoute.routeConfig}
           />
           <Route path="approved" {...ApprovedQueueRouteConfig} />
+          <Route path="all" {...AllQueueRouteConfig} />
+          <Route path="all/stories/:storyID" {...AllQueueRouteConfig} />
+          <Route path="all/sites/:siteID" {...AllQueueRouteConfig} />
           <Route path="rejected" {...RejectedQueueRouteConfig} />
           <Route
             path="rejected/stories/:storyID"
