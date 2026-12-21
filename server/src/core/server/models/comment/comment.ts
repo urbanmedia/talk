@@ -239,6 +239,16 @@ export function labelFilter(
   if (!label) {
     return {};
   }
+  // "label~2a": shift split, comments alternate by the minute they were written.
+  const split = /^(.*)~([23])([abc])$/.exec(label);
+  if (split) {
+    const n = Number(split[2]);
+    const k = split[3].charCodeAt(0) - 97;
+    return {
+      ...labelFilter(split[1], taxonomy),
+      $expr: { $eq: [{ $mod: [{ $minute: "$createdAt" }, n] }, k] },
+    };
+  }
   const hidden = taxonomy.filter((l) => !l.enabled).map((l) => l.code);
   if (label === UNLABELED_CODE) {
     return { labels: { $not: { $elemMatch: { code: { $nin: hidden } } } } };
@@ -272,6 +282,7 @@ export function labelFilter(
 
 /** narraltiv: the lane code a label filter selects, for sorting by confidence. */
 export function labelSortCode(label?: string | null) {
+  label = label?.replace(/~[23][abc]$/, "");
   if (!label || label.startsWith("__")) {
     return null;
   }
