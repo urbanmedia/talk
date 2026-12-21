@@ -108,8 +108,8 @@ interface Props {
   isArchiving?: boolean;
   dsaFeaturesEnabled: boolean;
   onReason: (reason: RejectCommentReasonInput) => void;
-  /** narraltiv: "bottom" for the active card, "hidden" for the others. */
-  decisionPlacement?: "aside" | "bottom" | "hidden";
+  /** narraltiv: "stacked" puts labelled decision buttons in a column on the right. */
+  decisionPlacement?: "aside" | "stacked" | "hidden";
   /** narraltiv: per-decision AI training exception, shown with the decision. */
   trainingToggle?: React.ReactNode;
 }
@@ -236,8 +236,7 @@ const ModerateCard: FunctionComponent<Props> = ({
     isArchived ||
     isArchiving;
 
-  // narraltiv: labelled buttons for the bar below the active card;
-  // reject left and approve right, like their keys D and F.
+  // narraltiv: labelled buttons for the stacked decision column.
   const rejectBarButton = (
     <Popover
       id={`reject-reason-bar-${id}`}
@@ -259,11 +258,12 @@ const ModerateCard: FunctionComponent<Props> = ({
       placement="bottom-end"
     >
       {({ toggleVisibility, ref }) => (
-        <Button
+        <button
           ref={ref}
-          color="alert"
-          variant={status === "rejected" ? "regular" : "outlined"}
-          iconLeft
+          type="button"
+          className={cn(styles.decisionButton, styles.rejectButton, {
+            [styles.decided]: status === "rejected",
+          })}
           disabled={rejectDisabled}
           onClick={dsaFeaturesEnabled ? toggleVisibility : onReject}
         >
@@ -278,15 +278,16 @@ const ModerateCard: FunctionComponent<Props> = ({
             </Localized>
           )}
           <kbd className={styles.hotkey}>{HOTKEYS.REJECT}</kbd>
-        </Button>
+        </button>
       )}
     </Popover>
   );
   const approveBarButton = (
-    <Button
-      color="regular"
-      variant={status === "approved" ? "regular" : "outlined"}
-      iconLeft
+    <button
+      type="button"
+      className={cn(styles.decisionButton, styles.approveButton, {
+        [styles.decided]: status === "approved",
+      })}
       disabled={approveDisabled}
       onClick={onApprove}
     >
@@ -301,7 +302,7 @@ const ModerateCard: FunctionComponent<Props> = ({
         </Localized>
       )}
       <kbd className={styles.hotkey}>{HOTKEYS.APPROVE}</kbd>
-    </Button>
+    </button>
   );
 
   const decisionButtons = (
@@ -380,7 +381,8 @@ const ModerateCard: FunctionComponent<Props> = ({
         { [styles.borderless]: mini },
         { [styles.dangling]: dangling },
         { [styles.deleted]: deleted },
-        { [styles.selected]: selected }
+        { [styles.selected]: selected },
+        { [styles.stackedCard]: decisionPlacement === "stacked" }
       )}
       ref={div}
       tabIndex={0}
@@ -443,6 +445,7 @@ const ModerateCard: FunctionComponent<Props> = ({
             )}
             <div className={styles.content}>
               <CommentContent
+                className={styles.commentBody}
                 highlight={highlight}
                 bannedWords={bannedWords}
                 suspectWords={suspectWords}
@@ -536,14 +539,14 @@ const ModerateCard: FunctionComponent<Props> = ({
           </Flex>
         )}
       </Flex>
-      {decisionPlacement === "bottom" && (
-        <div className={styles.decisionBar}>
+      {decisionPlacement === "stacked" && (
+        <div className={styles.decisionColumn}>
+          {approveBarButton}
           {rejectBarButton}
           <div className={styles.decisionMeta}>
             <span className={styles.trainingSlot}>{trainingToggle}</span>
             {moderatedBy}
           </div>
-          {approveBarButton}
         </div>
       )}
       {decisionPlacement === "hidden" && (

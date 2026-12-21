@@ -60,7 +60,7 @@ interface Props {
   loadNext?: (() => void) | null;
   onModerated?: () => void;
   /** narraltiv: where the decision buttons go; default is Coral's aside. */
-  decisionPlacement?: "aside" | "bottom" | "hidden";
+  decisionPlacement?: "aside" | "stacked" | "hidden";
 }
 
 function getStatus(comment: ModerateCardContainer_comment) {

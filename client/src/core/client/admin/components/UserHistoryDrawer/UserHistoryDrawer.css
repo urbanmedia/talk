@@ -26,3 +26,11 @@ $user-drawer-background: $colors-pure-white;
 
   background-color: $user-drawer-background;
 }
+
+/* narraltiv: the queue column draws the card; scroll as a whole when short. */
+.inline.inline {
+  border: 0;
+  box-shadow: none;
+  border-radius: 12px;
+  overflow-y: auto;
+}

@@ -1,8 +1,25 @@
-/* narraltiv: lanes | queue | context | user, full width */
+/* narraltiv: lanes | queue | context | user; design tokens for the moderation view. */
 .layout {
+  --mod-ink: #1a2130;
+  --mod-ink2: #465066;
+  --mod-line: #dce0e7;
+  --mod-tint: #f5f7fa;
+  --mod-accent: #2457a6;
+  --mod-accent-bg: #eaf0fa;
+  --mod-ok: #2c7a4b;
+  --mod-ok-hover: #226a3f;
+  --mod-ok-bg: #e7f3ec;
+  --mod-bad: #b3261e;
+  --mod-bad-bg: #fbeae8;
+  --mod-fs-s: 13px;
+  --mod-fs-m: 16px;
+  --mod-fs-l: 20px;
+  --mod-shadow: 0 1px 2px rgba(20, 30, 50, 0.06),
+    0 4px 14px rgba(20, 30, 50, 0.07);
+
   width: 100%;
   box-sizing: border-box;
-  padding-left: var(--spacing-4);
+  padding: 0 var(--spacing-5);
 
   display: grid;
   grid-template-columns:
@@ -12,11 +29,17 @@
     minmax(280px, 1fr);
   gap: var(--spacing-5);
   align-items: start;
+  color: var(--mod-ink);
 }
 
 .laneColumn {
   position: sticky;
   top: var(--spacing-4);
+}
+
+/* Wide: context and user are separate grid columns. */
+.sideColumn {
+  display: contents;
 }
 
 .userColumn,
@@ -28,54 +51,20 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-}
-
-.userColumn,
-.contextColumn {
-  border-top: 3px solid var(--palette-primary-500);
-}
-
-.contextColumn {
+  box-sizing: border-box;
   background-color: var(--palette-background-body);
-  border: 1px solid var(--palette-grey-300);
-  border-radius: var(--round-corners);
+  border-radius: 12px;
+  box-shadow: var(--mod-shadow);
 }
 
-/* Active card drives both side columns; the rest steps back. */
+/* The active card drives both side columns. */
 .slot {
   position: relative;
-  border-radius: var(--round-corners);
-  transition: opacity 150ms, box-shadow 150ms, filter 150ms;
-}
-
-.slot:not(.activeSlot) {
-  opacity: 0.45;
-  filter: grayscale(0.6);
-}
-
-.slot:not(.activeSlot):hover {
-  opacity: 0.85;
-  filter: none;
+  border-radius: 12px;
 }
 
 .activeSlot {
-  box-shadow: 0 0 0 3px var(--palette-primary-500),
-    0 8px 24px rgba(0, 0, 0, 0.18);
-}
-
-.activeSlot [data-testid^="moderate-comment-card"] {
-  background-color: var(--palette-primary-100);
-}
-
-.activeSlot::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: calc(-1 * var(--spacing-3));
-  width: 6px;
-  border-radius: 3px;
-  background-color: var(--palette-primary-500);
+  box-shadow: 0 0 0 2px var(--mod-accent);
 }
 
 .root {
@@ -83,19 +72,39 @@
   position: relative;
 }
 
-/* Breakpoints keep the column minimums inside the viewport. */
+/* Narrow: context above user in one column, so three columns fit 1180 px. */
 @media (max-width: 1599px) {
   .layout {
-    grid-template-columns: auto minmax(440px, 1fr) minmax(340px, 1.2fr);
+    grid-template-columns: auto minmax(0, 2fr) minmax(312px, 1fr);
+    padding: 0 var(--spacing-4);
+    gap: var(--spacing-4);
+  }
+  .sideColumn {
+    position: sticky;
+    top: var(--spacing-4);
+    height: calc(100vh - 2 * var(--spacing-4));
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+  }
+  .userColumn,
+  .contextColumn {
+    position: static;
+    height: auto;
+    min-height: 0;
+  }
+  .contextColumn {
+    flex: 1 1 45%;
   }
   .userColumn {
-    display: none;
+    flex: 1 1 55%;
   }
 }
 
 @media (max-width: 1099px) {
   .layout {
-    grid-template-columns: auto minmax(0, 1fr) minmax(300px, 1fr);
+    grid-template-columns: auto minmax(0, 1fr) 280px;
   }
 }
 
@@ -119,16 +128,16 @@
   margin-bottom: var(--spacing-2);
   padding: var(--spacing-1) var(--spacing-2);
   border-radius: var(--round-corners);
-  background-color: var(--palette-grey-200);
+  background-color: var(--mod-tint);
   font-family: var(--font-family-primary);
-  font-size: var(--font-size-2);
+  font-size: var(--mod-fs-s);
 }
 
 .backButton {
   border: none;
   background: none;
   padding: 0;
-  color: var(--palette-primary-500);
+  color: var(--mod-accent);
   font: inherit;
   font-weight: var(--font-weight-primary-semi-bold);
   cursor: pointer;
