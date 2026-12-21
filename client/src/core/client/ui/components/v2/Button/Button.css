@@ -176,8 +176,8 @@ $button-text-stream-foreground-active: var(--palette-primary-700);
 }
 
 .uppercase {
-  text-transform: uppercase;
-  letter-spacing: 0.042em;
+  text-transform: var(--button-text-transform, uppercase);
+  letter-spacing: var(--button-letter-spacing, 0.042em);
 }
 
 .root.disabled {
