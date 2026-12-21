@@ -355,19 +355,24 @@ $moderateCardLinkTextColor: $colors-teal-700;
   opacity: 0.45;
 }
 
+.approveButton,
+.rejectButton {
+  background-color: var(--palette-background-body);
+}
+
+/* narraltiv: outline until decided; the decided button is filled. */
 .approveButton {
-  background-color: var(--mod-ok);
   border-color: var(--mod-ok);
+  color: var(--mod-ok);
+}
+
+.approveButton:hover:not(:disabled),
+.approveButton.decided {
+  background-color: var(--mod-ok);
   color: #fff;
 }
 
-.approveButton:hover:not(:disabled) {
-  background-color: var(--mod-ok-hover);
-  border-color: var(--mod-ok-hover);
-}
-
 .rejectButton {
-  background-color: var(--palette-background-body);
   border-color: var(--mod-bad);
   color: var(--mod-bad);
 }

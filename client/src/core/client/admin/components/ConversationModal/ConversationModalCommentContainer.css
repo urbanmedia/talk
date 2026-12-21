@@ -123,14 +123,15 @@ $conversationModalCommentText: var(--palette-text-500);
 }
 
 .panelApprove {
-  background-color: #2c7a4b;
+  background-color: var(--palette-background-body);
   border-color: #2c7a4b;
-  color: #fff;
+  color: #2c7a4b;
 }
 
-.panelApprove:hover:not(:disabled) {
-  background-color: #226a3f;
-  border-color: #226a3f;
+.panelApprove:hover:not(:disabled),
+.panelApprove.panelDecided {
+  background-color: #2c7a4b;
+  color: #fff;
 }
 
 .panelReject {
