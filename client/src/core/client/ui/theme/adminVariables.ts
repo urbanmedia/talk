@@ -3,6 +3,11 @@ import sharedVariables from "./sharedVariables";
 
 const adminVariables = {
   ...sharedVariables,
+  /** narraltiv: same corners as the moderation cards and decision buttons. */
+  roundCorners: "8px",
+  /** narraltiv: buttons in sentence case, like the decision buttons. */
+  buttonTextTransform: "none",
+  buttonLetterSpacing: "0",
   palette: {
     ...sharedVariables.palette,
     primary: {
