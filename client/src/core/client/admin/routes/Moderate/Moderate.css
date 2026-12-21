@@ -24,14 +24,14 @@ $moderate-background: #f2f4f7;
 
 /* narraltiv: dark queue tab bar with light text, as in mockup A. */
 .subBar.subBar {
-  --sub-bar-ink: #c3cbda;
+  --sub-bar-ink: #cfcfcf;
   --sub-bar-ink-active: #ffffff;
-  --sub-bar-underline: #7fa6e6;
+  --sub-bar-underline: #ffffff;
   --counter-background: rgba(255, 255, 255, 0.14);
   --counter-ink: #ffffff;
 
-  background-color: #232d40;
-  border-bottom-color: #232d40;
+  background-color: #2a2a2a;
+  border-bottom-color: #2a2a2a;
   color: var(--sub-bar-ink);
 }
 

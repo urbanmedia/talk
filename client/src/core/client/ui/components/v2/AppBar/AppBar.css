@@ -1,8 +1,8 @@
 /* narraltiv: dark header; header widgets read --app-bar-ink. */
-$mainNavBackgroundDefaultColor: #18202e;
+$mainNavBackgroundDefaultColor: #1c1c1c;
 
 .root {
-  --app-bar-ink: #c3cbda;
+  --app-bar-ink: #cfcfcf;
   --app-bar-ink-strong: #ffffff;
   --app-bar-hover: rgba(255, 255, 255, 0.08);
   --app-bar-background: $mainNavBackgroundDefaultColor;

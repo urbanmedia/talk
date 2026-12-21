@@ -182,7 +182,9 @@ const UserHistoryDrawerContainer: FunctionComponent<Props> = ({
               >
                 <SvgIcon className={styles.icon} Icon={EmailActionUnreadIcon} />
               </Localized>
-              <span className={styles.userDetailValue}>{user.email}</span>
+              <span className={styles.userDetailValue} title={user.email || ""}>
+                {user.email}
+              </span>
               <CopyButton text={user.email!} />
             </Flex>
             <Flex alignItems="center" spacing={2}>

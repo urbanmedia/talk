@@ -43,6 +43,10 @@ $user-drawer-status-label: var(--palette-text-500);
   font-size: var(--font-size-3);
   line-height: 1;
   color: $user-drawer-account-info;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .icon {
