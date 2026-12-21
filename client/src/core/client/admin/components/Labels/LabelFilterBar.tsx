@@ -4,6 +4,7 @@ import { useRouter } from "found";
 import React, { FunctionComponent, useCallback, useState } from "react";
 
 import { useCoralContext } from "coral-framework/lib/bootstrap";
+import { Tooltip, TooltipButton } from "coral-ui/components/v2";
 
 import styles from "./Labels.css";
 
@@ -224,16 +225,46 @@ const LabelFilterBar: FunctionComponent<Props> = ({
           REJECT_CODE,
           <i className={cn(styles.dot, styles.dotReject)} />
         )}
-        {lane(
-          RELEASE_CODE,
-          "Freigeben",
-          <Localized id="narraltiv-recommendations-releaseShort">
-            <span>Approve</span>
-          </Localized>,
-          countOf(RELEASE_CODE),
-          RELEASE_CODE,
-          <i className={cn(styles.dot, styles.dotRelease)} />
-        )}
+        <div className={styles.laneRow}>
+          {lane(
+            RELEASE_CODE,
+            "Freigeben",
+            <Localized id="narraltiv-recommendations-releaseShort">
+              <span>Approve</span>
+            </Localized>,
+            countOf(RELEASE_CODE),
+            RELEASE_CODE,
+            <i className={cn(styles.dot, styles.dotRelease)} />
+          )}
+          {!collapsed && (
+            <Tooltip
+              id="narraltiv-releaseInfo"
+              title={
+                <Localized id="narraltiv-recommendations-releaseInfo-title">
+                  <span>Why 0?</span>
+                </Localized>
+              }
+              body={
+                <Localized id="narraltiv-recommendations-releaseInfo-body">
+                  <span>Approval recommendations are off for now.</span>
+                </Localized>
+              }
+              button={({ toggleVisibility, ref }) => (
+                <Localized
+                  id="narraltiv-recommendations-releaseInfo-button"
+                  attrs={{ "aria-label": true }}
+                >
+                  <TooltipButton
+                    className={styles.laneInfo}
+                    aria-label="About approval recommendations"
+                    toggleVisibility={toggleVisibility}
+                    ref={ref}
+                  />
+                </Localized>
+              )}
+            />
+          )}
+        </div>
       </nav>
     </div>
   );

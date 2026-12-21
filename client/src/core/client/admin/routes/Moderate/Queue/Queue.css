@@ -35,6 +35,8 @@
 .laneColumn {
   position: sticky;
   top: var(--spacing-4);
+  /* Keeps lane tooltips above the queue cards. */
+  z-index: 2;
 }
 
 /* Wide: context and user are separate grid columns. */

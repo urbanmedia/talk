@@ -285,3 +285,19 @@
   background: #e7f3ec;
   color: #2c7a4b;
 }
+
+.laneRow {
+  display: flex;
+  align-items: center;
+}
+
+.laneRow > .lane {
+  flex: 1;
+  min-width: 0;
+}
+
+.laneInfo {
+  flex: none;
+  color: var(--mod-ink2);
+  padding: 3px;
+}

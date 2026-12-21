@@ -257,11 +257,8 @@ export function labelFilter(
     return rejectFilter(taxonomy) ?? { _id: { $exists: false } };
   }
   if (label === RELEASE_CODE) {
-    // Labelled (at least a hidden score) but no visible lane label.
-    return {
-      "labels.0": { $exists: true },
-      labels: { $not: { $elemMatch: { code: { $nin: hidden } } } },
-    };
+    // Release recommendations stay off until the sample backs a rule.
+    return { _id: { $exists: false } };
   }
   const range = /^(.+):(\d{1,3})-(\d{1,3})$/.exec(label);
   if (range) {

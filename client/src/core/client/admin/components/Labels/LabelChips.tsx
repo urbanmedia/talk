@@ -32,7 +32,8 @@ const LabelChips: FunctionComponent<Props> = ({ labels, taxonomy }) => {
       label.confidence !== null &&
       label.confidence * 100 >= def.rejectFrom
   );
-  const release = labels.length > 0 && all.length === 0;
+  // Release recommendations stay off until the sample backs a rule.
+  const release = false;
   const badge = (reject || release) && (
     <Localized
       id={
