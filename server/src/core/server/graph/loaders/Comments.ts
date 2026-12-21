@@ -20,7 +20,7 @@ import { Connection, createEmptyConnection } from "coral-server/models/helpers";
 import { Story } from "coral-server/models/story";
 import {
   hasFeatureFlag,
-  hiddenLabelCodes,
+  moderationLabelsOf,
   Tenant,
 } from "coral-server/models/tenant";
 import { User } from "coral-server/models/user";
@@ -52,7 +52,7 @@ import {
   UserToRejectedCommentsArgs,
 } from "coral-server/graph/schema/__generated__/types";
 
-import { labelFilter } from "coral-server/models/comment";
+import { labelFilter, labelSortCode } from "coral-server/models/comment";
 import { hasModeratorRole } from "coral-server/models/user/helpers";
 import { requiredPropertyFilter, sectionFilter } from "./helpers";
 import { SingletonResolver } from "./util";
@@ -251,10 +251,11 @@ export default (ctx: GraphContext) => ({
         first: defaultTo(first, 10),
         after,
         orderBy: defaultTo(orderBy, GQLCOMMENT_SORT.CREATED_AT_DESC),
+        confidenceCode: labelSortCode(label),
         filter: {
           ...queryFilter(query),
           ...tagFilter(tag),
-          ...labelFilter(label, hiddenLabelCodes(ctx.tenant)),
+          ...labelFilter(label, moderationLabelsOf(ctx.tenant)),
           ...sectionFilter(ctx.tenant, section),
           // If these properties are not provided or are null, remove them from
           // the filter because they do not exist in a nullable state on the

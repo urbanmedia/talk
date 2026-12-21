@@ -337,6 +337,7 @@ const createQueueRoute = (
               name
               color
               enabled
+              rejectFrom
             }
             ...ModerateCardContainer_settings
           }

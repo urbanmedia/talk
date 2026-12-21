@@ -137,6 +137,8 @@ export interface ModerationLabelSetting {
   description?: string | null;
   color?: string | null;
   enabled: boolean;
+  /** Confidence in percent from which the lane recommends rejection. */
+  rejectFrom?: number | null;
 }
 
 /** narraltiv: taxonomy used until the tenant defines its own. */
@@ -154,12 +156,19 @@ export const defaultModerationLabels: ModerationLabelSetting[] = [
     color: "#3F7D3A",
     enabled: true,
   },
-  { code: "escalation", name: "Eskalation", color: "#B8562A", enabled: true },
+  {
+    code: "escalation",
+    name: "Eskalation",
+    color: "#B8562A",
+    enabled: true,
+    rejectFrom: 80,
+  },
   {
     code: "disinformation",
     name: "Desinformation",
     color: "#4E6796",
     enabled: true,
+    rejectFrom: 80,
   },
   {
     code: "rule_violation",
@@ -167,6 +176,7 @@ export const defaultModerationLabels: ModerationLabelSetting[] = [
     description: "Verstößt voraussichtlich gegen die Netiquette.",
     color: "#C64A3F",
     enabled: true,
+    rejectFrom: 80,
   },
   {
     code: "tsp_score",
@@ -181,9 +191,16 @@ export const defaultModerationLabels: ModerationLabelSetting[] = [
 export type Tenant = Settings &
   TenantSettings & { moderationLabels?: ModerationLabelSetting[] };
 
+/** narraltiv: the tenant's lane taxonomy, or the default. */
+export function moderationLabelsOf(tenant: Pick<Tenant, "moderationLabels">) {
+  return tenant.moderationLabels && tenant.moderationLabels.length > 0
+    ? tenant.moderationLabels
+    : defaultModerationLabels;
+}
+
 /** narraltiv: label codes the tenant hides (disabled), e.g. the stage 1 score. */
 export function hiddenLabelCodes(tenant: Pick<Tenant, "moderationLabels">) {
-  return (tenant.moderationLabels ?? defaultModerationLabels)
+  return moderationLabelsOf(tenant)
     .filter((l) => !l.enabled)
     .map((l) => l.code);
 }

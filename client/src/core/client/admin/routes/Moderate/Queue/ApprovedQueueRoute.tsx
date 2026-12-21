@@ -154,6 +154,7 @@ const enhanced = withPaginationContainer<
             name
             color
             enabled
+            rejectFrom
           }
           ...ModerateCardContainer_settings
         }

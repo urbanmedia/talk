@@ -580,6 +580,7 @@ const enhanced = withFragmentContainer<Props>({
         name
         color
         enabled
+        rejectFrom
       }
       protectedEmailDomains
       locale
