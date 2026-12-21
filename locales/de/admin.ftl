@@ -4,6 +4,12 @@ community-suspendModal-emailTemplate =
   Entsprechend den Community-Richtlinien von { $organizationName } wurdest Du vorübergehend suspendiert. Während der Sperrung kannst Du keine Kommentare verfassen, andere Beiträge melden oder mit anderen Kommentatoren interagieren. Du kannst nach { framework-timeago-time } wieder an der Unterhaltung teilnehmen.
 
 ## narraltiv
+moderate-navigation-reported = Gemeldet
+moderate-navigation-pending = Wartend
+moderate-navigation-unmoderated = Unmoderiert
+moderate-navigation-approved = Freigegeben
+moderate-navigation-rejected = Abgelehnt
+moderate-navigation-forReview = Zur Prüfung
 narraltiv-conversation-approveButton = Freigeben
 narraltiv-conversation-approved = Freigegeben
 conversation-modal-rejectButton = <icon></icon>Ablehnen
@@ -20,7 +26,7 @@ narraltiv-article-reported = Gemeldet
 narraltiv-article-rejected = Abgelehnt
 narraltiv-article-open = Artikel öffnen
 narraltiv-article-moderate = Diesen Artikel moderieren
-narraltiv-labels-all = Alle
+narraltiv-labels-all = Alle Lanes
 narraltiv-labels-unlabeled = Ohne Label
 narraltiv-labels-categories = Merkmale
 narraltiv-conversation-parentOfSelected = Bezugskommentar
