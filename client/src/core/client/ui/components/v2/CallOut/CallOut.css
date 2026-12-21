@@ -28,8 +28,8 @@ $callout-regular-border: var(--palette-grey-300);
 }
 
 .colorPrimary {
-  background-color: $colors-teal-100;
-  border-color: $colors-teal-300;
+  background-color: var(--admin-accent-100, $colors-teal-100);
+  border-color: var(--admin-accent-300, $colors-teal-300);
   color: var(--palette-text-500);
 }
 

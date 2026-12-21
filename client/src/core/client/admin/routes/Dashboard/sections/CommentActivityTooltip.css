@@ -13,7 +13,7 @@
 }
 
 .count {
-  color: $colors-teal-600;
+  color: var(--admin-accent-600, $colors-teal-600);
   font-size: var(--font-size-4);
   font-weight: var(--font-weight-primary-bold);
   margin: 0;

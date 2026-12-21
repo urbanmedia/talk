@@ -19,8 +19,8 @@
   }
   &:focus {
     outline: none;
-    border: 1px solid $colors-teal-500;
-    box-shadow: inset 0px 0px 0px 1px $colors-teal-500;
+    border: 1px solid var(--admin-accent-500, $colors-teal-500);
+    box-shadow: inset 0px 0px 0px 1px var(--admin-accent-500, $colors-teal-500);
   }
 }
 

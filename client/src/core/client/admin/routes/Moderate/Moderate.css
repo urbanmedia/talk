@@ -22,8 +22,17 @@ $moderate-background: #f2f4f7;
   justify-content: center;
 }
 
-.subBar {
-  background-color: $moderate-background;
+/* narraltiv: dark queue tab bar with light text, as in mockup A. */
+.subBar.subBar {
+  --sub-bar-ink: #c3cbda;
+  --sub-bar-ink-active: #ffffff;
+  --sub-bar-underline: #7fa6e6;
+  --counter-background: rgba(255, 255, 255, 0.14);
+  --counter-ink: #ffffff;
+
+  background-color: #232d40;
+  border-bottom-color: #232d40;
+  color: var(--sub-bar-ink);
 }
 
 .calloutText {

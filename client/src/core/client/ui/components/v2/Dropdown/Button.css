@@ -12,10 +12,10 @@
 }
 
 .anchor {
-  color: $colors-teal-700;
+  color: var(--admin-accent-700, $colors-teal-700);
   text-decoration: underline;
   &:visited {
-    color: $colors-teal-700;
+    color: var(--admin-accent-700, $colors-teal-700);
   }
 }
 
@@ -24,11 +24,11 @@
 }
 
 .root:not(:disabled):active {
-  background-color: $colors-teal-100;
+  background-color: var(--admin-accent-100, $colors-teal-100);
 }
 
 .mouseHover {
-  background-color: $colors-teal-100;
+  background-color: var(--admin-accent-100, $colors-teal-100);
 }
 
 .iconBefore {
@@ -47,7 +47,7 @@
 }
 .iconOpenInNew {
   padding-top: 1px;
-  color: $colors-teal-700;
+  color: var(--admin-accent-700, $colors-teal-700);
 }
 
 .blankAdornment {

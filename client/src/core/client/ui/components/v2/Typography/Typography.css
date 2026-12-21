@@ -178,7 +178,7 @@
 }
 
 .colorPrimary {
-  color: $colors-teal-700;
+  color: var(--admin-accent-700, $colors-teal-700);
 }
 
 .colorTextPrimary {

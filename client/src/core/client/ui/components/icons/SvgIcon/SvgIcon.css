@@ -35,13 +35,13 @@
 }
 
 .colorTeal svg {
-  color: $colors-teal-600;
-  stroke: $colors-teal-600;
+  color: var(--admin-accent-600, $colors-teal-600);
+  stroke: var(--admin-accent-600, $colors-teal-600);
 }
 
 .colorTealLight svg {
-  color: $colors-teal-200;
-  stroke: $colors-teal-200;
+  color: var(--admin-accent-200, $colors-teal-200);
+  stroke: var(--admin-accent-200, $colors-teal-200);
 }
 
 .colorError svg {
@@ -90,9 +90,9 @@
 }
 
 .tealFill svg {
-  fill: $colors-teal-600;
+  fill: var(--admin-accent-600, $colors-teal-600);
 }
 
 .tealLightFill svg {
-  fill: $colors-teal-200;
+  fill: var(--admin-accent-200, $colors-teal-200);
 }

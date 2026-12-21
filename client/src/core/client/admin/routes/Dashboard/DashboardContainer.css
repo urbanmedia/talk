@@ -13,6 +13,6 @@
   font-family: var(--font-family-primary);
   font-weight: var(--font-weight-primary-bold);
   font-size: var(--font-size-6);
-  color: $colors-teal-600;
+  color: var(--admin-accent-600, $colors-teal-600);
   margin: 0;
 }

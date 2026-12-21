@@ -1,4 +1,5 @@
-$story-search-background: $colors-teal-600;
+/* narraltiv: dark band below the header, as in mockup A. */
+$story-search-background: #232d40;
 
 $story-search-story-title: var(--palette-text-900);
 $story-search-story-detail: var(--palette-text-100);
@@ -9,17 +10,17 @@ $story-search-input-text: var(--palette-text-100);
 $story-search-input-label: var(--palette-text-500);
 $story-search-input-background: var(--palette-background-input);
 
-$story-search-button-background: $colors-teal-900;
+$story-search-button-background: var(--admin-accent-900, $colors-teal-900);
 $story-search-button-foreground: var(--palette-text-000);
 
-$story-search-group-background: $colors-teal-900;
+$story-search-group-background: var(--admin-accent-900, $colors-teal-900);
 $story-search-group-foreground: var(--palette-text-000);
 
 $story-search-results-heading: $colors-white-500;
 $story-search-results-heading-background: var(--palette-grey-500);
 
 $story-search-results-see-all-label: $colors-white-500;
-$story-search-results-see-all-background: $colors-teal-900;
-$story-search-results-see-all-hover: $colors-teal-700;
+$story-search-results-see-all-background: var(--admin-accent-900, $colors-teal-900);
+$story-search-results-see-all-hover: var(--admin-accent-700, $colors-teal-700);
 $story-search-results-see-all-border: var(--palette-grey-400);
 $story-search-results-see-all-divider: var(--palette-grey-300);

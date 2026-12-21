@@ -1,4 +1,4 @@
-$tab-selected: $colors-teal-600;
+$tab-selected: var(--admin-accent-600, $colors-teal-600);
 $tab-default: var(--palette-text-100);
 
 $tab-stream-selected: var(--palette-primary-500);
@@ -55,7 +55,7 @@ $tab-stream-default: var(--palette-text-500);
     color: var(--palette-text-900);
     border-bottom: 0;
     border-top-width: calc(0.5 * var(--mini-unit));
-    border-top-color: $colors-teal-700;
+    border-top-color: var(--admin-accent-700, $colors-teal-700);
     border-radius: 0;
     z-index: 10;
   }

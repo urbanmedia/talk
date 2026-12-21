@@ -10,7 +10,7 @@
 }
 
 .root:hover {
-  background: $colors-teal-100;
+  background: var(--admin-accent-100, $colors-teal-100);
 }
 
 .active {

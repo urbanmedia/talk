@@ -1,4 +1,4 @@
-$indicator-dot: $colors-teal-500;
+$indicator-dot: var(--admin-accent-500, $colors-teal-500);
 
 .root {
   height: 100%;

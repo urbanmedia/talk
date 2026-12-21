@@ -1,4 +1,4 @@
-$conversationModalHighlightBackground: $colors-teal-100;
+$conversationModalHighlightBackground: var(--admin-accent-100, $colors-teal-100);
 $conversationModalCommentText: var(--palette-text-500);
 .root {
   flex: 1;
@@ -55,10 +55,69 @@ $conversationModalCommentText: var(--palette-text-500);
   border-left: 2px solid var(--palette-grey-300);
 }
 
-.approveButton {
-  height: fit-content;
-  margin-top: var(--spacing-1);
-  margin-bottom: var(--spacing-1);
+/* narraltiv: panel decisions below the comment, styled like the queue cards. */
+.panelRow {
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.panelActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+}
+
+.panelButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-1);
+  height: 36px;
+  padding: 0 var(--spacing-3);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  font-family: var(--font-family-primary);
+  font-size: 16px;
+  font-weight: var(--font-weight-primary-bold);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms, color 150ms, border-color 150ms;
+}
+
+.panelButton:focus-visible {
+  outline: 2px solid var(--palette-primary-500);
+  outline-offset: 2px;
+}
+
+.panelButton:disabled {
+  cursor: default;
+}
+
+.panelButton:disabled:not(.panelDecided) {
+  opacity: 0.45;
+}
+
+.panelApprove {
+  background-color: #2c7a4b;
+  border-color: #2c7a4b;
+  color: #fff;
+}
+
+.panelApprove:hover:not(:disabled) {
+  background-color: #226a3f;
+  border-color: #226a3f;
+}
+
+.panelReject {
+  background-color: var(--palette-background-body);
+  border-color: #b3261e;
+  color: #b3261e;
+}
+
+.panelReject:hover:not(:disabled),
+.panelReject.panelDecided {
+  background-color: #b3261e;
+  color: #fff;
 }
 
 .parentOfSelected {

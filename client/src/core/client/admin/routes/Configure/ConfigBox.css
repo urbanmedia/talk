@@ -1,4 +1,4 @@
-$configureHeadingBackgroundColor: $colors-teal-900;
+$configureHeadingBackgroundColor: var(--admin-accent-900, $colors-teal-900);
 
 .root {
 }

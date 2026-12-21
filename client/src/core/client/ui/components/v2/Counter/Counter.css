@@ -1,4 +1,4 @@
-$counterBadgeForegroundColor: var(--palette-text-000);
+$counterBadgeForegroundColor: var(--counter-ink, var(--palette-text-000));
 $counterBadgeBackgroundDefaultColor: var(--palette-grey-500);
 $counterBadgeBackgroundEmphasisColor: var(--palette-grey-500);
 $counterBadgeBackgroundAlertColor: var(--palette-grey-500);
@@ -25,11 +25,11 @@ $counterBadgeBackgroundAlertColor: var(--palette-grey-500);
 }
 
 .colorInherit {
-  background-color: currentColor;
+  background-color: var(--counter-background, currentColor);
 }
 
 .colorPrimary {
-  background-color: $colors-teal-700;
+  background-color: var(--admin-accent-700, $colors-teal-700);
 }
 
 .colorGrey {

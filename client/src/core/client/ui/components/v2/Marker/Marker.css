@@ -1,5 +1,5 @@
 $markerReportedColor: var(--palette-error-500);
-$markerPendingColor: $colors-teal-700;
+$markerPendingColor: var(--admin-accent-700, $colors-teal-700);
 
 .root {
   font-family: var(--font-family-primary);

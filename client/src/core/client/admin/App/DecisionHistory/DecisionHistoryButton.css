@@ -3,7 +3,7 @@
 }
 
 .historyIcon {
-  color: var(--palette-text-100);
+  color: var(--app-bar-ink, var(--palette-text-100));
   margin-right: 10px;
 }
 
