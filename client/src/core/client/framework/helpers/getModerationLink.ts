@@ -8,7 +8,8 @@ export type QUEUE_NAME =
   | "unmoderated"
   | "rejected"
   | "approved"
-  | "review";
+  | "review"
+  | "all";
 
 export interface Options {
   queue?: QUEUE_NAME;

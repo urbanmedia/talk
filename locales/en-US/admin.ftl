@@ -1094,6 +1094,7 @@ moderate-navigation-rejected = rejected
 moderate-navigation-approved = approved
 moderate-navigation-comment-count = { SHORT_NUMBER($count) }
 moderate-navigation-forReview = for review
+moderate-navigation-all = all
 
 moderate-marker-preMod = Pre-mod
 moderate-marker-link = Link
@@ -2075,6 +2076,7 @@ narraltiv-article-rejected = Rejected
 narraltiv-article-open = Open article
 narraltiv-article-moderate = Moderate this article
 narraltiv-labels-all = All
+moderate-emptyQueue-all = There are no comments.
 narraltiv-labels-unlabeled = No label
 narraltiv-labels-categories = Patterns
 narraltiv-conversation-parentOfSelected = Referenced comment

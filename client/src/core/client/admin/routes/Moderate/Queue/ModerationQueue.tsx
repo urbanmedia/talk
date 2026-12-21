@@ -17,7 +17,7 @@ const ModerationQueue: FunctionComponent<Props> = ({ mode, pathOptions }) => {
     if (mode) {
       router.replace(
         getModerationLink({
-          queue: mode === "PRE" ? "pending" : "reported",
+          queue: mode === "POST" ? "reported" : "unmoderated",
           ...pathOptions,
         })
       );
