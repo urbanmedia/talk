@@ -201,13 +201,13 @@ export interface CommentLabel {
   createdAt: Date;
 }
 
-/** narraltiv: Mongo filter for the queue label filter. */
-export function labelFilter(label?: string | null) {
+/** narraltiv: Mongo filter for the queue label filter; hidden codes do not count as a label. */
+export function labelFilter(label?: string | null, hidden: string[] = []) {
   if (!label) {
     return {};
   }
   if (label === UNLABELED_CODE) {
-    return { "labels.0": { $exists: false } };
+    return { labels: { $not: { $elemMatch: { code: { $nin: hidden } } } } };
   }
   return { "labels.code": label };
 }
@@ -241,7 +241,8 @@ export async function setCommentLabels(
 export async function countCommentLabels(
   mongo: MongoContext,
   tenantID: string,
-  filter: Record<string, unknown>
+  filter: Record<string, unknown>,
+  hidden: string[] = []
 ) {
   const match = { tenantID, ...filter };
   const [grouped, unlabeled] = await Promise.all([
@@ -256,7 +257,7 @@ export async function countCommentLabels(
       .toArray(),
     mongo
       .comments()
-      .countDocuments({ ...match, ...labelFilter(UNLABELED_CODE) }),
+      .countDocuments({ ...match, ...labelFilter(UNLABELED_CODE, hidden) }),
   ]);
   return [
     ...grouped.map((g) => ({ code: g._id, count: g.count })),

@@ -174,6 +174,13 @@ export const defaultModerationLabels: ModerationLabelSetting[] = [
 export type Tenant = Settings &
   TenantSettings & { moderationLabels?: ModerationLabelSetting[] };
 
+/** narraltiv: label codes the tenant hides (disabled), e.g. the stage 1 score. */
+export function hiddenLabelCodes(tenant: Pick<Tenant, "moderationLabels">) {
+  return (tenant.moderationLabels ?? defaultModerationLabels)
+    .filter((l) => !l.enabled)
+    .map((l) => l.code);
+}
+
 /**
  * CreateTenantInput is the set of properties that can be set when a given
  * Tenant is created. The remainder of the properties are set from defaults and
