@@ -18,7 +18,10 @@ import {
 } from "coral-server/models/comment/helpers";
 import { createConnection } from "coral-server/models/helpers";
 import { getURLWithCommentID } from "coral-server/models/story";
-import { canModerate } from "coral-server/models/user/helpers";
+import {
+  canModerate,
+  hasModeratorRole,
+} from "coral-server/models/user/helpers";
 import {
   getCommentEditableUntilDate,
   hasRejectedAncestors,
@@ -262,7 +265,8 @@ export const Comment: GQLCommentTypeResolver<comment.Comment> = {
       : null,
   parent: async (c, input, ctx, info) => {
     const cacheAvailable = await ctx.cache.available(ctx.tenant.id);
-    if (cacheAvailable) {
+    // narraltiv: the cache holds published comments only; moderators also need held parents.
+    if (cacheAvailable && !(ctx.user && hasModeratorRole(ctx.user))) {
       const parent = c.parentID
         ? await ctx.cache.comments.find(c.tenantID, c.storyID, c.parentID)
         : null;

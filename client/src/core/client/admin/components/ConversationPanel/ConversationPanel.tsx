@@ -73,10 +73,8 @@ const ConversationThread: FunctionComponent<
     };
   }, [comment, commentID]);
 
-  // Open by default: the path to the selected comment and its own replies.
-  const [open, setOpen] = useState<Set<string>>(() =>
-    embedded ? new Set(byParent.keys()) : new Set(path)
-  );
+  // Open by default: the whole thread.
+  const [open, setOpen] = useState<Set<string>>(() => new Set(byParent.keys()));
   const toggle = (id: string) => {
     const next = new Set(open);
     if (next.has(id)) {
