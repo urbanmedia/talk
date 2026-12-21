@@ -30,8 +30,8 @@ $moderate-background: #f2f4f7;
   --counter-background: rgba(255, 255, 255, 0.14);
   --counter-ink: #ffffff;
 
-  background-color: #2a2a2a;
-  border-bottom-color: #2a2a2a;
+  background-color: #1c1c1c;
+  border-bottom-color: #1c1c1c;
   color: var(--sub-bar-ink);
 }
 
