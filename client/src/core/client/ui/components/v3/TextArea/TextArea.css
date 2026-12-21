@@ -2,7 +2,7 @@ $input-value: var(--palette-text-500);
 $input-border: var(--palette-grey-500);
 $input-background: var(--palette-background-input);
 
-$input-regular-focused-border: var(--admin-accent-500, $colors-teal-500);
+$input-regular-focused-border: $colors-teal-500;
 $input-streamBlue-focused-border: var(--palette-primary-500);
 $input-error-border: var(--palette-error-500);
 

@@ -11,15 +11,15 @@
   --mod-ok-bg: #e7f3ec;
   --mod-bad: #b3261e;
   --mod-bad-bg: #fbeae8;
-  --mod-fs-s: 13px;
-  --mod-fs-m: 16px;
-  --mod-fs-l: 20px;
+  --mod-fs-s: 12px;
+  --mod-fs-m: 14px;
+  --mod-fs-l: 18px;
   --mod-shadow: 0 1px 2px rgba(20, 30, 50, 0.06),
     0 4px 14px rgba(20, 30, 50, 0.07);
 
   width: 100%;
   box-sizing: border-box;
-  padding: 0 var(--spacing-5);
+  padding: 0 20px;
 
   display: grid;
   grid-template-columns:
@@ -27,7 +27,7 @@
     minmax(440px, 1.3fr)
     minmax(360px, 1.6fr)
     minmax(280px, 1fr);
-  gap: var(--spacing-5);
+  gap: 20px;
   align-items: start;
   color: var(--mod-ink);
 }
@@ -53,14 +53,14 @@
   flex-direction: column;
   box-sizing: border-box;
   background-color: var(--palette-background-body);
-  border-radius: 12px;
+  border-radius: 10px;
   box-shadow: var(--mod-shadow);
 }
 
 /* The active card drives both side columns. */
 .slot {
   position: relative;
-  border-radius: 12px;
+  border-radius: 10px;
 }
 
 .activeSlot {

@@ -1,4 +1,4 @@
-$navigation-item-selected: var(--sub-bar-ink-active, var(--admin-accent-600, $colors-teal-600));
+$navigation-item-selected: var(--sub-bar-ink-active, $colors-teal-600);
 $navigation-item-default: var(--sub-bar-ink, var(--palette-text-100));
 
 .root {

@@ -1,5 +1,5 @@
 $single-moderate-background: var(--palette-grey-100);
-$single-moderate-bar: var(--admin-accent-900, $colors-teal-900);
+$single-moderate-bar: $colors-teal-900;
 $single-moderate-bar-text: var(--palette-text-000);
 
 .background {

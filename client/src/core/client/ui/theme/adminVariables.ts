@@ -1,26 +1,35 @@
+import colors from "./colors";
 import sharedVariables from "./sharedVariables";
-
-/** narraltiv: blue accent (selection, links, focus) instead of Coral's teal. */
-const accent = {
-  100: "#EAF0FA",
-  200: "#D3E0F4",
-  300: "#A9C1E8",
-  400: "#6F95D2",
-  500: "#2457A6",
-  600: "#1F4C91",
-  700: "#1A407B",
-  800: "#143364",
-  900: "#0F264B",
-};
 
 const adminVariables = {
   ...sharedVariables,
   palette: {
     ...sharedVariables.palette,
-    primary: accent,
+    primary: {
+      100: colors.teal100,
+      200: colors.teal200,
+      300: colors.teal300,
+      400: colors.teal400,
+      500: colors.teal500,
+      600: colors.teal600,
+      700: colors.teal700,
+      800: colors.teal800,
+      900: colors.teal900,
+    },
   },
-  /** narraltiv: admin-only override for hard-coded teal in shared CSS. */
-  adminAccent: accent,
+  /** narraltiv: denser admin type scale; 12 meta, 14 body/UI, 18 names and numbers. */
+  fontSize: {
+    ...sharedVariables.fontSize,
+    1: "0.75rem",
+    2: "0.875rem",
+    3: "0.875rem",
+    4: "1rem",
+    5: "1.125rem",
+    6: "1.125rem",
+    7: "1.5rem",
+    8: "1.75rem",
+    9: "2rem",
+  },
 };
 
 export default adminVariables;

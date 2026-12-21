@@ -4,7 +4,7 @@ $moderateCardAuthorStatusColor: var(--palette-text-100);
 $moderateCardDecisionColor: var(--palette-text-500);
 $moderateCardStoryTitleColor: var(--palette-text-500);
 $moderateCardUsernameBackgroundHover: var(--palette-grey-200);
-$moderateCardLinkTextColor: var(--admin-accent-700, $colors-teal-700);
+$moderateCardLinkTextColor: $colors-teal-700;
 
 .topBar {
   position: relative;
@@ -213,12 +213,12 @@ $moderateCardLinkTextColor: var(--admin-accent-700, $colors-teal-700);
 
 .root.stackedCard {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 160px;
-  column-gap: var(--spacing-4);
+  grid-template-columns: minmax(0, 1fr) 140px;
+  column-gap: var(--spacing-3);
   align-items: start;
-  padding: var(--spacing-5);
+  padding: 20px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 10px;
   box-shadow: var(--mod-shadow);
   color: var(--mod-ink);
 }
@@ -230,7 +230,7 @@ $moderateCardLinkTextColor: var(--admin-accent-700, $colors-teal-700);
 }
 
 .stackedCard .topBar {
-  margin-bottom: var(--spacing-3);
+  margin-bottom: var(--spacing-2);
 }
 
 .stackedCard .topBar > :first-child {
@@ -258,23 +258,23 @@ $moderateCardLinkTextColor: var(--admin-accent-700, $colors-teal-700);
 }
 
 .stackedCard .footer {
-  margin-top: var(--spacing-4);
+  margin-top: var(--spacing-3);
 }
 
 .stackedCard .commentBody {
   font-size: var(--mod-fs-m);
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--mod-ink);
 
   p {
-    margin: 0 0 var(--spacing-3);
+    margin: 0 0 var(--spacing-2);
   }
   p:last-child {
     margin-bottom: 0;
   }
   blockquote {
-    margin: 0 0 var(--spacing-3);
-    padding: var(--spacing-3) var(--spacing-4);
+    margin: 0 0 var(--spacing-2);
+    padding: var(--spacing-2) var(--spacing-3);
     background-color: var(--mod-tint);
     border: 1px solid var(--mod-line);
     border-radius: 8px;
@@ -285,11 +285,11 @@ $moderateCardLinkTextColor: var(--admin-accent-700, $colors-teal-700);
 
 /* Parent comment as a quote; bottom border instead of padding keeps the line clamp clean. */
 .stackedCard .parentQuote {
-  margin-bottom: var(--spacing-3);
-  padding: var(--spacing-3) var(--spacing-4) 0;
+  margin-bottom: var(--spacing-2);
+  padding: var(--spacing-2) var(--spacing-3) 0;
   background-color: var(--mod-tint);
   border: 0;
-  border-bottom: var(--spacing-3) solid var(--mod-tint);
+  border-bottom: var(--spacing-2) solid var(--mod-tint);
   outline: 1px solid var(--mod-line);
   outline-offset: -1px;
   border-radius: 8px;
@@ -310,8 +310,8 @@ $moderateCardLinkTextColor: var(--admin-accent-700, $colors-teal-700);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--spacing-2);
-  height: 44px;
+  gap: 6px;
+  height: 36px;
   padding: 0 var(--spacing-2);
   border: 2px solid transparent;
   border-radius: 8px;
@@ -321,6 +321,23 @@ $moderateCardLinkTextColor: var(--admin-accent-700, $colors-teal-700);
   white-space: nowrap;
   cursor: pointer;
   transition: background-color 150ms, color 150ms, border-color 150ms;
+}
+
+/* Icon and label centred on one axis; equal widths in the column. */
+.decisionButton {
+  width: 100%;
+  line-height: 1;
+}
+
+.decisionButton > span {
+  display: inline-flex;
+  align-items: center;
+}
+
+.decisionButton svg {
+  display: block;
+  width: 14px;
+  height: 14px;
 }
 
 .decisionButton:focus-visible {
@@ -375,7 +392,7 @@ $moderateCardLinkTextColor: var(--admin-accent-700, $colors-teal-700);
 /* Narrower screens drop key hints, then icons, so the button column fits. */
 @media (max-width: 1599px) {
   .root.stackedCard {
-    grid-template-columns: minmax(0, 1fr) 136px;
+    grid-template-columns: minmax(0, 1fr) 120px;
   }
   .decisionButton .hotkey {
     display: none;
@@ -384,7 +401,7 @@ $moderateCardLinkTextColor: var(--admin-accent-700, $colors-teal-700);
 
 @media (max-width: 1099px) {
   .root.stackedCard {
-    grid-template-columns: minmax(0, 1fr) 120px;
+    grid-template-columns: minmax(0, 1fr) 108px;
     column-gap: var(--spacing-3);
     padding: var(--spacing-4);
   }

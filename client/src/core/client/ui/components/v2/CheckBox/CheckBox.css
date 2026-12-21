@@ -54,8 +54,8 @@
 /* Box checked */
 
 input:checked.default + .label:before {
-  background: var(--admin-accent-700, $colors-teal-700);
-  border: 1px solid var(--admin-accent-700, $colors-teal-700);
+  background: $colors-teal-700;
+  border: 1px solid $colors-teal-700;
 }
 
 .input:checked.streamBlue + .label:before {

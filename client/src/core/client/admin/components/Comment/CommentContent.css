@@ -1,8 +1,8 @@
 $comment-content: var(--palette-text-900);
 $comment-blockquote-bg: var(--palette-grey-100);
 $comment-highlight-bg: var(--palette-warning-500);
-$comment-link: var(--admin-accent-700, $colors-teal-700);
-$comment-link-active: var(--admin-accent-900, $colors-teal-900);
+$comment-link: $colors-teal-700;
+$comment-link-active: $colors-teal-900;
 
 .root {
   font-size: var(--font-size-3);

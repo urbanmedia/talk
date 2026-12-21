@@ -34,6 +34,6 @@
 }
 
 .forumIcon {
-  background-color: var(--admin-accent-100, $colors-teal-100);
-  color: var(--admin-accent-600, $colors-teal-600);
+  background-color: $colors-teal-100;
+  color: $colors-teal-600;
 }

@@ -1,4 +1,4 @@
-$moderateCardDecisionHistoryLinkTextColor: var(--admin-accent-700, $colors-teal-700);
+$moderateCardDecisionHistoryLinkTextColor: $colors-teal-700;
 
 .root {
   font-weight: var(--font-weight-primary-bold);

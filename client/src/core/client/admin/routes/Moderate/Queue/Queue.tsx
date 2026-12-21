@@ -162,7 +162,7 @@ const Queue: FunctionComponent<Props> = ({
   return (
     <div className={styles.layout}>
       <aside className={styles.laneColumn}>{lanes}</aside>
-      <HorizontalGutter className={styles.root} size="triple">
+      <HorizontalGutter className={styles.root} size="double">
         {Boolean(viewNewCount && viewNewCount > 0) && (
           <Flex
             justifyContent="center"

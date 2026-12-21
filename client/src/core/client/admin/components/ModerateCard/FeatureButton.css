@@ -16,9 +16,9 @@
   line-height: 1.2;
 
   &:active {
-    background-color: var(--admin-accent-100, $colors-teal-100);
-    border-color: var(--admin-accent-700, $colors-teal-700);
-    color: var(--admin-accent-700, $colors-teal-700);
+    background-color: $colors-teal-100;
+    border-color: $colors-teal-700;
+    color: $colors-teal-700;
   }
 
   &:disabled {
@@ -30,8 +30,8 @@
 }
 
 .invert {
-  background-color: var(--admin-accent-700, $colors-teal-700);
-  border-color: var(--admin-accent-700, $colors-teal-700);
+  background-color: $colors-teal-700;
+  border-color: $colors-teal-700;
   color: var(--palette-text-000);
 
   &:disabled {
