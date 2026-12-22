@@ -21,6 +21,8 @@
   box-sizing: border-box;
   padding: 0 20px;
 
+  /* Keeps the column z-indexes inside the queue. */
+  isolation: isolate;
   display: grid;
   grid-template-columns:
     auto
@@ -48,6 +50,8 @@
 .contextColumn {
   position: sticky;
   top: var(--spacing-4);
+  /* Above the lane column, so modals opened here cover it. */
+  z-index: 3;
   height: calc(100vh - 2 * var(--spacing-4));
   min-width: 0;
   overflow: hidden;
@@ -84,6 +88,7 @@
   .sideColumn {
     position: sticky;
     top: var(--spacing-4);
+    z-index: 3;
     height: calc(100vh - 2 * var(--spacing-4));
     min-width: 0;
     display: flex;
