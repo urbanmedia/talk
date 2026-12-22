@@ -1687,8 +1687,8 @@ export async function ban(
 
   if (!alreadyBanned) {
     // If the user has an email address associated with their account, send them
-    // a ban notification email.
-    if (user?.email) {
+    // a ban notification email. narraltiv: an empty message sends no email.
+    if (user?.email && message.trim()) {
       // Send the ban user email.
       await mailer.add({
         tenantID: tenant.id,
@@ -1859,7 +1859,8 @@ export async function updateUserBan(
     }
   }
   // if any new bans, send email
-  if (newBans && targetUser.email) {
+  // narraltiv: an empty message sends no email.
+  if (newBans && targetUser.email && message.trim()) {
     await mailer.add({
       tenantID: tenant.id,
       message: {

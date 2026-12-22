@@ -205,6 +205,8 @@ const BanModal: FunctionComponent<Props> = ({
       (viewerIsScoped && !viewerIsSingleSiteMod && isMultisite));
 
   const [customizeMessage, setCustomizeMessage] = useState(false);
+  // narraltiv: no ban email unless the moderator asks for one.
+  const [sendEmail, setSendEmail] = useState(false);
   const [emailMessage, setEmailMessage] = useState<string>(getDefaultMessage);
   const [rejectExistingComments, setRejectExistingComments] = useState(false);
   const [banDomain, setBanDomain] = useState(false);
@@ -258,7 +260,11 @@ const BanModal: FunctionComponent<Props> = ({
         try {
           await banUser({
             userID, // Should be defined because the modal shouldn't open if author is null
-            message: customizeMessage ? emailMessage : getDefaultMessage,
+            message: !sendEmail
+              ? ""
+              : customizeMessage
+              ? emailMessage
+              : getDefaultMessage,
             rejectExistingComments,
             rejectionReason,
             siteIDs: viewerIsScoped
@@ -273,7 +279,11 @@ const BanModal: FunctionComponent<Props> = ({
         try {
           await updateUserBan({
             userID,
-            message: customizeMessage ? emailMessage : getDefaultMessage,
+            message: !sendEmail
+              ? ""
+              : customizeMessage
+              ? emailMessage
+              : getDefaultMessage,
             banSiteIDs,
             unbanSiteIDs,
             rejectExistingComments,
@@ -305,6 +315,7 @@ const BanModal: FunctionComponent<Props> = ({
     banUser,
     userID,
     customizeMessage,
+    sendEmail,
     emailMessage,
     getDefaultMessage,
     rejectExistingComments,
@@ -486,6 +497,19 @@ const BanModal: FunctionComponent<Props> = ({
                         </CheckBox>
                       </Localized>
                     )}
+                    {updateType !== UpdateType.NO_SITES && (
+                      <Localized id="narraltiv-banModal-sendEmail">
+                        <CheckBox
+                          id="banModal-sendEmail"
+                          checked={sendEmail}
+                          onChange={(event) =>
+                            setSendEmail(event.target.checked)
+                          }
+                        >
+                          Notify the user by email
+                        </CheckBox>
+                      </Localized>
+                    )}
                     {rejectExistingComments && dsaFeaturesEnabled && (
                       <Flex
                         marginTop={2}
@@ -583,7 +607,7 @@ const BanModal: FunctionComponent<Props> = ({
                     </Flex>
                   )}
                   {/* customize message button*/}
-                  {updateType !== UpdateType.NO_SITES && (
+                  {updateType !== UpdateType.NO_SITES && sendEmail && (
                     <Button
                       className={styles.customizeMessage}
                       variant="text"
@@ -603,15 +627,19 @@ const BanModal: FunctionComponent<Props> = ({
                     </Button>
                   )}
                   {/* optional custom message field */}
-                  {updateType !== UpdateType.NO_SITES && customizeMessage && (
-                    <Textarea
-                      id="banModal-message"
-                      className={styles.textArea}
-                      fullwidth
-                      value={emailMessage}
-                      onChange={(event) => setEmailMessage(event.target.value)}
-                    />
-                  )}
+                  {updateType !== UpdateType.NO_SITES &&
+                    sendEmail &&
+                    customizeMessage && (
+                      <Textarea
+                        id="banModal-message"
+                        className={styles.textArea}
+                        fullwidth
+                        value={emailMessage}
+                        onChange={(event) =>
+                          setEmailMessage(event.target.value)
+                        }
+                      />
+                    )}
                   {/* option sites list */}
                   {(viewerIsSingleSiteMod ||
                     (isMultisite &&

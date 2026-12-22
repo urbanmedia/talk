@@ -56,6 +56,33 @@ const UserDrawerNotesContainer: FunctionComponent<Props> = ({
   );
   return (
     <div>
+      {/* narraltiv: notes first, people read them more often than they write. */}
+      <HorizontalGutter spacing={4}>
+        {user.moderatorNotes &&
+          user.moderatorNotes
+            .concat()
+            .reverse()
+            .map(
+              (note) =>
+                note && (
+                  <ModeratorNote
+                    key={note.id}
+                    id={note.id}
+                    body={note.body}
+                    moderator={note.createdBy.username}
+                    createdAt={note.createdAt}
+                    onDelete={
+                      viewer &&
+                      (viewer.id === note.createdBy.id ||
+                        viewer.role === GQLUSER_ROLE.ADMIN)
+                        ? onDelete
+                        : null
+                    }
+                  />
+                )
+            )}
+      </HorizontalGutter>
+      {user.moderatorNotes && user.moderatorNotes.length > 0 && <Divider />}
       <Form onSubmit={onSubmit}>
         {({ handleSubmit, submitError, invalid, submitting, ...formProps }) => (
           <form
@@ -85,32 +112,6 @@ const UserDrawerNotesContainer: FunctionComponent<Props> = ({
           </form>
         )}
       </Form>
-      <Divider />
-      <HorizontalGutter spacing={4}>
-        {user.moderatorNotes &&
-          user.moderatorNotes
-            .concat()
-            .reverse()
-            .map(
-              (note) =>
-                note && (
-                  <ModeratorNote
-                    key={note.id}
-                    id={note.id}
-                    body={note.body}
-                    moderator={note.createdBy.username}
-                    createdAt={note.createdAt}
-                    onDelete={
-                      viewer &&
-                      (viewer.id === note.createdBy.id ||
-                        viewer.role === GQLUSER_ROLE.ADMIN)
-                        ? onDelete
-                        : null
-                    }
-                  />
-                )
-            )}
-      </HorizontalGutter>
     </div>
   );
 };
