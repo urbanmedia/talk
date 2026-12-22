@@ -71,6 +71,8 @@ interface Props {
   showStory: boolean;
   storyTitle?: React.ReactNode;
   storyHref?: string;
+  /** narraltiv: the comment on the article page. */
+  frontendHref?: string;
   siteName: string | null;
   onModerateStory?: React.EventHandler<React.MouseEvent>;
   onApprove: () => void;
@@ -137,6 +139,7 @@ const ModerateCard: FunctionComponent<Props> = ({
   showStory,
   storyTitle,
   storyHref,
+  frontendHref,
   onModerateStory,
   siteName,
   moderatedBy,
@@ -505,6 +508,21 @@ const ModerateCard: FunctionComponent<Props> = ({
                         Moderate Story
                       </TextLink>
                     </Localized>
+                    {frontendHref && (
+                      <>
+                        {" · "}
+                        <Localized id="narraltiv-comment-openFrontend">
+                          <TextLink
+                            href={frontendHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={styles.link}
+                          >
+                            Open in article
+                          </TextLink>
+                        </Localized>
+                      </>
+                    )}
                   </div>
                 </div>
               )}

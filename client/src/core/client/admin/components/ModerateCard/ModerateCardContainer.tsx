@@ -17,7 +17,10 @@ import {
   RejectCommentMutation,
 } from "coral-admin/mutations";
 import FadeInTransition from "coral-framework/components/FadeInTransition";
-import { getModerationLink } from "coral-framework/helpers";
+import {
+  getModerationLink,
+  getURLWithCommentID,
+} from "coral-framework/helpers";
 import parseModerationOptions from "coral-framework/helpers/parseModerationOptions";
 import {
   useLocal,
@@ -418,6 +421,7 @@ const ModerateCardContainer: FunctionComponent<Props> = ({
             )
           }
           storyHref={getModerationLink({ storyID: comment.story.id })}
+          frontendHref={getURLWithCommentID(comment.story.url, comment.id)}
           onModerateStory={handleModerateStory}
           mini={mini}
           decisionPlacement={decisionPlacement}
@@ -551,6 +555,7 @@ const enhanced = withFragmentContainer<Props>({
       canModerate
       story {
         id
+        url
         metadata {
           title
         }
