@@ -67,12 +67,15 @@ const SuspendForm: FunctionComponent<Props> = ({
     ({
       duration,
       emailMessage,
+      sendEmail,
     }: {
       duration: ScaledUnit["value"];
       emailMessage: string;
+      sendEmail?: boolean;
     }) => {
       const unit = DURATIONS.find((d) => d.value === duration);
-      onSubmit(unit!, emailMessage);
+      // narraltiv: no suspension email unless the moderator asks for one.
+      onSubmit(unit!, sendEmail ? emailMessage : "");
     },
     [onSubmit]
   );
@@ -164,28 +167,43 @@ const SuspendForm: FunctionComponent<Props> = ({
                   ))}
                 </div>
               </HorizontalGutter>
-              <Field type="checkbox" name="editMessage">
+              <Field type="checkbox" name="sendEmail">
                 {({ input }) => (
-                  <Localized id="community-suspendModal-customize">
-                    <CheckBox
-                      {...input}
-                      id="suspendModal-editMessage"
-                      onChange={(event) => {
-                        form.mutators.resetMessageValue(
-                          "emailMessage",
-                          !input.checked
-                        );
-                        input.onChange(event);
-                      }}
-                    >
-                      Customize suspension email message
+                  <Localized id="narraltiv-banModal-sendEmail">
+                    <CheckBox {...input} id="suspendModal-sendEmail">
+                      Notify the user by email
                     </CheckBox>
                   </Localized>
                 )}
               </Field>
+              <Field name="sendEmail" subscription={{ value: true }}>
+                {({ input: { value: sendEmail } }) =>
+                  sendEmail ? (
+                    <Field type="checkbox" name="editMessage">
+                      {({ input }) => (
+                        <Localized id="community-suspendModal-customize">
+                          <CheckBox
+                            {...input}
+                            id="suspendModal-editMessage"
+                            onChange={(event) => {
+                              form.mutators.resetMessageValue(
+                                "emailMessage",
+                                !input.checked
+                              );
+                              input.onChange(event);
+                            }}
+                          >
+                            Customize suspension email message
+                          </CheckBox>
+                        </Localized>
+                      )}
+                    </Field>
+                  ) : null
+                }
+              </Field>
               <Field name="editMessage" subscription={{ value: true }}>
                 {({ input: { value } }) =>
-                  value ? (
+                  value && form.getState().values.sendEmail ? (
                     <Field component="textarea" name="emailMessage">
                       {({ input }) => (
                         <Textarea

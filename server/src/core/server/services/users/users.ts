@@ -2202,8 +2202,8 @@ export async function suspend(
   }
 
   // If the user has an email address associated with their account, send them
-  // a suspend notification email.
-  if (updatedUser.email) {
+  // a suspend notification email. narraltiv: an empty message sends no email.
+  if (updatedUser.email && message.trim()) {
     // Send the suspend user email.
     await mailer.add({
       tenantID: tenant.id,
