@@ -2,6 +2,8 @@ import { Localized } from "@fluent/react/compat";
 import cn from "classnames";
 import React, { FunctionComponent, useState } from "react";
 
+import { useCoralContext } from "coral-framework/lib/bootstrap";
+
 import { ModerationLabel } from "./LabelFilterBar";
 
 import styles from "./Labels.css";
@@ -19,21 +21,37 @@ interface Props {
   taxonomy: ReadonlyArray<ModerationLabel>;
 }
 
+const SCORE_CODE = "tsp_score";
+
 /** narraltiv: AI labels on a card; a hint for the moderator, not a decision. */
 const LabelChips: FunctionComponent<Props> = ({ labels, taxonomy }) => {
   const [open, setOpen] = useState<string | null>(null);
+  const { locales } = useCoralContext();
   const all = labels
     .map((l) => ({ label: l, def: taxonomy.find((t) => t.code === l.code) }))
-    .filter(({ def }) => !def || def.enabled);
+    .filter(
+      ({ label, def }) => label.code !== SCORE_CODE && (!def || def.enabled)
+    );
   const shown = all.slice(0, 2);
-  const reject = all.some(
-    ({ label, def }) =>
-      typeof def?.rejectFrom === "number" &&
-      label.confidence !== null &&
-      label.confidence * 100 >= def.rejectFrom
+  // Paul's score decides the recommendation; its category is the route.
+  const score = labels.find((l) => l.code === SCORE_CODE);
+  const route = score?.categories[0];
+  const reject = route === "reject";
+  const release = route === "release";
+  const scoreChip = score && score.confidence !== null && (
+    <Localized id="narraltiv-labels-score" attrs={{ title: true }}>
+      <span className={cn(styles.chip, styles.scoreChip)} title="PScore">
+        PScore
+        <span className={styles.confidence}>
+          {/* One decimal: the thresholds are 6.2 % and 98.8 %. */}
+          {new Intl.NumberFormat(locales, {
+            maximumFractionDigits: 1,
+          }).format(score.confidence * 100)}{" "}
+          %
+        </span>
+      </span>
+    </Localized>
   );
-  // Release recommendations stay off until the sample backs a rule.
-  const release = false;
   const badge = (reject || release) && (
     <Localized
       id={
@@ -53,7 +71,14 @@ const LabelChips: FunctionComponent<Props> = ({ labels, taxonomy }) => {
     </Localized>
   );
   if (shown.length === 0) {
-    return badge ? <div className={styles.chips}>{badge}</div> : null;
+    return badge || scoreChip ? (
+      <div className={styles.chips}>
+        <div className={styles.chipRow}>
+          {badge}
+          {scoreChip}
+        </div>
+      </div>
+    ) : null;
   }
   const current = shown.find(({ label }) => label.code === open);
   return (
@@ -86,6 +111,7 @@ const LabelChips: FunctionComponent<Props> = ({ labels, taxonomy }) => {
             )}
           </button>
         ))}
+        {scoreChip}
       </div>
       {current && (
         <div className={styles.reason}>

@@ -208,24 +208,11 @@ export interface CommentLabel {
 export const REJECT_CODE = "__reject";
 export const RELEASE_CODE = "__release";
 
-/** narraltiv: lanes that recommend rejection, as one $or filter (null if none). */
-function rejectFilter(taxonomy: ModerationLabelSetting[]) {
-  const lanes = taxonomy.filter(
-    (l) => l.enabled && typeof l.rejectFrom === "number"
-  );
-  if (lanes.length === 0) {
-    return null;
-  }
-  return {
-    $or: lanes.map((l) => ({
-      labels: {
-        $elemMatch: {
-          code: l.code,
-          confidence: { $gte: (l.rejectFrom as number) / 100 },
-        },
-      },
-    })),
-  };
+/** narraltiv: Paul's score label; its category is the route (release, human, reject). */
+export const SCORE_CODE = "tsp_score";
+
+function scoreRoute(route: "release" | "reject") {
+  return { labels: { $elemMatch: { code: SCORE_CODE, categories: route } } };
 }
 
 /**
@@ -254,11 +241,10 @@ export function labelFilter(
     return { labels: { $not: { $elemMatch: { code: { $nin: hidden } } } } };
   }
   if (label === REJECT_CODE) {
-    return rejectFilter(taxonomy) ?? { _id: { $exists: false } };
+    return scoreRoute("reject");
   }
   if (label === RELEASE_CODE) {
-    // Release recommendations stay off until the sample backs a rule.
-    return { _id: { $exists: false } };
+    return scoreRoute("release");
   }
   const range = /^(.+):(\d{1,3})-(\d{1,3})$/.exec(label);
   if (range) {
