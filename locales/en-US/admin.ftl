@@ -1134,6 +1134,7 @@ moderate-toxicityLabel-unlikely = Unlikely <score></score>
 moderate-toxicityLabel-maybe = Maybe <score></score>
 
 moderate-linkDetails-label = Copy link to this comment
+narraltiv-linkDetails-label = Open this comment
 moderate-in-stream-link-copy = In Stream
 moderate-in-moderation-link-copy = In Moderation
 
