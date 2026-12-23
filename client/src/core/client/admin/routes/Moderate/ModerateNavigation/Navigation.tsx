@@ -4,9 +4,10 @@ import key from "keymaster";
 import { isNumber } from "lodash";
 import React, { FunctionComponent, useEffect, useMemo } from "react";
 
-import { HOTKEYS } from "coral-admin/constants";
+import { useHotkeys } from "coral-admin/hotkeys";
 import { SectionFilter } from "coral-common/common/lib/section";
 import { getModerationLink } from "coral-framework/helpers";
+import { useCoralContext } from "coral-framework/lib/bootstrap";
 import {
   CheckDoubleIcon,
   CheckIcon,
@@ -56,8 +57,10 @@ const Navigation: FunctionComponent<Props> = ({
     ];
   }, [storyID, siteID, section]);
 
+  const { window } = useCoralContext();
+  const hotkeys = useHotkeys(window);
   useEffect(() => {
-    key(HOTKEYS.SWITCH_QUEUE, () => {
+    key(hotkeys.SWITCH_QUEUE, () => {
       const current = match.location.pathname;
       const index = moderationLinks.indexOf(current);
       if (index >= 0) {
@@ -74,12 +77,12 @@ const Navigation: FunctionComponent<Props> = ({
       });
     }
     return () => {
-      key.unbind(HOTKEYS.SWITCH_QUEUE);
+      key.unbind(hotkeys.SWITCH_QUEUE);
       for (let i = 0; i < moderationLinks.length; i++) {
         key.unbind(`${i + 1}`);
       }
     };
-  }, [match, moderationLinks, router]);
+  }, [match, moderationLinks, router, hotkeys]);
 
   return (
     <SubBarNavigation>

@@ -1,5 +1,5 @@
 /* narraltiv: dark header; header widgets read --app-bar-ink. */
-$mainNavBackgroundDefaultColor: #1c1c1c;
+$mainNavBackgroundDefaultColor: #535353;
 
 .root {
   --app-bar-ink: #cfcfcf;

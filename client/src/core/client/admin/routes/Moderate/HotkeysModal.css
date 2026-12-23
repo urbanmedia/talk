@@ -50,3 +50,37 @@ $hotkeys-modal-snippet-border: var(--palette-grey-400);
   display: inline-block;
   line-height: 1;
 }
+
+/* narraltiv: editable keys */
+.hotKeyEdit {
+  min-width: 24px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.hotKeyEdit:hover {
+  border-color: var(--palette-grey-500);
+}
+
+.hotKeyEdit:focus-visible,
+.hotKeyEditing {
+  outline: 2px solid var(--palette-grey-500);
+  outline-offset: 1px;
+}
+
+.hint {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-2);
+  color: var(--palette-text-100);
+}
+
+.reset {
+  border: 1px solid var(--palette-grey-400);
+  border-radius: 8px;
+  background: none;
+  padding: 4px 10px;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-2);
+  color: var(--palette-text-500);
+  cursor: pointer;
+}

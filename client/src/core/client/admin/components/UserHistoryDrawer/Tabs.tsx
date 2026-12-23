@@ -29,7 +29,7 @@ interface Props {
 }
 
 const UserHistoryTabs: FunctionComponent<Props> = ({ userID, setUserID }) => {
-  const [currentTab, setCurrentTab] = useState<UserTabs>("NOTES");
+  const [currentTab, setCurrentTab] = useState<UserTabs>("ALL_COMMENTS");
 
   const onTabChanged = useCallback(
     (tab: UserTabs) => {

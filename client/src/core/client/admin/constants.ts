@@ -9,8 +9,8 @@ export const HOTKEYS = {
   BAN: "b",
   SEARCH: "ctrl+f",
   GUIDE: "shift+/",
-  // narraltiv: tabs of the context panel
-  CONTEXT_TAB: "1",
-  ARTICLE_TAB: "2",
+  // narraltiv: tabs of the context panel (left hand; 1-6 switch queues)
+  CONTEXT_TAB: "y",
+  ARTICLE_TAB: "x",
 };
 export const MOD_QUEUE_SORT_ORDER = "v1:modQueueSortOrder";

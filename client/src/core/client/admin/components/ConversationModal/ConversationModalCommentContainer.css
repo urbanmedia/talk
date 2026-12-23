@@ -75,8 +75,7 @@ $conversationModalCommentText: var(--palette-text-500);
 
 .panelActions > * {
   display: flex;
-  flex: 1 1 96px;
-  min-width: 0;
+  flex: none;
 }
 
 .panelButton {
@@ -84,7 +83,7 @@ $conversationModalCommentText: var(--palette-text-500);
   align-items: center;
   justify-content: center;
   gap: 6px;
-  width: 100%;
+  width: 140px;
   height: 36px;
   padding: 0 var(--spacing-2);
   border: 2px solid transparent;
@@ -110,7 +109,7 @@ $conversationModalCommentText: var(--palette-text-500);
 }
 
 .panelButton:focus-visible {
-  outline: 2px solid var(--palette-primary-500);
+  outline: 2px solid var(--palette-grey-500);
   outline-offset: 2px;
 }
 

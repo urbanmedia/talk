@@ -13,7 +13,7 @@ import AutoLoadMore from "coral-admin/components/AutoLoadMore";
 import ContextPanel from "coral-admin/components/ConversationPanel/ContextPanel";
 import ModerateCardContainer from "coral-admin/components/ModerateCard";
 import UserHistoryDrawer from "coral-admin/components/UserHistoryDrawer";
-import { HOTKEYS } from "coral-admin/constants";
+import { useHotkeys } from "coral-admin/hotkeys";
 import useMemoizer from "coral-framework/hooks/useMemoizer";
 import { useCoralContext } from "coral-framework/lib/bootstrap";
 import { Button, Flex, HorizontalGutter } from "coral-ui/components/v2";
@@ -96,7 +96,8 @@ const Queue: FunctionComponent<Props> = ({
     setSingleView(!singleView);
   }, [singleView]);
 
-  useHotkey(HOTKEYS.ZEN, toggleView);
+  const hotkeys = useHotkeys(window);
+  useHotkey(hotkeys.ZEN, toggleView);
 
   // Turn into ref, so we can use them in the callback without
   // creating a new callback when following variables changes.

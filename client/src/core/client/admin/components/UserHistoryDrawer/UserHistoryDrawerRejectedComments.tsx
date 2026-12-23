@@ -31,7 +31,7 @@ const UserHistoryDrawerRejectedComments: FunctionComponent<Props> = ({
   viewer,
   relay,
 }) => {
-  const [loadMore, isLoadingMore] = useLoadMore(relay, 5);
+  const [loadMore, isLoadingMore] = useLoadMore(relay, 10);
 
   const onLoadMore = useCallback(() => {
     if (!loadMore || isLoadingMore) {
@@ -75,6 +75,7 @@ const UserHistoryDrawerRejectedComments: FunctionComponent<Props> = ({
             hideUsername
             showStoryInfo
             mini
+            decisionPlacement="stacked"
           />
           {
             // Don't show horizontal rule after last comment
@@ -115,7 +116,7 @@ const enhanced = withPaginationContainer<
     user: graphql`
       fragment UserHistoryDrawerRejectedComments_user on User
       @argumentDefinitions(
-        count: { type: "Int", defaultValue: 5 }
+        count: { type: "Int", defaultValue: 10 }
         cursor: { type: "Cursor" }
       ) {
         email
