@@ -35,6 +35,54 @@ $moderate-background: #f2f2f2;
   /* No line under the bar: the red tab underline is its lower edge. */
   border-bottom: 0;
   color: var(--sub-bar-ink);
+  position: relative;
+}
+
+.subBar.subBar > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* narraltiv: the header's loading sheen continues through this bar (same gradient, fixed to the viewport). */
+.subBar.subBar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    rgba(206, 0, 0, 0) 35%,
+    rgba(206, 0, 0, 0.28) 45%,
+    rgba(255, 140, 140, 0.38) 50%,
+    rgba(206, 0, 0, 0.28) 55%,
+    rgba(206, 0, 0, 0) 65%
+  );
+  background-size: 250% 100%;
+  background-position: 130% 0;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+}
+
+:global(.narraltiv-loading) .subBar.subBar::after {
+  opacity: 1;
+  animation: narraltivSheen 1.8s ease-in-out infinite;
+}
+
+@keyframes narraltivSheen {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -30% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.narraltiv-loading) .subBar.subBar::after {
+    animation: none;
+  }
 }
 
 .calloutText {

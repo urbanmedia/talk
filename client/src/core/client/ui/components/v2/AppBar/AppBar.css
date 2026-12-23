@@ -32,6 +32,8 @@ $mainNavBackgroundDefaultColor: #2a2a2a;
   background-size: 250% 100%;
   background-position: 130% 0;
   background-repeat: no-repeat;
+  /* Viewport-relative, so the sheen runs on through the queue bar below. */
+  background-attachment: fixed;
   opacity: 0;
   transition: opacity 300ms ease-out;
 }
