@@ -32,7 +32,8 @@ $moderate-background: #f2f4f7;
 
   /* narraltiv: TSP logo and text colour */
   background-color: #2a2a2a;
-  border-bottom-color: #2a2a2a;
+  /* No line under the bar: the red tab underline is its lower edge. */
+  border-bottom: 0;
   color: var(--sub-bar-ink);
 }
 
