@@ -11,22 +11,12 @@
 .root {
 }
 
-/* Brand block: logo, divider, product name on the logo's baseline; extra space before the menu. */
+/* Brand block: logo on the menu baseline, product name set below it without adding height. */
 .logoContainer {
   position: relative;
-  display: flex;
-  align-items: flex-end;
-  gap: 12px;
-  margin-right: 24px;
-  /* Lift the block onto the menu's text baseline. */
   top: -2px;
+  margin-right: 32px;
   color: #fff;
-}
-
-.brandDivider {
-  width: 1px;
-  height: 18px;
-  background: rgba(255, 255, 255, 0.35);
 }
 
 .brand {
@@ -35,10 +25,18 @@
   height: auto;
 }
 
+/* Small caps line, tracked to the logo's width. */
 .brandSub {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 3px);
+  width: 128px;
   font-family: var(--font-family-primary);
-  font-size: 12px;
+  font-size: 8.5px;
+  font-weight: var(--font-weight-primary-semi-bold);
   line-height: 1;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
   color: #cdcdcd;
   white-space: nowrap;
 }

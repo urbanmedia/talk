@@ -33,7 +33,6 @@ const Main: FunctionComponent<Props> = ({ children, viewer, settings }) => (
         {/* narraltiv: Tagesspiegel brand instead of the Coral logo. */}
         <div className={styles.logoContainer}>
           <TagesspiegelLogo className={styles.brand} />
-          <span className={styles.brandDivider} aria-hidden="true" />
           <Localized id="narraltiv-brand-subtitle">
             <span className={styles.brandSub}>Community-Management</span>
           </Localized>
