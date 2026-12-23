@@ -553,6 +553,20 @@ export const Mutation: Required<GQLMutationTypeResolver<void>> = {
     user: await ctx.mutators.Users.updateAITraining(input),
     clientMutationId: input.clientMutationId,
   }),
+  updateReplyStyle: async (source, { input }, ctx) => ({
+    user: await ctx.mutators.Users.updateReplyStyle(input),
+    clientMutationId: input.clientMutationId,
+  }),
+  suggestReplies: async (source, { input }, ctx) => {
+    const { id, suggestions } = await ctx.mutators.ReplySuggestions.suggest(
+      input
+    );
+    return { id, suggestions, clientMutationId: input.clientMutationId };
+  },
+  logReplySuggestionEvent: async (source, { input }, ctx) => {
+    await ctx.mutators.ReplySuggestions.logEvent(input);
+    return { clientMutationId: input.clientMutationId };
+  },
   updateBio: async (source, { input }, ctx) => ({
     user: await ctx.mutators.Users.updateBio(input),
     clientMutationId: input.clientMutationId,

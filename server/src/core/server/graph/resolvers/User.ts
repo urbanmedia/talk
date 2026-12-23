@@ -3,6 +3,7 @@ import { GraphQLResolveInfo } from "graphql";
 import GraphContext from "coral-server/graph/context";
 import * as user from "coral-server/models/user";
 import { roleIsStaff } from "coral-server/models/user/helpers";
+import { replySuggestionsEnabled } from "coral-server/services/narraltiv/replySuggestions";
 
 import {
   GQLUser,
@@ -95,6 +96,8 @@ export const User: GQLUserTypeResolver<user.User> = {
   },
   mediaSettings: ({ mediaSettings = {} }) => mediaSettings,
   aiTraining: ({ aiTraining }) => aiTraining !== false,
+  replySuggestions: (u, input, ctx) => replySuggestionsEnabled(ctx.config, u),
+  replyStyle: ({ narraltiv }) => narraltiv?.replyStyle || null,
   hasNewNotifications: ({ lastSeenNotificationDate }, input, ctx) => {
     if (!ctx.user) {
       return false;

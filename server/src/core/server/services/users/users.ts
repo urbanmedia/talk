@@ -102,6 +102,7 @@ import {
   updateUserMembershipScopes,
   updateUserModerationScopes,
   updateUserPassword,
+  updateUserReplyStyle,
   updateUserRole,
   updateUserSSOProfileID,
   updateUserUsername,
@@ -2530,6 +2531,31 @@ export async function updateAITraining(
     tenant.id,
     user.id,
     aiTraining
+  );
+
+  const cacheAvailable = await cache.available(tenant.id);
+  if (cacheAvailable) {
+    await cache.users.update(updatedUser);
+  }
+
+  return updatedUser;
+}
+
+/** narraltiv: style prompts longer than this are cut. */
+export const REPLY_STYLE_MAX_LENGTH = 4000;
+
+export async function updateReplyStyle(
+  mongo: MongoContext,
+  cache: DataCache,
+  tenant: Tenant,
+  user: User,
+  replyStyle: string
+) {
+  const updatedUser = await updateUserReplyStyle(
+    mongo,
+    tenant.id,
+    user.id,
+    replyStyle.trim().slice(0, REPLY_STYLE_MAX_LENGTH)
   );
 
   const cacheAvailable = await cache.available(tenant.id);

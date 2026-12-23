@@ -529,6 +529,19 @@ const config = convict({
     default: "",
     env: "EXTERNAL_NOTIFICATIONS_API_KEY",
   },
+  narraltiv_labeller_url: {
+    doc: "narraltiv: labeller base URL for reply suggestions; empty disables them.",
+    format: String,
+    default: "",
+    env: "NARRALTIV_LABELLER_URL",
+  },
+  narraltiv_labeller_secret: {
+    doc: "narraltiv: HMAC secret for labeller requests; empty disables them.",
+    format: String,
+    default: "",
+    env: "NARRALTIV_LABELLER_SECRET",
+    sensitive: true,
+  },
 });
 
 export type Config = typeof config;

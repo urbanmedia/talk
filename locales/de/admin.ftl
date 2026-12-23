@@ -103,6 +103,22 @@ narraltiv-aiTraining-off =
     .title = KI-Training aus: Deine Entscheidungen werden nicht fürs Training genutzt. Klicken zum Einschalten.
     .aria-label = KI-Training: aus
 
+## narraltiv: Antwortvorschläge (versteckt)
+
+narraltiv-userMenu-replyStyle = Antwortstil
+narraltiv-replyStyle-title = Antwortstil
+narraltiv-replyStyle-description = Ton, Anrede, Grußformel, Länge. Leer lassen für den Standardstil.
+narraltiv-replyStyle-cancel = Abbrechen
+narraltiv-replyStyle-save = Speichern
+narraltiv-replyStyle-error = Speichern hat nicht geklappt.
+narraltiv-replySuggestions-suggest = Antwort vorschlagen
+narraltiv-replySuggestions-loading = Vorschläge werden geschrieben…
+narraltiv-replySuggestions-error = Vorschläge konnten nicht geladen werden.
+narraltiv-replySuggestions-empty = Keine Vorschläge.
+narraltiv-replySuggestions-copy = Kopieren
+narraltiv-replySuggestions-copied = Kopiert
+narraltiv-replySuggestions-open = Im Kommentarbereich öffnen
+
 ## Allgemein
 
 general-notAvailable = Nicht verfügbar

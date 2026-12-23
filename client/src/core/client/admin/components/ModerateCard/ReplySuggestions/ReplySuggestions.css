@@ -1,0 +1,86 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  font-family: var(--font-family-primary);
+}
+
+.textButton,
+.action {
+  align-self: flex-start;
+  padding: 2px 6px;
+  margin-left: -6px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: #2a2a2a;
+  font-family: var(--font-family-primary);
+  font-size: var(--mod-fs-s, 12px);
+  font-weight: var(--font-weight-primary-semi-bold);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.textButton:hover,
+.action:hover {
+  background: #f1f1f1;
+  color: #1c1c1c;
+}
+
+.textButton:focus-visible,
+.action:focus-visible {
+  outline: 2px solid #2a2a2a;
+  outline-offset: 1px;
+}
+
+.textButton:disabled {
+  color: #8a8a8a;
+  cursor: default;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  color: #2a2a2a;
+  font-size: var(--mod-fs-s, 12px);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: var(--spacing-2) var(--spacing-3);
+  border: 1px solid #dcdcdc;
+  border-radius: 8px;
+  background: #fafafa;
+}
+
+.strategy {
+  color: #2a2a2a;
+  font-size: var(--mod-fs-s, 12px);
+  font-weight: var(--font-weight-primary-semi-bold);
+}
+
+.text {
+  margin: var(--spacing-1) 0 var(--spacing-2);
+  color: #1c1c1c;
+  font-size: var(--mod-fs-m, 14px);
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.actions {
+  display: flex;
+  gap: var(--spacing-3);
+}
+
+.actions .action {
+  margin-left: 0;
+}

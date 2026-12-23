@@ -701,6 +701,15 @@ export interface User extends TenantResource {
    * training. Absent means true.
    */
   aiTraining?: boolean;
+
+  /**
+   * narraltiv: replySuggestions is set by hand in Mongo; replyStyle is the
+   * user's style prompt for reply suggestions.
+   */
+  narraltiv?: {
+    replySuggestions?: boolean;
+    replyStyle?: string;
+  };
 }
 
 export function hashPassword(password: string): Promise<string> {
@@ -3371,6 +3380,26 @@ export async function updateUserAITraining(
     .findOneAndUpdate(
       { id, tenantID },
       { $set: { aiTraining } },
+      { returnDocument: "after" }
+    );
+  if (!result) {
+    throw new UserNotFoundError(id);
+  }
+
+  return result;
+}
+
+export async function updateUserReplyStyle(
+  mongo: MongoContext,
+  tenantID: string,
+  id: string,
+  replyStyle: string
+) {
+  const result = await mongo
+    .users()
+    .findOneAndUpdate(
+      { id, tenantID },
+      { $set: { "narraltiv.replyStyle": replyStyle } },
       { returnDocument: "after" }
     );
   if (!result) {
