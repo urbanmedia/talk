@@ -11,6 +11,8 @@ $mainNavBackgroundDefaultColor: #2a2a2a;
   color: var(--app-bar-ink);
   /* TSP red as a thin brand line, like the top of tagesspiegel.de. */
   border-top: 3px solid #ce0000;
+  /* Menus opened here (user menu) drop over the search and queue bars. */
+  z-index: 3;
 }
 
 
