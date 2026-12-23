@@ -302,3 +302,8 @@
   justify-content: flex-start;
   gap: 2px;
 }
+
+/* Paragraphs from the translation (blank lines) stay visible. */
+.infoBody {
+  white-space: pre-line;
+}

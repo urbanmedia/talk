@@ -222,7 +222,9 @@ const LabelFilterBar: FunctionComponent<Props> = ({
               }
               body={
                 <Localized id="narraltiv-recommendations-scoreInfo-body">
-                  <span>Recommendations come from Paul's model.</span>
+                  <span className={styles.infoBody}>
+                    Recommendations come from Paul's model.
+                  </span>
                 </Localized>
               }
               button={({ toggleVisibility, ref }) => (
