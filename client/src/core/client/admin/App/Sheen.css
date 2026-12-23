@@ -1,0 +1,51 @@
+/*
+ * narraltiv: red sheen across all dark header bars (marked data-sheen), see headerSheen.ts.
+ * The gradient is fixed to the viewport, so the bars show one continuous band.
+ */
+:global([data-sheen]) {
+  position: relative;
+  isolation: isolate;
+}
+
+:global([data-sheen])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* Above the bar's background, below its content. */
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    rgba(206, 0, 0, 0) 35%,
+    rgba(206, 0, 0, 0.28) 45%,
+    rgba(255, 140, 140, 0.38) 50%,
+    rgba(206, 0, 0, 0.28) 55%,
+    rgba(206, 0, 0, 0) 65%
+  );
+  background-size: 250% 100%;
+  background-position: 130% 0;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+}
+
+:global(.narraltiv-sheen [data-sheen])::after {
+  opacity: 1;
+  animation: sheen 1.8s ease-in-out 1 forwards;
+}
+
+@keyframes sheen {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -30% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.narraltiv-sheen [data-sheen])::after {
+    animation: none;
+  }
+}

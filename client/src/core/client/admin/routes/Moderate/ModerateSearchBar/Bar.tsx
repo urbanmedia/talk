@@ -82,6 +82,7 @@ const Bar: FunctionComponent<Props> = ({
     <Localized id="moderate-searchBar-comboBox" attrs={{ "aria-label": true }}>
       <SubBar
         className={styles.root}
+        data-sheen
         data-testid="moderate-searchBar-container"
         role="combobox"
         aria-owns="moderate-searchBar-listBox"

@@ -1,6 +1,8 @@
 @import "./variables.css";
 
 .root {
+  /* narraltiv: the search results drop over the queue bar below. */
+  z-index: 2;
   height: calc(6 * var(--mini-unit));
   background-color: $story-search-background;
   margin-top: -1px;

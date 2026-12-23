@@ -109,7 +109,11 @@ const Moderate: FunctionComponent<Props> = ({
           />
         }
       />
-      <SubBar data-testid="moderate-tabBar-container" className={styles.subBar}>
+      <SubBar
+        data-sheen
+        data-testid="moderate-tabBar-container"
+        className={styles.subBar}
+      >
         <ModerateNavigationContainer
           moderationQueues={moderationQueues}
           story={story}

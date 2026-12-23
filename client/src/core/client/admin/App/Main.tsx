@@ -17,6 +17,7 @@ import Version from "./Version";
 import TagesspiegelLogo from "./TagesspiegelLogo";
 
 import styles from "./Main.css";
+import "./Sheen.css";
 
 interface Props {
   viewer: PropTypesOf<typeof UserMenuContainer>["viewer"] &
@@ -28,7 +29,7 @@ interface Props {
 
 const Main: FunctionComponent<Props> = ({ children, viewer, settings }) => (
   <div className={styles.root}>
-    <AppBar gutterBegin gutterEnd>
+    <AppBar gutterBegin gutterEnd data-sheen>
       <Begin itemGutter="double">
         {/* narraltiv: Tagesspiegel brand instead of the Coral logo. */}
         <div className={styles.logoContainer}>
