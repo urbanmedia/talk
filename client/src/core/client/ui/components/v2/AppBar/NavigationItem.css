@@ -29,7 +29,7 @@ $main-nav-strong-text: var(--app-bar-ink-strong, var(--palette-text-500));
 
 .active {
   font-weight: var(--font-weight-primary-bold);
-  border-bottom-color: $main-nav-strong-text;
+  border-bottom-color: #ce0000;
   color: $main-nav-strong-text;
 
   &:hover {

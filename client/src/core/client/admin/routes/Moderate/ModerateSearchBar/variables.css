@@ -1,5 +1,5 @@
 /* narraltiv: dark band below the header, as in mockup A. */
-$story-search-background: #535353;
+$story-search-background: #2a2a2a;
 
 $story-search-story-title: var(--palette-text-900);
 $story-search-story-detail: var(--palette-text-100);

@@ -26,13 +26,13 @@ $moderate-background: #f2f4f7;
 .subBar.subBar {
   --sub-bar-ink: #cfcfcf;
   --sub-bar-ink-active: #ffffff;
-  --sub-bar-underline: #ffffff;
+  --sub-bar-underline: #ce0000;
   --counter-background: rgba(255, 255, 255, 0.14);
   --counter-ink: #ffffff;
 
-  /* narraltiv: TSP secondary text grey */
-  background-color: #535353;
-  border-bottom-color: #535353;
+  /* narraltiv: TSP logo and text colour */
+  background-color: #2a2a2a;
+  border-bottom-color: #2a2a2a;
   color: var(--sub-bar-ink);
 }
 
