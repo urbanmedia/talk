@@ -35,7 +35,7 @@ const UserHistoryDrawerAllComments: FunctionComponent<Props> = ({
   relay,
   setUserID,
 }) => {
-  const [loadMore, isLoadingMore] = useLoadMore(relay, 5);
+  const [loadMore, isLoadingMore] = useLoadMore(relay, 10);
 
   const [{ archivingEnabled, autoArchiveOlderThanMs }] =
     useLocal<UserHistoryDrawerAllCommentsLocal>(graphql`
@@ -88,6 +88,7 @@ const UserHistoryDrawerAllComments: FunctionComponent<Props> = ({
             hideUsername
             showStoryInfo
             mini
+            decisionPlacement="stacked"
             onUsernameClicked={setUserID}
           />
           {
@@ -128,7 +129,7 @@ const enhanced = withPaginationContainer<
     user: graphql`
       fragment UserHistoryDrawerAllComments_user on User
       @argumentDefinitions(
-        count: { type: "Int", defaultValue: 5 }
+        count: { type: "Int", defaultValue: 10 }
         cursor: { type: "Cursor" }
       ) {
         username

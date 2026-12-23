@@ -11,7 +11,8 @@ import React, {
 } from "react";
 
 import { MediaContainer } from "coral-admin/components/MediaContainer";
-import { HOTKEYS } from "coral-admin/constants";
+import { useHotkeys } from "coral-admin/hotkeys";
+import { useCoralContext } from "coral-framework/lib/bootstrap";
 import { GQLWordlistMatch } from "coral-framework/schema";
 import { PropTypesOf } from "coral-framework/types";
 import {
@@ -165,6 +166,8 @@ const ModerateCard: FunctionComponent<Props> = ({
   trainingToggle,
 }) => {
   const div = useRef<HTMLDivElement>(null);
+  const { window } = useCoralContext();
+  const hotkeys = useHotkeys(window);
 
   useEffect(() => {
     if (selected) {
@@ -174,16 +177,16 @@ const ModerateCard: FunctionComponent<Props> = ({
 
   useEffect(() => {
     if (selectNext) {
-      key(HOTKEYS.NEXT, id, selectNext);
+      key(hotkeys.NEXT, id, selectNext);
     }
     if (selectPrev) {
-      key(HOTKEYS.PREV, id, selectPrev);
+      key(hotkeys.PREV, id, selectPrev);
     }
     if (onBan) {
-      key(HOTKEYS.BAN, id, onBan);
+      key(hotkeys.BAN, id, onBan);
     }
-    key(HOTKEYS.APPROVE, id, onApprove);
-    key(HOTKEYS.REJECT, id, onReject);
+    key(hotkeys.APPROVE, id, onApprove);
+    key(hotkeys.REJECT, id, onReject);
 
     return () => {
       // Remove all events that are set in the ${id} scope.
@@ -191,7 +194,7 @@ const ModerateCard: FunctionComponent<Props> = ({
     };
 
     return noop;
-  }, [id, selectNext, selectPrev, onBan, onApprove, onReject]);
+  }, [id, selectNext, selectPrev, onBan, onApprove, onReject, hotkeys]);
 
   useEffect(() => {
     if (selected && div && div.current) {
@@ -280,7 +283,7 @@ const ModerateCard: FunctionComponent<Props> = ({
               <span>Reject</span>
             </Localized>
           )}
-          <kbd className={styles.hotkey}>{HOTKEYS.REJECT}</kbd>
+          <kbd className={styles.hotkey}>{hotkeys.REJECT}</kbd>
         </button>
       )}
     </Popover>
@@ -304,7 +307,7 @@ const ModerateCard: FunctionComponent<Props> = ({
           <span>Approve</span>
         </Localized>
       )}
-      <kbd className={styles.hotkey}>{HOTKEYS.APPROVE}</kbd>
+      <kbd className={styles.hotkey}>{hotkeys.APPROVE}</kbd>
     </button>
   );
 

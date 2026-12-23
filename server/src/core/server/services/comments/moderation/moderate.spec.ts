@@ -12,7 +12,7 @@ import {
   createMockMongoContex,
   createMockRedis,
 } from "coral-server/test/mocks";
-import moderate, { Moderate, trainingFor } from "./moderate";
+import moderate, { aiSnapshot, Moderate, trainingFor } from "./moderate";
 
 import {
   GQLCOMMENT_STATUS,
@@ -143,5 +143,36 @@ describe("training", () => {
     expect(trainingFor(null, { aiTraining: false })).toBe(false);
     expect(trainingFor(false, { aiTraining: true })).toBe(false);
     expect(trainingFor(true, { aiTraining: false })).toBe(true);
+  });
+});
+
+describe("aiSnapshot", () => {
+  const source = { kind: "SERVICE" as const, name: "tsp-labeller" };
+  const createdAt = new Date();
+  it("keeps the PScore route and scored lanes", () => {
+    expect(
+      aiSnapshot([
+        {
+          code: "tsp_score",
+          confidence: 0.99,
+          categories: ["reject"],
+          source,
+          createdAt,
+        },
+        { code: "escalation", confidence: 0.6, source, createdAt },
+        { code: "sample_2212", source, createdAt },
+      ])
+    ).toEqual({
+      pscore: 0.99,
+      route: "reject",
+      lanes: [{ code: "escalation", confidence: 0.6 }],
+    });
+  });
+  it("is empty without labels", () => {
+    expect(aiSnapshot(undefined)).toEqual({
+      pscore: null,
+      route: null,
+      lanes: [],
+    });
   });
 });

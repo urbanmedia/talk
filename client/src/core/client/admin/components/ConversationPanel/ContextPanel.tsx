@@ -1,7 +1,8 @@
 import { Localized } from "@fluent/react/compat";
 import React, { FunctionComponent, useState } from "react";
 
-import { HOTKEYS } from "coral-admin/constants";
+import { useHotkeys } from "coral-admin/hotkeys";
+import { useCoralContext } from "coral-framework/lib/bootstrap";
 import { Tab, TabBar } from "coral-ui/components/v2";
 import { useHotkey } from "coral-ui/hooks";
 
@@ -23,8 +24,10 @@ const ContextPanel: FunctionComponent<Props> = ({
   onUsernameClicked,
 }) => {
   const [tab, setTab] = useState<ContextTab>("CONTEXT");
-  useHotkey(HOTKEYS.CONTEXT_TAB, () => setTab("CONTEXT"));
-  useHotkey(HOTKEYS.ARTICLE_TAB, () => setTab("ARTICLE"));
+  const { window } = useCoralContext();
+  const hotkeys = useHotkeys(window);
+  useHotkey(hotkeys.CONTEXT_TAB, () => setTab("CONTEXT"));
+  useHotkey(hotkeys.ARTICLE_TAB, () => setTab("ARTICLE"));
   return (
     <div className={styles.root}>
       <TabBar

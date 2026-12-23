@@ -76,6 +76,16 @@ export interface CommentModerationAction extends TenantResource {
    * training is true when this decision may be used for AI training.
    */
   training?: boolean;
+
+  /**
+   * narraltiv: AI hints on the comment when it was decided, so errors can be
+   * traced to the PScore, the lanes or the moderator.
+   */
+  ai?: {
+    pscore?: number | null;
+    route?: string | null;
+    lanes: Array<{ code: string; confidence: number | null }>;
+  };
 }
 
 export type CreateCommentModerationActionInput = Omit<

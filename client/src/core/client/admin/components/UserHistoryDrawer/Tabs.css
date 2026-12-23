@@ -1,14 +1,10 @@
 $indicator-dot: $colors-teal-500;
 
+/* narraltiv: no inner scroll box; the surrounding column or drawer scrolls. */
 .root {
-  height: 100%;
-
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  min-height: 0;
-
-  overflow: hidden;
 }
 
 .tabBar {
@@ -30,18 +26,12 @@ $indicator-dot: $colors-teal-500;
 
 .tabContent {
   flex: auto;
-  overflow: hidden;
 }
 
 .container {
-  height: calc(100% - var(--spacing-2) - var(--spacing-3));
-
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  min-height: 0;
-
-  overflow: hidden;
 
   margin-bottom: var(--spacing-2);
   margin-top: var(--spacing-3);
@@ -49,7 +39,6 @@ $indicator-dot: $colors-teal-500;
 
 .scrollable {
   overflow-x: hidden;
-  overflow-y: auto;
 }
 
 .redDot {

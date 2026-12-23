@@ -1,4 +1,5 @@
-$moderator-note-bg: var(--palette-grey-100);
+/* narraltiv: TSP's colour for marked comments, so notes stand out. */
+$moderator-note-bg: #f9f3d6;
 $moderator-note-body: var(--palette-text-500);
 $moderator-note-dot: var(--palette-text-100);
 $moderator-note-username: var(--palette-text-900);
@@ -9,7 +10,7 @@ $moderator-note-username: var(--palette-text-900);
 .body {
   font-family: var(--font-family-primary);
   font-size: var(--font-size-3);
-  font-weight: var(--font-weight-primary-regular);
+  font-weight: var(--font-weight-primary-semi-bold);
   line-height: 1.3;
   background-color: $moderator-note-bg;
   border-radius: 4px;

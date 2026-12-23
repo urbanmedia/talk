@@ -63,6 +63,11 @@
   box-shadow: var(--mod-shadow);
 }
 
+/* narraltiv: the user column scrolls as a whole, history included. */
+.userColumn {
+  overflow-y: auto;
+}
+
 /* The active card drives both side columns. */
 .slot {
   position: relative;

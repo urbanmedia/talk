@@ -3,11 +3,9 @@ $user-drawer-account-info: var(--palette-text-500);
 $user-drawer-divider: var(--palette-grey-300);
 $user-drawer-status-label: var(--palette-text-500);
 
+/* narraltiv: no own scroll box; the column or drawer around it scrolls. */
 .comments {
-  flex: auto;
-  overflow: auto;
-  /* narraltiv: keep the history usable when the column is short. */
-  min-height: 240px;
+  flex: none;
 }
 
 .close {

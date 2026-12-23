@@ -13,9 +13,11 @@ import {
   CreateCommentModerationActionInput,
 } from "coral-server/models/action/moderation/comment";
 import {
+  CommentLabel,
   getLatestRevision,
   hasRevision,
   retrieveComment,
+  SCORE_CODE,
   updateCommentStatus,
 } from "coral-server/models/comment";
 import { Tenant } from "coral-server/models/tenant";
@@ -26,6 +28,19 @@ import { updateAllCommentCounts } from "coral-server/stacks/helpers";
 export type Moderate = Omit<CreateCommentModerationActionInput, "storyID">;
 
 /** narraltiv: an explicit per-decision value wins, else the moderator's setting (absent = on). */
+/** narraltiv: PScore and lane labels at decision time (labels without a confidence are skipped). */
+export function aiSnapshot(labels?: CommentLabel[]) {
+  const scored = (labels || []).filter((l) => typeof l.confidence === "number");
+  const score = scored.find((l) => l.code === SCORE_CODE);
+  return {
+    pscore: score ? score.confidence : null,
+    route: score?.categories?.[0] ?? null,
+    lanes: scored
+      .filter((l) => l.code !== SCORE_CODE)
+      .map((l) => ({ code: l.code, confidence: l.confidence ?? null })),
+  };
+}
+
 export function trainingFor(
   requested: boolean | null | undefined,
   moderator: { aiTraining?: boolean }
@@ -130,6 +145,7 @@ export default async function moderate(
       ...rest,
       storyID: comment.storyID,
       ...(typeof training === "boolean" ? { training } : {}),
+      ai: aiSnapshot(comment.labels),
     },
     now,
     isArchived
