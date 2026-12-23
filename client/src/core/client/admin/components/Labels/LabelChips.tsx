@@ -21,6 +21,7 @@ interface Props {
   taxonomy: ReadonlyArray<ModerationLabel>;
 }
 
+// The PScore label (Paul's model).
 const SCORE_CODE = "tsp_score";
 
 /** narraltiv: AI labels on a card; a hint for the moderator, not a decision. */
@@ -33,7 +34,7 @@ const LabelChips: FunctionComponent<Props> = ({ labels, taxonomy }) => {
       ({ label, def }) => label.code !== SCORE_CODE && (!def || def.enabled)
     );
   const shown = all.slice(0, 2);
-  // Paul's score decides the recommendation; its category is the route.
+  // The PScore decides the recommendation; its category is the route.
   const score = labels.find((l) => l.code === SCORE_CODE);
   const route = score?.categories[0];
   const reject = route === "reject";

@@ -208,7 +208,7 @@ export interface CommentLabel {
 export const REJECT_CODE = "__reject";
 export const RELEASE_CODE = "__release";
 
-/** narraltiv: Paul's score label; its category is the route (release, human, reject). */
+/** narraltiv: PScore label; its category is the route (release, human, reject). */
 export const SCORE_CODE = "tsp_score";
 
 function scoreRoute(route: "release" | "reject") {
