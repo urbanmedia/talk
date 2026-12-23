@@ -1,5 +1,5 @@
 /*
- * narraltiv: red loading sheen across all dark header bars (marked data-sheen).
+ * narraltiv: red sheen across all dark header bars (marked data-sheen), see headerSheen.ts.
  * The gradient is fixed to the viewport, so the bars show one continuous band.
  */
 :global([data-sheen]) {
@@ -30,9 +30,9 @@
   transition: opacity 300ms ease-out;
 }
 
-:global(.narraltiv-loading [data-sheen])::after {
+:global(.narraltiv-sheen [data-sheen])::after {
   opacity: 1;
-  animation: sheen 1.8s ease-in-out infinite;
+  animation: sheen 1.8s ease-in-out 1 forwards;
 }
 
 @keyframes sheen {
@@ -45,7 +45,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :global(.narraltiv-loading [data-sheen])::after {
+  :global(.narraltiv-sheen [data-sheen])::after {
     animation: none;
   }
 }
