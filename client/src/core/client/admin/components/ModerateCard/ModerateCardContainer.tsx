@@ -41,6 +41,7 @@ import FeatureCommentMutation from "./FeatureCommentMutation";
 import getFrontendURL from "./getFrontendURL";
 import ModerateCard from "./ModerateCard";
 import ModeratedByContainer from "./ModeratedByContainer";
+import ReplySuggestions from "./ReplySuggestions";
 import TrainingToggle from "./TrainingToggle";
 import UnfeatureCommentMutation from "./UnfeatureCommentMutation";
 
@@ -431,6 +432,14 @@ const ModerateCardContainer: FunctionComponent<Props> = ({
               disabled={readOnly || !!comment.deleted}
             />
           }
+          replySuggestions={
+            viewer.replySuggestions && !mini && !comment.deleted ? (
+              <ReplySuggestions
+                commentID={comment.id}
+                frontendHref={getFrontendURL(comment.story.url, comment.id)}
+              />
+            ) : null
+          }
           hideUsername={hideUsername}
           deleted={comment.deleted ? comment.deleted : false}
           edited={comment.editing.edited}
@@ -604,6 +613,7 @@ const enhanced = withFragmentContainer<Props>({
       id
       role
       aiTraining
+      replySuggestions
       moderationScopes {
         scoped
         sites {

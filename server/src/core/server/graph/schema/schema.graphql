@@ -3622,6 +3622,17 @@ type User {
     @auth(roles: [ADMIN, MODERATOR], userIDField: "id")
 
   """
+  narraltiv: replySuggestions is true when the hidden reply suggestions are
+  enabled for this user (database flag) and the labeller is configured.
+  """
+  replySuggestions: Boolean! @auth(roles: [ADMIN], userIDField: "id")
+
+  """
+  narraltiv: replyStyle is the user's style prompt for reply suggestions.
+  """
+  replyStyle: String @auth(roles: [ADMIN], userIDField: "id")
+
+  """
   bio is a user-defined biography.
   """
   bio: String
@@ -8309,6 +8320,109 @@ type UpdateAITrainingPayload {
 }
 
 ##################
+# narraltiv: reply suggestions
+##################
+
+input UpdateReplyStyleInput {
+  """
+  replyStyle is the current User's style prompt; empty uses the default.
+  """
+  replyStyle: String!
+
+  """
+  clientMutationId is required for Relay support.
+  """
+  clientMutationId: String!
+}
+
+type UpdateReplyStylePayload {
+  """
+  user is the modified User.
+  """
+  user: User!
+
+  """
+  clientMutationId is required for Relay support.
+  """
+  clientMutationId: String!
+}
+
+input SuggestRepliesInput {
+  """
+  commentID is the Comment to suggest replies to.
+  """
+  commentID: ID!
+
+  """
+  clientMutationId is required for Relay support.
+  """
+  clientMutationId: String!
+}
+
+type ReplySuggestion {
+  """
+  strategy is a short name for the approach of this suggestion.
+  """
+  strategy: String!
+
+  """
+  text is the suggested reply.
+  """
+  text: String!
+}
+
+type SuggestRepliesPayload {
+  """
+  id identifies this request for logReplySuggestionEvent.
+  """
+  id: ID!
+
+  """
+  suggestions are the reply suggestions, usually two or three.
+  """
+  suggestions: [ReplySuggestion!]!
+
+  """
+  clientMutationId is required for Relay support.
+  """
+  clientMutationId: String!
+}
+
+enum REPLY_SUGGESTION_EVENT_KIND {
+  COPY
+  OPEN
+}
+
+input LogReplySuggestionEventInput {
+  """
+  id is the id returned by suggestReplies.
+  """
+  id: ID!
+
+  """
+  index is the position of the suggestion.
+  """
+  index: Int!
+
+  """
+  kind is what the moderator did with the suggestion.
+  """
+  kind: REPLY_SUGGESTION_EVENT_KIND!
+
+  """
+  clientMutationId is required for Relay support.
+  """
+  clientMutationId: String!
+}
+
+type LogReplySuggestionEventPayload {
+  """
+  clientMutationId is required for Relay support.
+  """
+  clientMutationId: String!
+}
+
+##################
 # updateBio
 ##################
 
@@ -11000,6 +11114,26 @@ type Mutation {
   """
   updateAITraining(input: UpdateAITrainingInput!): UpdateAITrainingPayload!
     @auth(roles: [ADMIN, MODERATOR])
+
+  """
+  narraltiv: updateReplyStyle sets the current user's reply style prompt.
+  """
+  updateReplyStyle(input: UpdateReplyStyleInput!): UpdateReplyStylePayload!
+    @auth(roles: [ADMIN, MODERATOR])
+
+  """
+  narraltiv: suggestReplies asks the labeller for reply suggestions. Posts
+  nothing.
+  """
+  suggestReplies(input: SuggestRepliesInput!): SuggestRepliesPayload!
+    @auth(roles: [ADMIN, MODERATOR])
+
+  """
+  narraltiv: logReplySuggestionEvent records a copy or open of a suggestion.
+  """
+  logReplySuggestionEvent(
+    input: LogReplySuggestionEventInput!
+  ): LogReplySuggestionEventPayload! @auth(roles: [ADMIN, MODERATOR])
 
   """
   updateBio will update the users bio.

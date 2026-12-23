@@ -4,6 +4,7 @@ import { Actions } from "./Actions";
 import { Comments } from "./Comments";
 import { DSAReports } from "./DSAReports";
 import { Redis } from "./Redis";
+import { ReplySuggestions } from "./ReplySuggestions";
 import { Settings } from "./Settings";
 import { Sites } from "./Sites";
 import { Stories } from "./Stories";
@@ -18,6 +19,7 @@ const root = (ctx: GraphContext) => ({
   Users: Users(ctx),
   Sites: Sites(ctx),
   Redis: Redis(ctx),
+  ReplySuggestions: ReplySuggestions(ctx),
 });
 
 export default root;

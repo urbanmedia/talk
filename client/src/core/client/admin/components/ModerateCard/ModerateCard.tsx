@@ -114,6 +114,8 @@ interface Props {
   decisionPlacement?: "aside" | "stacked" | "hidden";
   /** narraltiv: per-decision AI training exception, shown with the decision. */
   trainingToggle?: React.ReactNode;
+  /** narraltiv: hidden reply suggestions, only when enabled for the viewer. */
+  replySuggestions?: React.ReactNode;
 }
 
 const ModerateCard: FunctionComponent<Props> = ({
@@ -163,6 +165,7 @@ const ModerateCard: FunctionComponent<Props> = ({
   dsaFeaturesEnabled,
   decisionPlacement = "aside",
   trainingToggle,
+  replySuggestions,
 }) => {
   const div = useRef<HTMLDivElement>(null);
 
@@ -526,6 +529,7 @@ const ModerateCard: FunctionComponent<Props> = ({
                   </div>
                 </div>
               )}
+              {replySuggestions}
               <MarkersContainer
                 onUsernameClick={onUsernameClick}
                 comment={comment}

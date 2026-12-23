@@ -21,6 +21,7 @@ import styles from "./UserMenu.css";
 interface Props {
   username: string;
   onSignOut: React.EventHandler<React.MouseEvent>;
+  onReplyStyle?: () => void;
 }
 
 const UserMenu: FunctionComponent<Props> = (props) => (
@@ -50,6 +51,19 @@ const UserMenu: FunctionComponent<Props> = (props) => (
                 Report a Bug or Give Feedback
               </DropdownButton>
             </Localized>
+            {props.onReplyStyle && (
+              <Localized id="narraltiv-userMenu-replyStyle">
+                <DropdownButton
+                  onClick={() => {
+                    toggleVisibility();
+                    props.onReplyStyle!();
+                  }}
+                  blankAdornment
+                >
+                  Reply style
+                </DropdownButton>
+              </Localized>
+            )}
             <DropdownDivider />
             <Localized id="userMenu-signOut">
               <DropdownButton onClick={props.onSignOut} blankAdornment>

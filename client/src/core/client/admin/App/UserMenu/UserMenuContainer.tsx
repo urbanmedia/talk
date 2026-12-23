@@ -9,6 +9,7 @@ import {
 
 import { UserMenuContainer_viewer as ViewerData } from "coral-admin/__generated__/UserMenuContainer_viewer.graphql";
 
+import { ReplyStyleModal } from "../ReplyStyle";
 import UserMenu from "./UserMenu";
 
 interface Props {
@@ -16,14 +17,34 @@ interface Props {
   viewer: ViewerData | null;
 }
 
-class UserMenuContainer extends React.Component<Props> {
+interface State {
+  replyStyleOpen: boolean;
+}
+
+class UserMenuContainer extends React.Component<Props, State> {
+  public state: State = { replyStyleOpen: false };
   private handleSignOut = () => this.props.signOut();
+  private openReplyStyle = () => this.setState({ replyStyleOpen: true });
+  private closeReplyStyle = () => this.setState({ replyStyleOpen: false });
   public render() {
+    const { viewer } = this.props;
+    // narraltiv: hidden unless the viewer has the reply suggestions flag.
+    const replySuggestions = !!viewer?.replySuggestions;
     return (
-      <UserMenu
-        onSignOut={this.handleSignOut}
-        username={(this.props.viewer && this.props.viewer.username) || ""}
-      />
+      <>
+        <UserMenu
+          onSignOut={this.handleSignOut}
+          onReplyStyle={replySuggestions ? this.openReplyStyle : undefined}
+          username={(viewer && viewer.username) || ""}
+        />
+        {replySuggestions && (
+          <ReplyStyleModal
+            open={this.state.replyStyleOpen}
+            replyStyle={viewer?.replyStyle ?? null}
+            onClose={this.closeReplyStyle}
+          />
+        )}
+      </>
     );
   }
 }
@@ -33,6 +54,8 @@ const enhanced = withSignOutMutation(
     viewer: graphql`
       fragment UserMenuContainer_viewer on User {
         username
+        replySuggestions
+        replyStyle
       }
     `,
   })(UserMenuContainer)

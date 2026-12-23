@@ -43,6 +43,7 @@ import {
   updateMembershipScopes,
   updateModerationScopes,
   updatePassword,
+  updateReplyStyle,
   updateRole,
   updateSSOProfileID,
   updateUserBan,
@@ -89,6 +90,7 @@ import {
   GQLUpdateEmailNotificationSettingsInput,
   GQLUpdateInPageNotificationSettingsInput,
   GQLUpdatePasswordInput,
+  GQLUpdateReplyStyleInput,
   GQLUpdateSSOProfileIDInput,
   GQLUpdateUserAvatarInput,
   GQLUpdateUserBanInput,
@@ -265,6 +267,14 @@ export const Users = (ctx: GraphContext) => ({
       ctx.tenant,
       ctx.user!,
       input.aiTraining
+    ),
+  updateReplyStyle: async (input: GQLUpdateReplyStyleInput) =>
+    updateReplyStyle(
+      ctx.mongo,
+      ctx.cache,
+      ctx.tenant,
+      ctx.user!,
+      input.replyStyle
     ),
   updateBio: async (input: GQLUpdateBioInput) =>
     updateBio(ctx.mongo, ctx.cache, ctx.tenant, ctx.user!, input.bio),

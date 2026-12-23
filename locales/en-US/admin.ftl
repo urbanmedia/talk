@@ -2142,3 +2142,19 @@ narraltiv-aiTraining-on =
 narraltiv-aiTraining-off =
     .title = AI training off: your decisions are not used for training. Click to turn on.
     .aria-label = AI training: off
+
+## narraltiv: reply suggestions (hidden)
+
+narraltiv-userMenu-replyStyle = Reply style
+narraltiv-replyStyle-title = Reply style
+narraltiv-replyStyle-description = Tone, salutation, signature, length. Leave empty for the default style.
+narraltiv-replyStyle-cancel = Cancel
+narraltiv-replyStyle-save = Save
+narraltiv-replyStyle-error = Could not save.
+narraltiv-replySuggestions-suggest = Suggest reply
+narraltiv-replySuggestions-loading = Writing suggestions…
+narraltiv-replySuggestions-error = Could not load suggestions.
+narraltiv-replySuggestions-empty = No suggestions.
+narraltiv-replySuggestions-copy = Copy
+narraltiv-replySuggestions-copied = Copied
+narraltiv-replySuggestions-open = Open in comment section
