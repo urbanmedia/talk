@@ -35,7 +35,7 @@ const Main: FunctionComponent<Props> = ({ children, viewer, settings }) => (
           <TagesspiegelLogo className={styles.brand} />
           <Localized id="narraltiv-brand-subtitle">
             <span className={styles.brandSub}>
-              Community-Management · powered by Coral
+              Community-Management
             </span>
           </Localized>
         </div>
