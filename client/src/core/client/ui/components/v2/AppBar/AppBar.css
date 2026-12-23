@@ -11,57 +11,10 @@ $mainNavBackgroundDefaultColor: #2a2a2a;
   color: var(--app-bar-ink);
   /* TSP red as a thin brand line, like the top of tagesspiegel.de. */
   border-top: 3px solid #ce0000;
-  position: relative;
-  overflow: hidden;
 }
 
-/* narraltiv: red sheen sweeping across the header while data loads. */
-.root::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    105deg,
-    rgba(206, 0, 0, 0) 35%,
-    rgba(206, 0, 0, 0.28) 45%,
-    rgba(255, 140, 140, 0.38) 50%,
-    rgba(206, 0, 0, 0.28) 55%,
-    rgba(206, 0, 0, 0) 65%
-  );
-  background-size: 250% 100%;
-  background-position: 130% 0;
-  background-repeat: no-repeat;
-  /* Viewport-relative, so the sheen runs on through the queue bar below. */
-  background-attachment: fixed;
-  opacity: 0;
-  transition: opacity 300ms ease-out;
-}
-
-:global(.narraltiv-loading) .root::after {
-  opacity: 1;
-  animation: narraltivSheen 1.8s ease-in-out infinite;
-}
-
-@keyframes narraltivSheen {
-  from {
-    background-position: 130% 0;
-  }
-  to {
-    background-position: -30% 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :global(.narraltiv-loading) .root::after {
-    animation: none;
-  }
-}
 
 .container {
-  /* Above the loading glow. */
-  position: relative;
-  z-index: 1;
   max-width: 1280px;
   margin: 0 auto;
   height: calc(8 * var(--mini-unit));
