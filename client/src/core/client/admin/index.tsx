@@ -5,6 +5,7 @@ import { createManaged } from "coral-framework/lib/bootstrap";
 
 import App from "./App";
 import Head from "./Head";
+import trackGraphQLLoading from "./loadingIndicator";
 import { initLocalState } from "./local";
 import localesData from "./locales";
 
@@ -12,6 +13,8 @@ import localesData from "./locales";
 import "coral-ui/theme/admin.css";
 
 async function main() {
+  // eslint-disable-next-line no-restricted-globals
+  trackGraphQLLoading(window);
   const ManagedCoralContextProvider = await createManaged({
     initLocalState,
     localesData,
