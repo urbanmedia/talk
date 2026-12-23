@@ -1,26 +1,25 @@
 /**
- * narraltiv: marks <html> with "narraltiv-loading" during every GraphQL
- * request, for at least MIN_MS so even quick requests show one full sheen.
+ * narraltiv: marks <html> with "narraltiv-loading" only while GraphQL requests
+ * run longer than DELAY_MS, so the header sheen shows real waits, not every click.
  */
-const MIN_MS = 1800;
+const DELAY_MS = 600;
 const CLASS = "narraltiv-loading";
 
 export default function trackGraphQLLoading(window: Window) {
   const original = window.fetch.bind(window);
   const root = window.document.documentElement;
   let pending = 0;
-  let shownAt = 0;
   let timer: number | null = null;
 
   const start = () => {
     pending++;
-    if (timer !== null) {
-      window.clearTimeout(timer);
-      timer = null;
-    }
-    if (!root.classList.contains(CLASS)) {
-      root.classList.add(CLASS);
-      shownAt = Date.now();
+    if (timer === null && !root.classList.contains(CLASS)) {
+      timer = window.setTimeout(() => {
+        timer = null;
+        if (pending > 0) {
+          root.classList.add(CLASS);
+        }
+      }, DELAY_MS);
     }
   };
 
@@ -29,13 +28,11 @@ export default function trackGraphQLLoading(window: Window) {
     if (pending > 0) {
       return;
     }
-    const wait = Math.max(0, shownAt + MIN_MS - Date.now());
-    timer = window.setTimeout(() => {
+    if (timer !== null) {
+      window.clearTimeout(timer);
       timer = null;
-      if (pending === 0) {
-        root.classList.remove(CLASS);
-      }
-    }, wait);
+    }
+    root.classList.remove(CLASS);
   };
 
   window.fetch = (input: RequestInfo | URL, init?: RequestInit) => {
