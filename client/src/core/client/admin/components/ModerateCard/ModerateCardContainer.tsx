@@ -17,10 +17,7 @@ import {
   RejectCommentMutation,
 } from "coral-admin/mutations";
 import FadeInTransition from "coral-framework/components/FadeInTransition";
-import {
-  getModerationLink,
-  getURLWithCommentID,
-} from "coral-framework/helpers";
+import { getModerationLink } from "coral-framework/helpers";
 import parseModerationOptions from "coral-framework/helpers/parseModerationOptions";
 import {
   useLocal,
@@ -41,6 +38,7 @@ import { RejectCommentInput } from "coral-stream/__generated__/RejectCommentMuta
 
 import LabelChips from "coral-admin/components/Labels/LabelChips";
 import FeatureCommentMutation from "./FeatureCommentMutation";
+import getFrontendURL from "./getFrontendURL";
 import ModerateCard from "./ModerateCard";
 import ModeratedByContainer from "./ModeratedByContainer";
 import TrainingToggle from "./TrainingToggle";
@@ -421,7 +419,7 @@ const ModerateCardContainer: FunctionComponent<Props> = ({
             )
           }
           storyHref={getModerationLink({ storyID: comment.story.id })}
-          frontendHref={getURLWithCommentID(comment.story.url, comment.id)}
+          frontendHref={getFrontendURL(comment.story.url, comment.id)}
           onModerateStory={handleModerateStory}
           mini={mini}
           decisionPlacement={decisionPlacement}

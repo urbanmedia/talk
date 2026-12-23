@@ -5,7 +5,27 @@
   color: var(--palette-text-500);
 }
 
-.buttonContainer {
-  display: inline-block;
-  padding-right: var(--spacing-2);
+.linkButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  margin: var(--spacing-2) var(--spacing-2) 0 0;
+  padding: 6px 12px;
+  border: 1px solid var(--palette-grey-400);
+  border-radius: 8px;
+  background: var(--palette-background-body);
+  color: var(--palette-text-500);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-2);
+  font-weight: var(--font-weight-primary-semi-bold);
+  text-decoration: none;
+}
+
+.linkButton:hover {
+  background: var(--palette-grey-100);
+}
+
+.linkButton:focus-visible {
+  outline: 2px solid var(--palette-grey-500);
+  outline-offset: 2px;
 }

@@ -2,15 +2,13 @@ import { Localized } from "@fluent/react/compat";
 import React, { FunctionComponent } from "react";
 import { graphql } from "react-relay";
 
-import { CopyButton } from "coral-framework/components";
-import { getURLWithCommentID } from "coral-framework/helpers";
-import { useCoralContext } from "coral-framework/lib/bootstrap/CoralContext";
 import { withFragmentContainer } from "coral-framework/lib/relay";
-import { getLocationOrigin } from "coral-framework/utils";
-import { CheckIcon, HyperlinkIcon, SvgIcon } from "coral-ui/components/icons";
+import { HyperlinkIcon, SvgIcon } from "coral-ui/components/icons";
 
 import { LinkDetailsContainer_comment } from "coral-admin/__generated__/LinkDetailsContainer_comment.graphql";
 import { LinkDetailsContainer_settings } from "coral-admin/__generated__/LinkDetailsContainer_settings.graphql";
+
+import getFrontendURL from "./getFrontendURL";
 
 import styles from "./LinkDetailsContainer.css";
 
@@ -19,69 +17,34 @@ interface Props {
   settings: LinkDetailsContainer_settings;
 }
 
-const LinkDetailsContainer: FunctionComponent<Props> = ({
-  comment,
-  settings,
-}) => {
-  const { window } = useCoralContext();
-  return (
-    <>
-      <div className={styles.label}>
-        <Localized id="moderate-linkDetails-label">
-          Copy link to this comment
-        </Localized>
-      </div>
-      <div className={styles.buttonContainer}>
-        <CopyButton
-          text={getURLWithCommentID(comment.story.url, comment.id)}
-          variant="regular"
-          color="regular"
-          innerCopied={
-            <>
-              <SvgIcon size="xs" Icon={CheckIcon} />
-              <Localized id="framework-copyButton-copied">
-                <span>Copied!</span>
-              </Localized>
-            </>
-          }
-          inner={
-            <>
-              <SvgIcon size="md" Icon={HyperlinkIcon} />
-              <Localized id="moderate-in-stream-link-copy">
-                <span>In Stream</span>
-              </Localized>
-            </>
-          }
-        ></CopyButton>
-      </div>
-      <div className={styles.buttonContainer}>
-        <CopyButton
-          text={`${getLocationOrigin(window)}/admin/moderate/comment/${
-            comment.id
-          }`}
-          variant="regular"
-          color="regular"
-          innerCopied={
-            <>
-              <SvgIcon size="xs" Icon={CheckIcon} />
-              <Localized id="framework-copyButton-copied">
-                <span>Copied!</span>
-              </Localized>
-            </>
-          }
-          inner={
-            <>
-              <SvgIcon size="md" Icon={HyperlinkIcon} />
-              <Localized id="moderate-in-moderation-link-copy">
-                <span>In Moderation</span>
-              </Localized>
-            </>
-          }
-        ></CopyButton>
-      </div>
-    </>
-  );
-};
+/** narraltiv: links that open the comment instead of copying its URL. */
+const LinkDetailsContainer: FunctionComponent<Props> = ({ comment }) => (
+  <>
+    <div className={styles.label}>
+      <Localized id="narraltiv-linkDetails-label">Open this comment</Localized>
+    </div>
+    <a
+      className={styles.linkButton}
+      href={getFrontendURL(comment.story.url, comment.id)}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <SvgIcon size="md" Icon={HyperlinkIcon} />
+      <Localized id="moderate-in-stream-link-copy">
+        <span>In Stream</span>
+      </Localized>
+    </a>
+    <a
+      className={styles.linkButton}
+      href={`/admin/moderate/comment/${comment.id}`}
+    >
+      <SvgIcon size="md" Icon={HyperlinkIcon} />
+      <Localized id="moderate-in-moderation-link-copy">
+        <span>In Moderation</span>
+      </Localized>
+    </a>
+  </>
+);
 
 const enhanced = withFragmentContainer<Props>({
   comment: graphql`
