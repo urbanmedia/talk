@@ -11,24 +11,32 @@
 .root {
 }
 
+/* Brand block: logo on the menu baseline, product name set below it without adding height. */
 .logoContainer {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  line-height: 1.1;
+  top: -2px;
+  margin-right: 32px;
   color: #fff;
 }
 
 .brand {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  display: block;
+  width: 128px;
+  height: auto;
 }
 
+/* Small caps line, tracked to the logo's width. */
 .brandSub {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 3px);
+  width: 128px;
   font-family: var(--font-family-primary);
-  font-size: 11px;
-  color: #e8e8e8;
+  font-size: 8.5px;
+  font-weight: var(--font-weight-primary-semi-bold);
+  line-height: 1;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #cdcdcd;
   white-space: nowrap;
 }

@@ -1,5 +1,5 @@
 /* narraltiv: dark header; header widgets read --app-bar-ink. */
-$mainNavBackgroundDefaultColor: #535353;
+$mainNavBackgroundDefaultColor: #2a2a2a;
 
 .root {
   --app-bar-ink: #cfcfcf;
@@ -9,6 +9,8 @@ $mainNavBackgroundDefaultColor: #535353;
 
   background-color: $mainNavBackgroundDefaultColor;
   color: var(--app-bar-ink);
+  /* TSP red as a thin brand line, like the top of tagesspiegel.de. */
+  border-top: 3px solid #ce0000;
 }
 
 .container {
