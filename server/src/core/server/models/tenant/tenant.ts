@@ -180,8 +180,8 @@ export const defaultModerationLabels: ModerationLabelSetting[] = [
   },
   {
     code: "tsp_score",
-    name: "TSP-Score",
-    description: "Pauls Modell: Wahrscheinlichkeit einer Ablehnung.",
+    name: "PScore",
+    description: "PScore: Wahrscheinlichkeit einer Ablehnung, aus Pauls Modell.",
     color: "#5A5A5A",
     enabled: false,
   },

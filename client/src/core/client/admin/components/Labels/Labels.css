@@ -286,18 +286,19 @@
   color: #2c7a4b;
 }
 
-.laneRow {
-  display: flex;
-  align-items: center;
-}
-
-.laneRow > .lane {
-  flex: 1;
-  min-width: 0;
-}
 
 .laneInfo {
   flex: none;
   color: var(--mod-ink2);
   padding: 3px;
+}
+
+.scoreChip {
+  cursor: default;
+  border-color: var(--palette-grey-500);
+}
+
+.lanesHeadStart {
+  justify-content: flex-start;
+  gap: 2px;
 }

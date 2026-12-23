@@ -209,10 +209,36 @@ const LabelFilterBar: FunctionComponent<Props> = ({
         aria-label="Empfehlung"
       >
         {!collapsed && (
-          <div className={styles.lanesHead}>
+          <div className={cn(styles.lanesHead, styles.lanesHeadStart)}>
             <Localized id="narraltiv-recommendations-title">
               <span className={styles.lanesTitle}>Recommendation</span>
             </Localized>
+            <Tooltip
+              id="narraltiv-scoreInfo"
+              title={
+                <Localized id="narraltiv-recommendations-scoreInfo-title">
+                  <span>PScore</span>
+                </Localized>
+              }
+              body={
+                <Localized id="narraltiv-recommendations-scoreInfo-body">
+                  <span>Recommendations come from Paul's model.</span>
+                </Localized>
+              }
+              button={({ toggleVisibility, ref }) => (
+                <Localized
+                  id="narraltiv-recommendations-scoreInfo-button"
+                  attrs={{ "aria-label": true }}
+                >
+                  <TooltipButton
+                    className={styles.laneInfo}
+                    aria-label="About the PScore"
+                    toggleVisibility={toggleVisibility}
+                    ref={ref}
+                  />
+                </Localized>
+              )}
+            />
           </div>
         )}
         {lane(
@@ -225,46 +251,16 @@ const LabelFilterBar: FunctionComponent<Props> = ({
           REJECT_CODE,
           <i className={cn(styles.dot, styles.dotReject)} />
         )}
-        <div className={styles.laneRow}>
-          {lane(
-            RELEASE_CODE,
-            "Freigeben",
-            <Localized id="narraltiv-recommendations-releaseShort">
-              <span>Approve</span>
-            </Localized>,
-            countOf(RELEASE_CODE),
-            RELEASE_CODE,
-            <i className={cn(styles.dot, styles.dotRelease)} />
-          )}
-          {!collapsed && (
-            <Tooltip
-              id="narraltiv-releaseInfo"
-              title={
-                <Localized id="narraltiv-recommendations-releaseInfo-title">
-                  <span>Why 0?</span>
-                </Localized>
-              }
-              body={
-                <Localized id="narraltiv-recommendations-releaseInfo-body">
-                  <span>Approval recommendations are off for now.</span>
-                </Localized>
-              }
-              button={({ toggleVisibility, ref }) => (
-                <Localized
-                  id="narraltiv-recommendations-releaseInfo-button"
-                  attrs={{ "aria-label": true }}
-                >
-                  <TooltipButton
-                    className={styles.laneInfo}
-                    aria-label="About approval recommendations"
-                    toggleVisibility={toggleVisibility}
-                    ref={ref}
-                  />
-                </Localized>
-              )}
-            />
-          )}
-        </div>
+        {lane(
+          RELEASE_CODE,
+          "Freigeben",
+          <Localized id="narraltiv-recommendations-releaseShort">
+            <span>Approve</span>
+          </Localized>,
+          countOf(RELEASE_CODE),
+          RELEASE_CODE,
+          <i className={cn(styles.dot, styles.dotRelease)} />
+        )}
       </nav>
     </div>
   );
