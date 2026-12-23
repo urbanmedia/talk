@@ -1,32 +1,41 @@
 /**
- * narraltiv: marks <html> with "narraltiv-loading" while GraphQL requests run
- * longer than DELAY_MS, so the header can glow; quick requests never flash.
+ * narraltiv: marks <html> with "narraltiv-loading" during every GraphQL
+ * request, for at least MIN_MS so even quick requests show one full sheen.
  */
-const DELAY_MS = 250;
+const MIN_MS = 1800;
 const CLASS = "narraltiv-loading";
 
 export default function trackGraphQLLoading(window: Window) {
   const original = window.fetch.bind(window);
-  let pending = 0;
-  let timer: number | null = null;
   const root = window.document.documentElement;
+  let pending = 0;
+  let shownAt = 0;
+  let timer: number | null = null;
 
-  const update = () => {
-    if (pending > 0 && timer === null && !root.classList.contains(CLASS)) {
-      timer = window.setTimeout(() => {
-        timer = null;
-        if (pending > 0) {
-          root.classList.add(CLASS);
-        }
-      }, DELAY_MS);
+  const start = () => {
+    pending++;
+    if (timer !== null) {
+      window.clearTimeout(timer);
+      timer = null;
     }
-    if (pending === 0) {
-      if (timer !== null) {
-        window.clearTimeout(timer);
-        timer = null;
+    if (!root.classList.contains(CLASS)) {
+      root.classList.add(CLASS);
+      shownAt = Date.now();
+    }
+  };
+
+  const end = () => {
+    pending--;
+    if (pending > 0) {
+      return;
+    }
+    const wait = Math.max(0, shownAt + MIN_MS - Date.now());
+    timer = window.setTimeout(() => {
+      timer = null;
+      if (pending === 0) {
+        root.classList.remove(CLASS);
       }
-      root.classList.remove(CLASS);
-    }
+    }, wait);
   };
 
   window.fetch = (input: RequestInfo | URL, init?: RequestInit) => {
@@ -34,11 +43,7 @@ export default function trackGraphQLLoading(window: Window) {
     if (!url.includes("/api/graphql")) {
       return original(input, init);
     }
-    pending++;
-    update();
-    return original(input, init).finally(() => {
-      pending--;
-      update();
-    });
+    start();
+    return original(input, init).finally(end);
   };
 }
