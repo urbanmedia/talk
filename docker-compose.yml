@@ -4,10 +4,10 @@ services:
     container_name: coral-redis
     restart: always
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
   mongo:
     image: mongo:8.0.3
     container_name: coral-mongo
     restart: always
     ports:
-      - "27017:27017"
+      - "127.0.0.1:27017:27017"
