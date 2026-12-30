@@ -2093,7 +2093,7 @@ narraltiv-recommendations-scoreInfo-body =
 
   It reads the comment, the parent comment, article title and section, and the author's past rejection rate.
 
-  Up to 6.2 % it recommends approving, from 98.8 % rejecting; in between you decide. In the sample of 22 December, the PScore was error-free on 158 of 160 comments (98.75 %).
+  Up to 6.2 % it recommends approving, from 98.8 % rejecting; in between you decide. If a lane reports Escalation or Newsroom hint, there is no rejection recommendation; then you decide. In the sample of 22 December, the PScore was error-free on 158 of 160 comments (98.75 %).
 narraltiv-recommendations-scoreInfo-button =
   .aria-label = What is the PScore?
 narraltiv-sortMenu-confidenceDesc = Highest % first

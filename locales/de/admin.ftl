@@ -46,7 +46,7 @@ narraltiv-recommendations-scoreInfo-body =
 
   Dafür liest er Kommentar, Bezugskommentar, Artikeltitel und Ressort sowie die bisherige Ablehnungsquote der Person.
 
-  Bis 6,2 % empfiehlt er Freigeben, ab 98,8 % Ablehnen, dazwischen entscheidet ihr. In der Stichprobe vom 22.12. war der PScore bei 158 von 160 Kommentaren fehlerfrei (98,75 %).
+  Bis 6,2 % empfiehlt er Freigeben, ab 98,8 % Ablehnen, dazwischen entscheidet ihr. Meldet eine Lane Eskalation oder Redaktionshinweis, gibt es keine Ablehnempfehlung; dann entscheidet ihr. In der Stichprobe vom 22.12. war der PScore bei 158 von 160 Kommentaren fehlerfrei (98,75 %).
 narraltiv-recommendations-scoreInfo-button =
   .aria-label = Was ist der PScore?
 queue-sortMenu-newest = Neueste zuerst

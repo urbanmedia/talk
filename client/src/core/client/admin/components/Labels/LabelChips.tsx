@@ -23,6 +23,8 @@ interface Props {
 
 // The PScore label (Paul's model).
 const SCORE_CODE = "tsp_score";
+// Lanes that stop a PScore rejection; same list as the server queue filter.
+const REJECT_VETO_CODES = ["escalation", "newsroom_hint"];
 
 /** narraltiv: AI labels on a card; a hint for the moderator, not a decision. */
 const LabelChips: FunctionComponent<Props> = ({ labels, taxonomy }) => {
@@ -37,7 +39,9 @@ const LabelChips: FunctionComponent<Props> = ({ labels, taxonomy }) => {
   // The PScore decides the recommendation; its category is the route.
   const score = labels.find((l) => l.code === SCORE_CODE);
   const route = score?.categories[0];
-  const reject = route === "reject";
+  const reject =
+    route === "reject" &&
+    !labels.some((l) => REJECT_VETO_CODES.includes(l.code));
   const release = route === "release";
   const scoreChip = score && score.confidence !== null && (
     <Localized id="narraltiv-labels-score" attrs={{ title: true }}>

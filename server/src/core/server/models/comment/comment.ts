@@ -211,6 +211,9 @@ export const RELEASE_CODE = "__release";
 /** narraltiv: PScore label; its category is the route (release, human, reject). */
 export const SCORE_CODE = "tsp_score";
 
+/** narraltiv: lanes that stop a PScore rejection; such comments go to a person. */
+export const REJECT_VETO_CODES = ["escalation", "newsroom_hint"];
+
 function scoreRoute(route: "release" | "reject") {
   return { labels: { $elemMatch: { code: SCORE_CODE, categories: route } } };
 }
@@ -241,7 +244,12 @@ export function labelFilter(
     return { labels: { $not: { $elemMatch: { code: { $nin: hidden } } } } };
   }
   if (label === REJECT_CODE) {
-    return scoreRoute("reject");
+    return {
+      $and: [
+        scoreRoute("reject"),
+        { "labels.code": { $nin: REJECT_VETO_CODES } },
+      ],
+    };
   }
   if (label === RELEASE_CODE) {
     return scoreRoute("release");
